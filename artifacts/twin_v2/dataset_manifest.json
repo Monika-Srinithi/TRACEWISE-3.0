@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-12-21T10:37:37.413412Z",
+  "original_baseline": {
+    "train": 48,
+    "calibration": 32,
+    "evaluation": 32,
+    "total": 112
+  },
+  "expanded_dataset": {
+    "train_count": 160,
+    "calibration_count": 80,
+    "evaluation_count": 160,
+    "unique_experiments": 400,
+    "hypotheses_covered": {
+      "train": [
+        "NORMAL",
+        "PAIR::broker_backlog+consumer_slowdown",
+        "PAIR::broker_backlog+processor_slowdown",
+        "PAIR::broker_backlog+producer_slowdown",
+        "PAIR::broker_backlog+schema_corruption",
+        "PAIR::consumer_slowdown+processor_slowdown",
+        "PAIR::consumer_slowdown+producer_slowdown",
+        "PAIR::consumer_slowdown+schema_corruption",
+        "PAIR::processor_slowdown+producer_slowdown",
+        "PAIR::processor_slowdown+schema_corruption",
+        "PAIR::producer_slowdown+schema_corruption",
+        "broker_backlog",
+        "consumer_slowdown",
+        "processor_slowdown",
+        "producer_slowdown",
+        "schema_corruption"
+      ],
+      "calibration": [
+        "NORMAL",
+        "PAIR::broker_backlog+consumer_slowdown",
+        "PAIR::broker_backlog+processor_slowdown",
+        "PAIR::broker_backlog+producer_slowdown",
+        "PAIR::broker_backlog+schema_corruption",
+        "PAIR::consumer_slowdown+processor_slowdown",
+        "PAIR::consumer_slowdown+producer_slowdown",
+        "PAIR::consumer_slowdown+schema_corruption",
+        "PAIR::processor_slowdown+producer_slowdown",
+        "PAIR::processor_slowdown+schema_corruption",
+        "PAIR::producer_slowdown+schema_corruption",
+        "broker_backlog",
+        "consumer_slowdown",
+        "processor_slowdown",
+        "producer_slowdown",
+        "schema_corruption"
+      ],
+      "evaluation": [
+        "NORMAL",
+        "PAIR::broker_backlog+consumer_slowdown",
+        "PAIR::broker_backlog+processor_slowdown",
+        "PAIR::broker_backlog+producer_slowdown",
+        "PAIR::broker_backlog+schema_corruption",
+        "PAIR::consumer_slowdown+processor_slowdown",
+        "PAIR::consumer_slowdown+producer_slowdown",
+        "PAIR::consumer_slowdown+schema_corruption",
+        "PAIR::processor_slowdown+producer_slowdown",
+        "PAIR::processor_slowdown+schema_corruption",
+        "PAIR::producer_slowdown+schema_corruption",
+        "broker_backlog",
+        "consumer_slowdown",
+        "processor_slowdown",
+        "producer_slowdown",
+        "schema_corruption"
+      ]
+    },
+    "leakage_free": true
+  },
+  "cross_dataset_experiment_id_overlap": 0,
+  "cross_dataset_seed_overlap": 0
+}

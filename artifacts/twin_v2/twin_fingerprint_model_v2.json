@@ -1,0 +1,6653 @@
+{
+  "model_version": "twin-fp-v2-calibrated",
+  "feature_version": "twin-feat-v1.0",
+  "trained_at": "2026-12-21T10:37:39.539580Z",
+  "feature_names": [
+    "producer_gen_rate",
+    "validator_invalid_rate",
+    "broker_dead_letter_rate",
+    "broker_pending_count__mean",
+    "broker_pending_count__slope",
+    "consumer_latency_p99_ms__max",
+    "validator_error_rate__mean",
+    "processor_latency_p99_ms__max",
+    "processor_to_consumer_latency_ratio",
+    "unhealthy_service_count__mean"
+  ],
+  "normal_medians": {
+    "producer_gen_rate": 5.0,
+    "validator_invalid_rate": 0.0,
+    "broker_dead_letter_rate": 0.0,
+    "broker_pending_count__mean": 0.16666666666666666,
+    "broker_pending_count__slope": 0.0,
+    "consumer_latency_p99_ms__max": 97.5505,
+    "validator_error_rate__mean": 0.0,
+    "processor_latency_p99_ms__max": 25.829,
+    "processor_to_consumer_latency_ratio": 0.26641302156530966,
+    "unhealthy_service_count__mean": 0.0
+  },
+  "normal_scales": {
+    "producer_gen_rate": 0.75,
+    "validator_invalid_rate": 0.05,
+    "broker_dead_letter_rate": 0.05,
+    "broker_pending_count__mean": 0.16666666666666669,
+    "broker_pending_count__slope": 0.2692582403567252,
+    "consumer_latency_p99_ms__max": 20.525472385550596,
+    "validator_error_rate__mean": 0.05,
+    "processor_latency_p99_ms__max": 4.619281010070723,
+    "processor_to_consumer_latency_ratio": 0.07139224378707744,
+    "unhealthy_service_count__mean": 0.05
+  },
+  "fingerprints": {
+    "NORMAL": {
+      "hypothesis_id": "NORMAL",
+      "mode": "NORMAL",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 4.833333333333334,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.16666666666666666,
+        "broker_pending_count__slope": -0.05,
+        "consumer_latency_p99_ms__max": 94.1045,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 25.932499999999997,
+        "processor_to_consumer_latency_ratio": 0.286019046710759,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.5,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.16666666666666669,
+        "broker_pending_count__slope": 0.2692582403567252,
+        "consumer_latency_p99_ms__max": 20.525472385550596,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 4.619281010070723,
+        "processor_to_consumer_latency_ratio": 0.07139224378707744,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.16666666666666666,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 97.5505,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 25.829,
+        "processor_to_consumer_latency_ratio": 0.26641302156530966,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.16666666666666666,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 21.6845,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 4.438500000000001,
+        "processor_to_consumer_latency_ratio": 0.049451745525900564,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 72.30975000000001,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 22.482,
+        "processor_to_consumer_latency_ratio": 0.22628713988160165,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.3333333333333333,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 110.32875,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 30.6935,
+        "processor_to_consumer_latency_ratio": 0.30702634921033634,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          0.9938271604938272,
+          0.0,
+          0.0,
+          -0.07407407407407407,
+          -0.151307312588709,
+          0.09455459739596717,
+          0.0,
+          0.11966749296538567,
+          0.014543957054426678,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.07407407407407407,
+          0.0,
+          0.0,
+          1.611111111111111,
+          -0.061898446059017294,
+          0.11182690253773803,
+          0.0,
+          0.0067903785455534285,
+          -0.12935983426055728,
+          0.0
+        ],
+        [
+          -0.151307312588709,
+          0.0,
+          0.0,
+          -0.061898446059017294,
+          1.6111111111111112,
+          -0.17185357443102608,
+          0.0,
+          -0.10517003681634852,
+          0.07472939498942233,
+          0.0
+        ],
+        [
+          0.09455459739596717,
+          0.0,
+          0.0,
+          0.11182690253773803,
+          -0.17185357443102608,
+          1.611111111111111,
+          0.0,
+          0.11903401572682631,
+          -0.22364918236597317,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.11966749296538567,
+          0.0,
+          0.0,
+          0.0067903785455534285,
+          -0.10517003681634852,
+          0.11903401572682631,
+          0.0,
+          1.6111111111111114,
+          0.14772813269702292,
+          0.0
+        ],
+        [
+          0.014543957054426678,
+          0.0,
+          0.0,
+          -0.12935983426055728,
+          0.07472939498942233,
+          -0.22364918236597317,
+          0.0,
+          0.14772813269702292,
+          1.6111111111111112,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          1.0370409506826843,
+          0.0,
+          0.0,
+          0.054176421438177795,
+          0.09010574071327644,
+          -0.05150948087470728,
+          0.0,
+          -0.06663017271136651,
+          -0.010231991954508794,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.054176421438177795,
+          0.0,
+          0.0,
+          0.6302755175380731,
+          0.022783478033713837,
+          -0.03785552128372929,
+          0.0,
+          -0.006467358954227467,
+          0.044398462276479804,
+          0.0
+        ],
+        [
+          0.09010574071327644,
+          0.0,
+          0.0,
+          0.022783478033713837,
+          0.639219659254311,
+          0.05554932764144932,
+          0.0,
+          0.03303017935021761,
+          -0.02395095547807614,
+          0.0
+        ],
+        [
+          -0.051509480874707275,
+          0.0,
+          0.0,
+          -0.037855521283729286,
+          0.055549327641449306,
+          0.6482401109338793,
+          0.0,
+          -0.04846876342556791,
+          0.08927973358392127,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0666301727113665,
+          0.0,
+          0.0,
+          -0.006467358954227468,
+          0.03303017935021761,
+          -0.0484687634255679,
+          0.0,
+          0.637513005983993,
+          -0.06663381559802842,
+          0.0
+        ],
+        [
+          -0.010231991954508794,
+          0.0,
+          0.0,
+          0.04439846227647981,
+          -0.02395095547807614,
+          0.08927973358392127,
+          0.0,
+          -0.06663381559802842,
+          0.6439612098761641,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.066667,
+          "Down": 0.133333,
+          "Flat": 0.666667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 3.4941,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1000_11000",
+          "EXP_TRN_1001_11001",
+          "EXP_TRN_1002_11002",
+          "EXP_TRN_1003_11003",
+          "EXP_TRN_1004_11004",
+          "EXP_TRN_1005_11005",
+          "EXP_TRN_1006_11006",
+          "EXP_TRN_1007_11007",
+          "EXP_TRN_1008_11008",
+          "EXP_TRN_1009_11009"
+        ],
+        "seeds": [
+          11000,
+          11001,
+          11002,
+          11003,
+          11004,
+          11005,
+          11006,
+          11007,
+          11008,
+          11009
+        ]
+      }
+    },
+    "producer_slowdown": {
+      "hypothesis_id": "producer_slowdown",
+      "mode": "SINGLE",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 72.69640000000001,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 21.194200000000002,
+        "processor_to_consumer_latency_ratio": 0.2967892912247539,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 24.77395588597025,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 14.12863550948923,
+        "processor_to_consumer_latency_ratio": 0.14593870099996595,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 74.0695,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 14.572,
+        "processor_to_consumer_latency_ratio": 0.2562881250849174,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 23.6995,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 3.558,
+        "processor_to_consumer_latency_ratio": 0.09131248936400826,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 49.1205,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 13.062000000000001,
+        "processor_to_consumer_latency_ratio": 0.2087277013548266,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 91.8675,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 25.525750000000002,
+        "processor_to_consumer_latency_ratio": 0.352388473969241,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          0.5,
+          0.0,
+          0.0,
+          3.286920438420883e-32,
+          0.0,
+          -5.259072701473413e-32,
+          0.0,
+          9.203377227578471e-32,
+          3.286920438420883e-32,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          3.286920438420883e-32,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          -6.573840876841766e-33,
+          0.0,
+          1.1504221534473089e-32,
+          4.1086505480261036e-33,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -5.259072701473413e-32,
+          0.0,
+          0.0,
+          -6.573840876841766e-33,
+          0.0,
+          2.1186833084339964,
+          0.0,
+          0.4223169786064982,
+          -0.08673935717993382,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          9.203377227578471e-32,
+          0.0,
+          0.0,
+          1.1504221534473089e-32,
+          0.0,
+          0.4223169786064982,
+          0.0,
+          10.89463316350144,
+          1.8475767324119012,
+          0.0
+        ],
+        [
+          3.286920438420883e-32,
+          0.0,
+          0.0,
+          4.1086505480261036e-33,
+          0.0,
+          -0.08673935717993382,
+          0.0,
+          1.8475767324119012,
+          5.142975370600686,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          2.0,
+          0.0,
+          0.0,
+          -1.3147681753683532e-31,
+          0.0,
+          5.301776506400355e-32,
+          0.0,
+          -1.8032995684229366e-32,
+          -5.4097748211719045e-33,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.3147681753683532e-31,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          6.627220633000444e-33,
+          0.0,
+          -2.2541244605286707e-33,
+          -6.762218526464881e-34,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          5.301776506400355e-32,
+          0.0,
+          0.0,
+          6.627220633000444e-33,
+          0.0,
+          0.4768443579422041,
+          0.0,
+          -0.021135782219887995,
+          0.015635142449492902,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.8032995684229366e-32,
+          0.0,
+          0.0,
+          -2.2541244605286707e-33,
+          0.0,
+          -0.021135782219887995,
+          0.0,
+          0.09867989614535382,
+          -0.0358065071224944,
+          0.0
+        ],
+        [
+          -5.4097748211719045e-33,
+          0.0,
+          0.0,
+          -6.762218526464881e-34,
+          0.0,
+          0.0156351424494929,
+          0.0,
+          -0.0358065071224944,
+          0.20756689945207046,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 6.8483,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1010_11010",
+          "EXP_TRN_1011_11011",
+          "EXP_TRN_1012_11012",
+          "EXP_TRN_1013_11013",
+          "EXP_TRN_1014_11014",
+          "EXP_TRN_1015_11015",
+          "EXP_TRN_1016_11016",
+          "EXP_TRN_1017_11017",
+          "EXP_TRN_1018_11018",
+          "EXP_TRN_1019_11019"
+        ],
+        "seeds": [
+          11010,
+          11011,
+          11012,
+          11013,
+          11014,
+          11015,
+          11016,
+          11017,
+          11018,
+          11019
+        ]
+      }
+    },
+    "broker_backlog": {
+      "hypothesis_id": "broker_backlog",
+      "mode": "SINGLE",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 4.666666666666667,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 3.8,
+        "broker_pending_count__slope": 1.45,
+        "consumer_latency_p99_ms__max": 90.72990000000001,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 43.345600000000005,
+        "processor_to_consumer_latency_ratio": 0.4388273607087855,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.6666666666666665,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.4760952285695233,
+        "broker_pending_count__slope": 0.15,
+        "consumer_latency_p99_ms__max": 28.400456068345097,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 30.914653477598616,
+        "processor_to_consumer_latency_ratio": 0.18461961899263749,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 3.6666666666666665,
+        "broker_pending_count__slope": 1.5,
+        "consumer_latency_p99_ms__max": 85.89150000000001,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 38.811499999999995,
+        "processor_to_consumer_latency_ratio": 0.48107642462051875,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.33333333333333304,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 12.569999999999993,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 21.237999999999992,
+        "processor_to_consumer_latency_ratio": 0.17218366573499455,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 3.3333333333333335,
+        "broker_pending_count__slope": 1.5,
+        "consumer_latency_p99_ms__max": 71.23775,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 17.35425,
+        "processor_to_consumer_latency_ratio": 0.2547205286207214,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 4.25,
+        "broker_pending_count__slope": 1.5,
+        "consumer_latency_p99_ms__max": 93.99199999999999,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 54.50875,
+        "processor_to_consumer_latency_ratio": 0.5893865184899751,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          1.377914951989026,
+          0.0,
+          0.0,
+          0.4148148148148144,
+          -0.02751042047067435,
+          0.04627962237691656,
+          0.0,
+          0.09243381748088125,
+          -0.009386543227133927,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.4148148148148144,
+          0.0,
+          0.0,
+          9.566666666666652,
+          -0.07427813527082087,
+          -0.38404507913863567,
+          0.0,
+          -1.2581958073841037,
+          0.16214352755964348,
+          0.0
+        ],
+        [
+          -0.02751042047067435,
+          0.0,
+          0.0,
+          -0.07427813527082087,
+          0.8448275862068964,
+          -0.012005760402329634,
+          0.0,
+          -0.17542498821144728,
+          -0.1361732315367082,
+          0.0
+        ],
+        [
+          0.04627962237691656,
+          0.0,
+          0.0,
+          -0.38404507913863567,
+          -0.012005760402329634,
+          2.627265990742614,
+          0.0,
+          2.896693787555497,
+          0.8031788734462357,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.09243381748088125,
+          0.0,
+          0.0,
+          -1.2581958073841037,
+          -0.17542498821144728,
+          2.896693787555497,
+          0.0,
+          50.266544888299045,
+          5.055389600197131,
+          0.0
+        ],
+        [
+          -0.009386543227133927,
+          0.0,
+          0.0,
+          0.16214352755964348,
+          -0.1361732315367082,
+          0.8031788734462357,
+          0.0,
+          5.055389600197131,
+          7.930381767278247,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          0.7367426625882282,
+          0.0,
+          0.0,
+          -0.032762793861670005,
+          0.02128984022835989,
+          -0.017366269805531194,
+          0.0,
+          -0.0015691080097183922,
+          0.004666549805569099,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.03276279386167001,
+          0.0,
+          0.0,
+          0.10702813768437713,
+          0.008227924234902609,
+          0.015177731378352533,
+          0.0,
+          0.002412308771199785,
+          -0.005160737680295966,
+          0.0
+        ],
+        [
+          0.021289840228359887,
+          0.0,
+          0.0,
+          0.008227924234902605,
+          1.1886293184318246,
+          -0.0023233405185674343,
+          0.0,
+          0.002550437470263822,
+          0.018876497511214466,
+          0.0
+        ],
+        [
+          -0.017366269805531184,
+          0.0,
+          0.0,
+          0.015177731378352542,
+          -0.002323340518567441,
+          0.41474742515871255,
+          0.0,
+          -0.02055263314930041,
+          -0.029274146639017926,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0015691080097183926,
+          -0.0,
+          -0.0,
+          0.002412308771199785,
+          0.002550437470263822,
+          -0.0205526331493004,
+          -0.0,
+          0.022376483649975822,
+          -0.012190203734512938,
+          -0.0
+        ],
+        [
+          0.0046665498055691,
+          0.0,
+          0.0,
+          -0.0051607376802959674,
+          0.018876497511214466,
+          -0.029274146639017937,
+          0.0,
+          -0.012190203734512938,
+          0.1372682544040927,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.066667,
+          "Down": 0.2,
+          "Flat": 0.6,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 23.5949,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1020_11020",
+          "EXP_TRN_1021_11021",
+          "EXP_TRN_1022_11022",
+          "EXP_TRN_1023_11023",
+          "EXP_TRN_1024_11024",
+          "EXP_TRN_1025_11025",
+          "EXP_TRN_1026_11026",
+          "EXP_TRN_1027_11027",
+          "EXP_TRN_1028_11028",
+          "EXP_TRN_1029_11029"
+        ],
+        "seeds": [
+          11020,
+          11021,
+          11022,
+          11023,
+          11024,
+          11025,
+          11026,
+          11027,
+          11028,
+          11029
+        ]
+      }
+    },
+    "consumer_slowdown": {
+      "hypothesis_id": "consumer_slowdown",
+      "mode": "SINGLE",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 5.000000000000001,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.3666666666666667,
+        "broker_pending_count__slope": 0.7,
+        "consumer_latency_p99_ms__max": 809.6191999999999,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 152.93,
+        "processor_to_consumer_latency_ratio": 0.1462391566952115,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 1.0540925533894598,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.7810249675906655,
+        "broker_pending_count__slope": 0.4,
+        "consumer_latency_p99_ms__max": 462.3498121582403,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 180.39913546134304,
+        "processor_to_consumer_latency_ratio": 0.11403425808476823,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.3333333333333333,
+        "broker_pending_count__slope": 0.5,
+        "consumer_latency_p99_ms__max": 609.4475,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 75.5545,
+        "processor_to_consumer_latency_ratio": 0.12324362250286541,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.33333333333333326,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 197.619,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 56.03500000000001,
+        "processor_to_consumer_latency_ratio": 0.06887616466270738,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.0,
+        "broker_pending_count__slope": 0.5,
+        "consumer_latency_p99_ms__max": 437.20925,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 23.56975,
+        "processor_to_consumer_latency_ratio": 0.051633161836607315,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.3333333333333333,
+        "broker_pending_count__slope": 0.5,
+        "consumer_latency_p99_ms__max": 1007.0582499999999,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 221.69275,
+        "processor_to_consumer_latency_ratio": 0.1821226088405545,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          2.6947873799725652,
+          0.0,
+          0.0,
+          -0.5925925925925929,
+          6.381377381383885e-17,
+          2.9727795081909356,
+          0.0,
+          -1.8531503503596451,
+          -0.13319770264255654,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.5925925925925929,
+          0.0,
+          0.0,
+          24.900000000000006,
+          1.4360439485692014,
+          9.762230213406692,
+          0.0,
+          40.94207148710311,
+          1.6094223098811125,
+          0.0
+        ],
+        [
+          6.381377381383885e-17,
+          0.0,
+          0.0,
+          1.4360439485692014,
+          2.952107279693487,
+          5.292502033075323,
+          0.0,
+          15.080513618333022,
+          0.6528775836743912,
+          0.0
+        ],
+        [
+          2.9727795081909356,
+          0.0,
+          0.0,
+          9.762230213406692,
+          5.292502033075323,
+          564.2837312584104,
+          0.0,
+          241.52084710241178,
+          7.855175988923989,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.8531503503596451,
+          0.0,
+          0.0,
+          40.94207148710311,
+          15.080513618333022,
+          241.52084710241178,
+          0.0,
+          1695.1406836451758,
+          19.52335501720224,
+          0.0
+        ],
+        [
+          -0.13319770264255654,
+          0.0,
+          0.0,
+          1.6094223098811125,
+          0.6528775836743912,
+          7.855175988923989,
+          0.0,
+          19.52335501720224,
+          3.334824059652153,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          0.37675330754295966,
+          0.0,
+          0.0,
+          0.008549108993373668,
+          -0.005288068332390839,
+          -0.0024798074887952023,
+          0.0,
+          0.0004297358732877522,
+          0.015282799593916836,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.008549108993373647,
+          0.0,
+          0.0,
+          0.04329989446865633,
+          -0.014109496122699275,
+          -0.0001641986667424381,
+          0.0,
+          -0.0007367434888337079,
+          -0.01309328644203717,
+          0.0
+        ],
+        [
+          -0.0052880683323908015,
+          -0.0,
+          -0.0,
+          -0.014109496122699287,
+          0.37045720268704124,
+          -0.0015869354077983763,
+          -0.0,
+          -0.002164269328675714,
+          -0.049519844446205726,
+          -0.0
+        ],
+        [
+          -0.002479807488795183,
+          -0.0,
+          -0.0,
+          -0.00016419866674243736,
+          -0.001586935407798358,
+          0.0019412900357687459,
+          -0.0,
+          -0.00022722516929512477,
+          -0.0029515627091423586,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.00042973587328776094,
+          -0.0,
+          -0.0,
+          -0.000736743488833705,
+          -0.00216426932867572,
+          -0.0002272251692951246,
+          -0.0,
+          0.0006910738442906017,
+          -0.002714149826490689,
+          -0.0
+        ],
+        [
+          0.015282799593916766,
+          0.0,
+          0.0,
+          -0.013093286442037163,
+          -0.04951984444620568,
+          -0.002951562709142357,
+          0.0,
+          -0.0027141498264906866,
+          0.33933214838460024,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.066667,
+          "Down": 0.2,
+          "Flat": 0.6,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 725.8395,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1030_11030",
+          "EXP_TRN_1031_11031",
+          "EXP_TRN_1032_11032",
+          "EXP_TRN_1033_11033",
+          "EXP_TRN_1034_11034",
+          "EXP_TRN_1035_11035",
+          "EXP_TRN_1036_11036",
+          "EXP_TRN_1037_11037",
+          "EXP_TRN_1038_11038",
+          "EXP_TRN_1039_11039"
+        ],
+        "seeds": [
+          11030,
+          11031,
+          11032,
+          11033,
+          11034,
+          11035,
+          11036,
+          11037,
+          11038,
+          11039
+        ]
+      }
+    },
+    "schema_corruption": {
+      "hypothesis_id": "schema_corruption",
+      "mode": "SINGLE",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 4.833333333333334,
+        "validator_invalid_rate": 3.666666666666667,
+        "broker_dead_letter_rate": 3.666666666666667,
+        "broker_pending_count__mean": 0.3,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 93.01849999999999,
+        "validator_error_rate__mean": 0.3526966666666666,
+        "processor_latency_p99_ms__max": 18.059400000000004,
+        "processor_to_consumer_latency_ratio": 0.2787760901706918,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.8975274678557507,
+        "validator_invalid_rate": 1.452966314513558,
+        "broker_dead_letter_rate": 1.452966314513558,
+        "broker_pending_count__mean": 0.17950549357115014,
+        "broker_pending_count__slope": 0.31622776601683794,
+        "consumer_latency_p99_ms__max": 93.47346159231505,
+        "validator_error_rate__mean": 0.05059163622137118,
+        "processor_latency_p99_ms__max": 5.9806108249910395,
+        "processor_to_consumer_latency_ratio": 0.10393343379545852,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 3.3333333333333335,
+        "broker_dead_letter_rate": 3.3333333333333335,
+        "broker_pending_count__mean": 0.3333333333333333,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 58.5265,
+        "validator_error_rate__mean": 0.374,
+        "processor_latency_p99_ms__max": 16.296,
+        "processor_to_consumer_latency_ratio": 0.2973562107285471,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.8333333333333333,
+        "broker_dead_letter_rate": 0.8333333333333333,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 11.150500000000001,
+        "validator_error_rate__mean": 0.023800000000000043,
+        "processor_latency_p99_ms__max": 2.6935000000000002,
+        "processor_to_consumer_latency_ratio": 0.07448565072290445,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 3.3333333333333335,
+        "broker_dead_letter_rate": 3.3333333333333335,
+        "broker_pending_count__mean": 0.3333333333333333,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 50.025499999999994,
+        "validator_error_rate__mean": 0.32737499999999997,
+        "processor_latency_p99_ms__max": 14.5265,
+        "processor_to_consumer_latency_ratio": 0.22971574421946683,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 4.583333333333333,
+        "broker_dead_letter_rate": 4.583333333333333,
+        "broker_pending_count__mean": 0.3333333333333333,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 71.85925,
+        "validator_error_rate__mean": 0.383925,
+        "processor_latency_p99_ms__max": 19.02675,
+        "processor_to_consumer_latency_ratio": 0.3584904436840207,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          2.0912208504801097,
+          5.4320987654321,
+          5.4320987654321,
+          -0.01481481481481481,
+          -0.41265630706011536,
+          0.13749672271474397,
+          0.17861234567901238,
+          -0.002831930218785518,
+          -0.08155175328037703,
+          0.0
+        ],
+        [
+          5.4320987654321,
+          938.7716049382716,
+          281.4814814814815,
+          4.888888888888889,
+          -4.126563070601153,
+          14.611925174389661,
+          2.5171851851851885,
+          -3.0533371300583165,
+          -7.137465255020221,
+          0.0
+        ],
+        [
+          5.4320987654321,
+          281.4814814814815,
+          938.7716049382716,
+          4.888888888888889,
+          -4.126563070601153,
+          14.611925174389661,
+          2.5171851851851885,
+          -3.0533371300583165,
+          -7.137465255020221,
+          0.0
+        ],
+        [
+          -0.01481481481481481,
+          4.888888888888889,
+          4.888888888888889,
+          1.7888888888888885,
+          -5.2447043235449566e-20,
+          0.21314815973475618,
+          0.04435111111111118,
+          -0.08126228573558603,
+          -0.2639645250467901,
+          0.0
+        ],
+        [
+          -0.41265630706011536,
+          -4.126563070601153,
+          -4.126563070601153,
+          -5.2447043235449566e-20,
+          2.0325670498084296,
+          -0.1634081367362372,
+          -0.17438855536360473,
+          -0.21401167840911023,
+          0.03802019309318677,
+          0.0
+        ],
+        [
+          0.13749672271474397,
+          14.611925174389661,
+          14.611925174389661,
+          0.21314815973475618,
+          -0.1634081367362372,
+          23.543466973507982,
+          -0.6380443993688235,
+          -0.32176164266005547,
+          -1.7906717523376026,
+          0.0
+        ],
+        [
+          0.17861234567901238,
+          2.5171851851851885,
+          2.5171851851851885,
+          0.04435111111111118,
+          -0.17438855536360473,
+          -0.6380443993688235,
+          1.637561624691359,
+          0.020332651533073367,
+          0.014755758084289534,
+          0.0
+        ],
+        [
+          -0.002831930218785518,
+          -3.0533371300583165,
+          -3.0533371300583165,
+          -0.08126228573558603,
+          -0.21401167840911023,
+          -0.32176164266005547,
+          0.020332651533073367,
+          2.362515131494469,
+          0.2802784101363593,
+          0.0
+        ],
+        [
+          -0.08155175328037703,
+          -7.137465255020221,
+          -7.137465255020221,
+          -0.2639645250467901,
+          0.03802019309318677,
+          -1.7906717523376026,
+          0.014755758084289534,
+          0.2802784101363593,
+          2.8548648063435516,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          0.5101545330222977,
+          -0.0018914709776089516,
+          -0.0018914709776089618,
+          0.01656262065715932,
+          0.09269615757403846,
+          -0.0008292616420382077,
+          -0.040825297028175604,
+          0.004373061890755094,
+          0.004673705134921281,
+          0.0
+        ],
+        [
+          -0.0018914709776089176,
+          0.0012113876716968854,
+          -0.00031001051201664105,
+          -0.0021152191635589166,
+          0.0013850716705726728,
+          -0.00041332269570011756,
+          -0.0011623562681930598,
+          0.0009749547774163867,
+          0.0016365255744868587,
+          -0.0
+        ],
+        [
+          -0.0018914709776089176,
+          -0.0003100105120166413,
+          0.0012113876716968854,
+          -0.0021152191635589166,
+          0.0013850716705726728,
+          -0.0004133226957001175,
+          -0.0011623562681930598,
+          0.0009749547774163866,
+          0.0016365255744868587,
+          -0.0
+        ],
+        [
+          0.01656262065715924,
+          -0.002115219163558917,
+          -0.002115219163558916,
+          0.5776819973289786,
+          -0.006087264087165728,
+          0.0003071177039529772,
+          -0.011974397126091536,
+          0.00894235588394826,
+          0.04276748444697374,
+          0.0
+        ],
+        [
+          0.09269615757403842,
+          0.00138507167057267,
+          0.0013850716705726771,
+          -0.006087264087165741,
+          0.5257550954488222,
+          0.0031998232883951637,
+          0.042405955254369604,
+          0.051326349596479214,
+          -0.0012422173190534999,
+          0.0
+        ],
+        [
+          -0.000829261642038238,
+          -0.00041332269570011734,
+          -0.00041332269570011734,
+          0.00030711770395297873,
+          0.0031998232883951663,
+          0.04555057997010734,
+          0.019178901037068666,
+          0.0021668955793280906,
+          0.0261544550889462,
+          0.0
+        ],
+        [
+          -0.04082529702817562,
+          -0.001162356268193059,
+          -0.0011623562681930644,
+          -0.011974397126091536,
+          0.04240595525436961,
+          0.019178901037068676,
+          0.6310309172401064,
+          -0.0024856547275764035,
+          0.0003619870047657966,
+          0.0
+        ],
+        [
+          0.004373061890755122,
+          0.0009749547774163862,
+          0.000974954777416387,
+          0.008942355883948259,
+          0.051326349596479214,
+          0.0021668955793280906,
+          -0.002485654727576399,
+          0.4353745360621345,
+          -0.03622803313270796,
+          0.0
+        ],
+        [
+          0.004673705134921287,
+          0.001636525574486858,
+          0.0016365255744868585,
+          0.042767484446973744,
+          -0.0012422173190535016,
+          0.026154455088946198,
+          0.0003619870047658004,
+          -0.03622803313270796,
+          0.38252648650777105,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.066667,
+          "Down": 0.2,
+          "Flat": 0.6,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.733333,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 605.372,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1040_11040",
+          "EXP_TRN_1041_11041",
+          "EXP_TRN_1042_11042",
+          "EXP_TRN_1043_11043",
+          "EXP_TRN_1044_11044",
+          "EXP_TRN_1045_11045",
+          "EXP_TRN_1046_11046",
+          "EXP_TRN_1047_11047",
+          "EXP_TRN_1048_11048",
+          "EXP_TRN_1049_11049"
+        ],
+        "seeds": [
+          11040,
+          11041,
+          11042,
+          11043,
+          11044,
+          11045,
+          11046,
+          11047,
+          11048,
+          11049
+        ]
+      }
+    },
+    "processor_slowdown": {
+      "hypothesis_id": "processor_slowdown",
+      "mode": "SINGLE",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 4.333333333333334,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.0,
+        "broker_pending_count__slope": 0.3,
+        "consumer_latency_p99_ms__max": 366.8741,
+        "validator_error_rate__mean": 0.004166666666666667,
+        "processor_latency_p99_ms__max": 325.8357,
+        "processor_to_consumer_latency_ratio": 0.8834994542265564,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.816496580927726,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.447213595499958,
+        "broker_pending_count__slope": 0.33166247903554,
+        "consumer_latency_p99_ms__max": 67.99152583734241,
+        "validator_error_rate__mean": 0.012499999999999999,
+        "processor_latency_p99_ms__max": 68.83206829094996,
+        "processor_to_consumer_latency_ratio": 0.031928709599531736,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.0,
+        "broker_pending_count__slope": 0.5,
+        "consumer_latency_p99_ms__max": 375.665,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 330.1345,
+        "processor_to_consumer_latency_ratio": 0.8861311572344743,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.3333333333333333,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 28.748500000000007,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 32.823499999999996,
+        "processor_to_consumer_latency_ratio": 0.023353903715259694,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 3.3333333333333335,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.6666666666666666,
+        "broker_pending_count__slope": 0.125,
+        "consumer_latency_p99_ms__max": 355.35075,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 313.95325,
+        "processor_to_consumer_latency_ratio": 0.8642079728342007,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.25,
+        "broker_pending_count__slope": 0.5,
+        "consumer_latency_p99_ms__max": 404.69350000000003,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 369.847,
+        "processor_to_consumer_latency_ratio": 0.9058474056767442,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          1.8168724279835387,
+          0.0,
+          0.0,
+          -0.2962962962962963,
+          0.05502084094134868,
+          0.06305588624420526,
+          -0.037037037037037014,
+          0.2387224166535479,
+          -0.00910455584117858,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.2962962962962963,
+          0.0,
+          0.0,
+          8.499999999999996,
+          0.49518756847213835,
+          1.5780976628241967,
+          -0.055555555555555546,
+          6.5369191873876415,
+          0.07373545394649181,
+          0.0
+        ],
+        [
+          0.05502084094134868,
+          0.0,
+          0.0,
+          0.49518756847213835,
+          2.185823754789273,
+          1.1562767716875715,
+          -0.0825312614120231,
+          4.936898742441974,
+          0.08382934141333909,
+          0.0
+        ],
+        [
+          0.06305588624420526,
+          0.0,
+          0.0,
+          1.5780976628241967,
+          1.1562767716875715,
+          12.692162533222147,
+          -0.17829350109913028,
+          16.361446622366472,
+          0.38730719825616355,
+          0.0
+        ],
+        [
+          -0.037037037037037014,
+          0.0,
+          0.0,
+          -0.055555555555555546,
+          -0.0825312614120231,
+          -0.17829350109913028,
+          0.5694444444444444,
+          -0.7407580177487528,
+          -0.008414895750038748,
+          0.0
+        ],
+        [
+          0.2387224166535479,
+          0.0,
+          0.0,
+          6.5369191873876415,
+          4.936898742441974,
+          16.361446622366472,
+          -0.7407580177487528,
+          247.21205101142007,
+          1.8716810356472513,
+          0.0
+        ],
+        [
+          -0.00910455584117858,
+          0.0,
+          0.0,
+          0.07373545394649181,
+          0.08382934141333909,
+          0.38730719825616355,
+          -0.008414895750038748,
+          1.8716810356472513,
+          0.7222379186416001,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          0.5552740870736184,
+          0.0,
+          0.0,
+          0.021386132749757588,
+          -0.014961315023138973,
+          -0.0031471499268888887,
+          0.03445871163394112,
+          -0.0005679577608619741,
+          0.010114009220221683,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.021386132749757585,
+          0.0,
+          0.0,
+          0.12315911693178873,
+          -0.017554799761166362,
+          -0.01096426078712063,
+          0.004590672487424322,
+          -0.0021976167729314943,
+          0.0013617810929036048,
+          0.0
+        ],
+        [
+          -0.014961315023138957,
+          0.0,
+          0.0,
+          -0.017554799761166393,
+          0.49760777986543053,
+          -0.03275748592885287,
+          0.04978957793374638,
+          -0.006990940129388517,
+          -0.019889489086580517,
+          0.0
+        ],
+        [
+          -0.0031471499268888865,
+          0.0,
+          0.0,
+          -0.010964260787120626,
+          -0.0327574859288529,
+          0.09045344531499329,
+          0.015651192794529287,
+          -0.004756946247358212,
+          -0.031114734974703843,
+          0.0
+        ],
+        [
+          0.03445871163394111,
+          0.0,
+          0.0,
+          0.004590672487424318,
+          0.04978957793374638,
+          0.015651192794529298,
+          1.7749714704956037,
+          0.003146496370388197,
+          -0.0016801235214860943,
+          0.0
+        ],
+        [
+          -0.0005679577608619753,
+          -0.0,
+          -0.0,
+          -0.002197616772931495,
+          -0.006990940129388482,
+          -0.004756946247358212,
+          0.0031464963703882057,
+          0.004631128452297552,
+          -0.008385327057928691,
+          -0.0
+        ],
+        [
+          0.010114009220221683,
+          0.0,
+          0.0,
+          0.001361781092903606,
+          -0.019889489086580513,
+          -0.03111473497470385,
+          -0.0016801235214860997,
+          -0.00838532705792869,
+          1.4252789124077245,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.066667,
+          "Down": 0.333333,
+          "Flat": 0.466667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 87.0254,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1050_11050",
+          "EXP_TRN_1051_11051",
+          "EXP_TRN_1052_11052",
+          "EXP_TRN_1053_11053",
+          "EXP_TRN_1054_11054",
+          "EXP_TRN_1055_11055",
+          "EXP_TRN_1056_11056",
+          "EXP_TRN_1057_11057",
+          "EXP_TRN_1058_11058",
+          "EXP_TRN_1059_11059"
+        ],
+        "seeds": [
+          11050,
+          11051,
+          11052,
+          11053,
+          11054,
+          11055,
+          11056,
+          11057,
+          11058,
+          11059
+        ]
+      }
+    },
+    "PAIR::broker_backlog+producer_slowdown": {
+      "hypothesis_id": "PAIR::broker_backlog+producer_slowdown",
+      "mode": "PAIR",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.2,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 75.4461,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 36.9248,
+        "processor_to_consumer_latency_ratio": 0.3292973138529116,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.4,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 64.48203085581285,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 66.84466893298223,
+        "processor_to_consumer_latency_ratio": 0.1939575543200781,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 52.039,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 14.126000000000001,
+        "processor_to_consumer_latency_ratio": 0.2505117532743393,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 11.726500000000001,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 3.3599999999999994,
+        "processor_to_consumer_latency_ratio": 0.02522359631136499,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 50.94775,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 10.987,
+        "processor_to_consumer_latency_ratio": 0.24051359051834295,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 67.73474999999999,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 16.831,
+        "processor_to_consumer_latency_ratio": 0.3095190227212389,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          0.5,
+          0.0,
+          0.0,
+          1.5777218104420237e-31,
+          0.0,
+          -6.573840876841766e-33,
+          0.0,
+          7.888609052210118e-32,
+          -7.888609052210118e-32,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.5777218104420237e-31,
+          0.0,
+          0.0,
+          6.899999999999995,
+          0.0,
+          -0.29004155851686636,
+          0.0,
+          -1.543989201880316,
+          -0.16546142440487943,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -6.573840876841766e-33,
+          0.0,
+          0.0,
+          -0.29004155851686636,
+          0.0,
+          11.466008613558875,
+          0.0,
+          15.063118785603795,
+          2.748040485454705,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          7.888609052210118e-32,
+          0.0,
+          0.0,
+          -1.543989201880316,
+          0.0,
+          15.063118785603795,
+          0.0,
+          233.17101152039783,
+          12.802331551223617,
+          0.0
+        ],
+        [
+          -7.888609052210118e-32,
+          0.0,
+          0.0,
+          -0.16546142440487943,
+          0.0,
+          2.748040485454705,
+          0.0,
+          12.802331551223617,
+          8.701038032231002,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          2.0,
+          0.0,
+          0.0,
+          -4.577274968144075e-32,
+          0.0,
+          -2.4381001474496183e-33,
+          0.0,
+          -1.9715619321480147e-33,
+          2.0933036202141057e-32,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -4.5772749681440747e-32,
+          0.0,
+          0.0,
+          0.14522113501319722,
+          0.0,
+          0.0024742942301130217,
+          0.0,
+          0.0007539590409218272,
+          0.0008707698425992115,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.4381001474496255e-33,
+          0.0,
+          0.0,
+          0.0024742942301130204,
+          0.0,
+          0.0997278724176577,
+          0.0,
+          -0.00511239133422771,
+          -0.023927754485461708,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.971561932148014e-33,
+          -0.0,
+          -0.0,
+          0.0007539590409218275,
+          -0.0,
+          -0.005112391334227706,
+          -0.0,
+          0.004933033847363677,
+          -0.005629273792979814,
+          -0.0
+        ],
+        [
+          2.093303620214106e-32,
+          0.0,
+          0.0,
+          0.0008707698425992118,
+          0.0,
+          -0.023927754485461687,
+          0.0,
+          -0.005629273792979818,
+          0.13078512496389058,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 83.2432,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1060_11060",
+          "EXP_TRN_1061_11061",
+          "EXP_TRN_1062_11062",
+          "EXP_TRN_1063_11063",
+          "EXP_TRN_1064_11064",
+          "EXP_TRN_1065_11065",
+          "EXP_TRN_1066_11066",
+          "EXP_TRN_1067_11067",
+          "EXP_TRN_1068_11068",
+          "EXP_TRN_1069_11069"
+        ],
+        "seeds": [
+          11060,
+          11061,
+          11062,
+          11063,
+          11064,
+          11065,
+          11066,
+          11067,
+          11068,
+          11069
+        ]
+      }
+    },
+    "PAIR::consumer_slowdown+producer_slowdown": {
+      "hypothesis_id": "PAIR::consumer_slowdown+producer_slowdown",
+      "mode": "PAIR",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.03333333333333333,
+        "broker_pending_count__slope": -0.05,
+        "consumer_latency_p99_ms__max": 382.57620000000003,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 17.8196,
+        "processor_to_consumer_latency_ratio": 0.04845248644535436,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.09999999999999999,
+        "broker_pending_count__slope": 0.15000000000000002,
+        "consumer_latency_p99_ms__max": 71.85441192967903,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 3.0604060253502317,
+        "processor_to_consumer_latency_ratio": 0.013925604154381318,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 374.4565,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 16.5245,
+        "processor_to_consumer_latency_ratio": 0.044026133137045204,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 60.21600000000001,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 1.5985000000000005,
+        "processor_to_consumer_latency_ratio": 0.006241039351258533,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 325.76875,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 16.118000000000002,
+        "processor_to_consumer_latency_ratio": 0.03863985962551187,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 442.84125,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 19.31875,
+        "processor_to_consumer_latency_ratio": 0.0504131733155541,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          0.5,
+          0.0,
+          0.0,
+          3.944304526105059e-32,
+          0.0,
+          -1.0518145402946826e-31,
+          0.0,
+          2.6295363507367065e-32,
+          -1.4462449929051884e-31,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          3.944304526105059e-32,
+          0.0,
+          0.0,
+          0.8999999999999999,
+          -0.11141720290623115,
+          0.3385250549243462,
+          0.0,
+          0.0024448249216084024,
+          -0.010737920810414333,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          -0.11141720290623115,
+          0.8448275862068966,
+          -0.3143126227779077,
+          0.0,
+          -0.0022699629530087816,
+          0.009969909181041464,
+          0.0
+        ],
+        [
+          -1.0518145402946826e-31,
+          0.0,
+          0.0,
+          0.3385250549243462,
+          -0.3143126227779077,
+          14.116893703965278,
+          0.0,
+          -0.0920144937044394,
+          -0.16313815390663933,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          2.6295363507367065e-32,
+          0.0,
+          0.0,
+          0.0024448249216084024,
+          -0.0022699629530087816,
+          -0.0920144937044394,
+          0.0,
+          0.9877157955810336,
+          0.03327013001538311,
+          0.0
+        ],
+        [
+          -1.4462449929051884e-31,
+          0.0,
+          0.0,
+          -0.010737920810414333,
+          0.009969909181041464,
+          -0.16313815390663933,
+          0.0,
+          0.03327013001538311,
+          0.5422749905387849,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          2.0,
+          0.0,
+          0.0,
+          -9.076895895869773e-32,
+          -1.0126993448289825e-32,
+          2.2674892485154823e-32,
+          0.0,
+          -6.921654460373343e-32,
+          5.428560832916352e-31,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -9.076895895869773e-32,
+          0.0,
+          0.0,
+          1.1377670902265158,
+          0.14094312525387193,
+          -0.024028869580130244,
+          0.0,
+          -0.00516961313460973,
+          0.01302665835171172,
+          0.0
+        ],
+        [
+          -1.0126993448289828e-32,
+          0.0,
+          0.0,
+          0.14094312525387193,
+          1.2111577843764494,
+          0.023472453441430455,
+          0.0,
+          0.00504990479088848,
+          -0.012725011080455378,
+          0.0
+        ],
+        [
+          2.267489248515482e-32,
+          0.0,
+          0.0,
+          -0.02402886958013024,
+          0.02347245344143045,
+          0.07221224725330587,
+          0.0,
+          0.006152149444655287,
+          0.020439540380907742,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -6.921654460373345e-32,
+          0.0,
+          0.0,
+          -0.00516961313460973,
+          0.00504990479088848,
+          0.006152149444655286,
+          0.0,
+          1.0150765065651397,
+          -0.060622259200926606,
+          0.0
+        ],
+        [
+          5.428560832916353e-31,
+          0.0,
+          0.0,
+          0.01302665835171172,
+          -0.01272501108045538,
+          0.020439540380907742,
+          0.0,
+          -0.06062225920092661,
+          1.8544431207519665,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 6.2903,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1070_11070",
+          "EXP_TRN_1071_11071",
+          "EXP_TRN_1072_11072",
+          "EXP_TRN_1073_11073",
+          "EXP_TRN_1074_11074",
+          "EXP_TRN_1075_11075",
+          "EXP_TRN_1076_11076",
+          "EXP_TRN_1077_11077",
+          "EXP_TRN_1078_11078",
+          "EXP_TRN_1079_11079"
+        ],
+        "seeds": [
+          11070,
+          11071,
+          11072,
+          11073,
+          11074,
+          11075,
+          11076,
+          11077,
+          11078,
+          11079
+        ]
+      }
+    },
+    "PAIR::producer_slowdown+schema_corruption": {
+      "hypothesis_id": "PAIR::producer_slowdown+schema_corruption",
+      "mode": "PAIR",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 62.0256,
+        "validator_error_rate__mean": 0.1853133333333333,
+        "processor_latency_p99_ms__max": 20.9552,
+        "processor_to_consumer_latency_ratio": 0.3026789033184575,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 20.180143355288635,
+        "validator_error_rate__mean": 0.12789141852889632,
+        "processor_latency_p99_ms__max": 17.675748186710514,
+        "processor_to_consumer_latency_ratio": 0.11917012370934746,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 56.2495,
+        "validator_error_rate__mean": 0.25,
+        "processor_latency_p99_ms__max": 17.7835,
+        "processor_to_consumer_latency_ratio": 0.27213965521322125,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 10.1525,
+        "validator_error_rate__mean": 0.07338333333333333,
+        "processor_latency_p99_ms__max": 5.243,
+        "processor_to_consumer_latency_ratio": 0.05034781286289425,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 47.5935,
+        "validator_error_rate__mean": 0.04663333333333333,
+        "processor_latency_p99_ms__max": 10.8095,
+        "processor_to_consumer_latency_ratio": 0.23027390810432394,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 67.3035,
+        "validator_error_rate__mean": 0.25,
+        "processor_latency_p99_ms__max": 19.82025,
+        "processor_to_consumer_latency_ratio": 0.32207036294382774,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          0.5,
+          0.0,
+          0.0,
+          3.286920438420883e-32,
+          0.0,
+          -8.545993139894296e-32,
+          1.3147681753683533e-32,
+          -1.0518145402946826e-31,
+          4.272996569947148e-32,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          3.286920438420883e-32,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          -1.068249142486787e-32,
+          1.6434602192104416e-33,
+          -1.3147681753683533e-32,
+          5.341245712433935e-33,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -8.545993139894296e-32,
+          0.0,
+          0.0,
+          -1.068249142486787e-32,
+          0.0,
+          1.5740380381272556,
+          -0.08602198922775638,
+          1.2019631611519985,
+          0.4962057370137171,
+          0.0
+        ],
+        [
+          1.3147681753683533e-32,
+          0.0,
+          0.0,
+          1.6434602192104416e-33,
+          0.0,
+          -0.08602198922775638,
+          7.769428859259259,
+          -0.00459041520348035,
+          -0.09084710152190374,
+          0.0
+        ],
+        [
+          -1.0518145402946826e-31,
+          0.0,
+          0.0,
+          -1.3147681753683533e-32,
+          0.0,
+          1.2019631611519985,
+          -0.00459041520348035,
+          16.76913025727063,
+          2.0674377275867815,
+          0.0
+        ],
+        [
+          4.272996569947148e-32,
+          0.0,
+          0.0,
+          5.341245712433935e-33,
+          0.0,
+          0.4962057370137171,
+          -0.09084710152190374,
+          2.0674377275867815,
+          3.595923406817506,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          2.0,
+          0.0,
+          0.0,
+          -1.3147681753683532e-31,
+          0.0,
+          1.1521099928427634e-31,
+          -2.634042671866329e-33,
+          9.884909868968038e-33,
+          -4.5413653872660305e-32,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.3147681753683532e-31,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          1.4401374910534543e-32,
+          -3.292553339832911e-34,
+          1.2356137336210047e-33,
+          -5.676706734082538e-33,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.1521099928427637e-31,
+          0.0,
+          0.0,
+          1.4401374910534546e-32,
+          0.0,
+          0.6892348478450475,
+          0.0067697971754553535,
+          -0.040571721668518856,
+          -0.07161102504584863,
+          0.0
+        ],
+        [
+          -2.6340426718663286e-33,
+          0.0,
+          0.0,
+          -3.2925533398329107e-34,
+          0.0,
+          0.006769797175455355,
+          0.12881653171203875,
+          -0.0007921882226123518,
+          0.002775697651712567,
+          0.0
+        ],
+        [
+          9.884909868968038e-33,
+          0.0,
+          0.0,
+          1.2356137336210047e-33,
+          0.0,
+          -0.04057172166851886,
+          -0.0007921882226123519,
+          0.06657233198807957,
+          -0.03269652448495445,
+          0.0
+        ],
+        [
+          -4.5413653872660305e-32,
+          0.0,
+          0.0,
+          -5.676706734082538e-33,
+          0.0,
+          -0.07161102504584863,
+          0.002775697651712567,
+          -0.03269652448495444,
+          0.3068430188854407,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 10.3433,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1080_11080",
+          "EXP_TRN_1081_11081",
+          "EXP_TRN_1082_11082",
+          "EXP_TRN_1083_11083",
+          "EXP_TRN_1084_11084",
+          "EXP_TRN_1085_11085",
+          "EXP_TRN_1086_11086",
+          "EXP_TRN_1087_11087",
+          "EXP_TRN_1088_11088",
+          "EXP_TRN_1089_11089"
+        ],
+        "seeds": [
+          11080,
+          11081,
+          11082,
+          11083,
+          11084,
+          11085,
+          11086,
+          11087,
+          11088,
+          11089
+        ]
+      }
+    },
+    "PAIR::processor_slowdown+producer_slowdown": {
+      "hypothesis_id": "PAIR::processor_slowdown+producer_slowdown",
+      "mode": "PAIR",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 0.16666666666666669,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.06666666666666667,
+        "broker_pending_count__slope": -0.1,
+        "consumer_latency_p99_ms__max": 407.8848,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 338.32640000000004,
+        "processor_to_consumer_latency_ratio": 0.8500431881659811,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.49999999999999994,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.13333333333333333,
+        "broker_pending_count__slope": 0.20000000000000004,
+        "consumer_latency_p99_ms__max": 110.27935686138181,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 59.553036918699625,
+        "processor_to_consumer_latency_ratio": 0.10387586170865652,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 380.2725,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 338.9675,
+        "processor_to_consumer_latency_ratio": 0.8794024780018446,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 61.32549999999998,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 59.25149999999999,
+        "processor_to_consumer_latency_ratio": 0.023487011250524825,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 323.90775,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 278.66475,
+        "processor_to_consumer_latency_ratio": 0.8570956378300344,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.0,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 442.8985,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 390.03625,
+        "processor_to_consumer_latency_ratio": 0.8990688837382963,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          0.9938271604938276,
+          0.0,
+          0.0,
+          -0.029629629629629645,
+          0.027510420470674375,
+          1.028410309439082,
+          0.0,
+          0.6513696076726004,
+          -0.31449206142506425,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.029629629629629645,
+          0.0,
+          0.0,
+          1.2111111111111108,
+          -0.19807502738885538,
+          0.21330373877690192,
+          0.0,
+          1.7463208341471221,
+          0.10196289659233118,
+          0.0
+        ],
+        [
+          0.027510420470674375,
+          0.0,
+          0.0,
+          -0.19807502738885538,
+          1.113026819923372,
+          -0.19804754953303172,
+          0.0,
+          -1.6214181893129065,
+          -0.09467017282112354,
+          0.0
+        ],
+        [
+          1.028410309439082,
+          0.0,
+          0.0,
+          0.21330373877690192,
+          -0.19804754953303172,
+          32.57447953235177,
+          0.0,
+          15.919710424840625,
+          -1.9092688253422565,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.6513696076726004,
+          0.0,
+          0.0,
+          1.7463208341471221,
+          -1.6214181893129065,
+          15.919710424840625,
+          0.0,
+          185.1785904717302,
+          -0.08448194388165048,
+          0.0
+        ],
+        [
+          -0.31449206142506425,
+          0.0,
+          0.0,
+          0.10196289659233118,
+          -0.09467017282112354,
+          -1.9092688253422565,
+          0.0,
+          -0.08448194388165048,
+          2.852256657520874,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          1.0679240770182372,
+          0.0,
+          0.0,
+          0.02169838244723232,
+          -0.021635202111931873,
+          -0.027397495235227068,
+          0.0,
+          -0.0017505118850839657,
+          0.09786494327231345,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.021698382447232302,
+          0.0,
+          0.0,
+          0.861644292869385,
+          0.14017353597110416,
+          -0.0037708778562476637,
+          0.0,
+          -0.0066625780581945765,
+          -0.026478687643359596,
+          0.0
+        ],
+        [
+          -0.021635202111931862,
+          0.0,
+          0.0,
+          0.14017353597110394,
+          0.9365232745696357,
+          0.00375989799044817,
+          0.0,
+          0.00664317827497539,
+          0.02640158823893651,
+          0.0
+        ],
+        [
+          -0.027397495235226842,
+          -0.0,
+          -0.0,
+          -0.003770877856247591,
+          0.0037598979904481765,
+          0.03413301669879558,
+          -0.0,
+          -0.002760417576646644,
+          0.02000522785061948,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0017505118850839642,
+          -0.0,
+          -0.0,
+          -0.006662578058194535,
+          0.006643178274975387,
+          -0.002760417576646644,
+          -0.0,
+          0.005764016274327649,
+          -0.0014114085463915794,
+          -0.0
+        ],
+        [
+          0.09786494327231339,
+          0.0,
+          0.0,
+          -0.026478687643359557,
+          0.026401588238936517,
+          0.02000522785061949,
+          0.0,
+          -0.0014114085463915796,
+          0.37656258979069646,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.666667,
+          "Down": 0.133333,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 71.4432,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1090_11090",
+          "EXP_TRN_1091_11091",
+          "EXP_TRN_1092_11092",
+          "EXP_TRN_1093_11093",
+          "EXP_TRN_1094_11094",
+          "EXP_TRN_1095_11095",
+          "EXP_TRN_1096_11096",
+          "EXP_TRN_1097_11097",
+          "EXP_TRN_1098_11098",
+          "EXP_TRN_1099_11099"
+        ],
+        "seeds": [
+          11090,
+          11091,
+          11092,
+          11093,
+          11094,
+          11095,
+          11096,
+          11097,
+          11098,
+          11099
+        ]
+      }
+    },
+    "PAIR::broker_backlog+consumer_slowdown": {
+      "hypothesis_id": "PAIR::broker_backlog+consumer_slowdown",
+      "mode": "PAIR",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 4.666666666666667,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 4.1,
+        "broker_pending_count__slope": 1.45,
+        "consumer_latency_p99_ms__max": 114.59080000000002,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 27.999800000000004,
+        "processor_to_consumer_latency_ratio": 0.27811583109471993,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.6666666666666665,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.395811402901264,
+        "broker_pending_count__slope": 0.15,
+        "consumer_latency_p99_ms__max": 107.53726381752514,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 18.79254555295796,
+        "processor_to_consumer_latency_ratio": 0.10828516695994696,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 4.166666666666666,
+        "broker_pending_count__slope": 1.5,
+        "consumer_latency_p99_ms__max": 77.86500000000001,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 19.136000000000003,
+        "processor_to_consumer_latency_ratio": 0.26770896681828904,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.49999999999999956,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 14.911000000000008,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 2.2639999999999993,
+        "processor_to_consumer_latency_ratio": 0.02423768598135173,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 3.6666666666666665,
+        "broker_pending_count__slope": 1.5,
+        "consumer_latency_p99_ms__max": 63.91875,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 17.57475,
+        "processor_to_consumer_latency_ratio": 0.2294647133236712,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 4.333333333333333,
+        "broker_pending_count__slope": 1.5,
+        "consumer_latency_p99_ms__max": 109.20125,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 25.359,
+        "processor_to_consumer_latency_ratio": 0.2823992108220591,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          1.3779149519890257,
+          0.0,
+          0.0,
+          0.08888888888888904,
+          -0.027510420470674347,
+          0.3026865871091388,
+          0.0,
+          0.34223058865930645,
+          0.07693845299197206,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.08888888888888904,
+          0.0,
+          0.0,
+          6.766666666666662,
+          0.03713906763541011,
+          0.3129659192572613,
+          0.0,
+          1.4126383129987223,
+          0.42888177416405404,
+          0.0
+        ],
+        [
+          -0.027510420470674347,
+          0.0,
+          0.0,
+          0.03713906763541011,
+          0.8448275862068966,
+          -0.9507086963472677,
+          0.0,
+          -0.41245521656553086,
+          0.12256951944284038,
+          0.0
+        ],
+        [
+          0.3026865871091388,
+          0.0,
+          0.0,
+          0.3129659192572613,
+          -0.9507086963472677,
+          30.999248091740327,
+          0.0,
+          4.76237103196403,
+          -0.880265332574401,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.34223058865930645,
+          0.0,
+          0.0,
+          1.4126383129987223,
+          -0.41245521656553086,
+          4.76237103196403,
+          0.0,
+          18.889924569050347,
+          0.9551295804879557,
+          0.0
+        ],
+        [
+          0.07693845299197206,
+          0.0,
+          0.0,
+          0.42888177416405404,
+          0.12256951944284038,
+          -0.880265332574401,
+          0.0,
+          0.9551295804879557,
+          3.0561913936680694,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          0.731113903907022,
+          0.0,
+          0.0,
+          -0.006251915979569008,
+          0.015295443244346825,
+          -0.005506018727212996,
+          0.0,
+          -0.010220042817944643,
+          -0.016533482601874268,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.006251915979569008,
+          0.0,
+          0.0,
+          0.1512309089452883,
+          -0.010121830676709364,
+          -0.0006860146256002637,
+          0.0,
+          -0.010353255195173564,
+          -0.017621185173202183,
+          0.0
+        ],
+        [
+          0.01529544324434679,
+          -0.0,
+          -0.0,
+          -0.01012183067670936,
+          1.2392707195841957,
+          0.033366587167801914,
+          -0.0,
+          0.021440346690565732,
+          -0.04575610522342042,
+          -0.0
+        ],
+        [
+          -0.005506018727213001,
+          0.0,
+          0.0,
+          -0.0006860146256002617,
+          0.03336658716780161,
+          0.03498357463417469,
+          0.0,
+          -0.008528631843760171,
+          0.01163830700096022,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.010220042817944643,
+          0.0,
+          0.0,
+          -0.010353255195173565,
+          0.021440346690565763,
+          -0.00852863184376017,
+          0.0,
+          0.057505910362296374,
+          -0.019578077263218606,
+          0.0
+        ],
+        [
+          -0.016533482601874264,
+          0.0,
+          0.0,
+          -0.017621185173202186,
+          -0.04575610522342037,
+          0.011638307000960217,
+          0.0,
+          -0.019578077263218606,
+          0.3413994851992662,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.066667,
+          "Down": 0.2,
+          "Flat": 0.6,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 20.218,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1100_11100",
+          "EXP_TRN_1101_11101",
+          "EXP_TRN_1102_11102",
+          "EXP_TRN_1103_11103",
+          "EXP_TRN_1104_11104",
+          "EXP_TRN_1105_11105",
+          "EXP_TRN_1106_11106",
+          "EXP_TRN_1107_11107",
+          "EXP_TRN_1108_11108",
+          "EXP_TRN_1109_11109"
+        ],
+        "seeds": [
+          11100,
+          11101,
+          11102,
+          11103,
+          11104,
+          11105,
+          11106,
+          11107,
+          11108,
+          11109
+        ]
+      }
+    },
+    "PAIR::broker_backlog+schema_corruption": {
+      "hypothesis_id": "PAIR::broker_backlog+schema_corruption",
+      "mode": "PAIR",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 4.666666666666667,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 4.133333333333333,
+        "broker_pending_count__slope": 1.35,
+        "consumer_latency_p99_ms__max": 76.43469999999999,
+        "validator_error_rate__mean": 0.13113999999999998,
+        "processor_latency_p99_ms__max": 28.1627,
+        "processor_to_consumer_latency_ratio": 0.35848153542983413,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.6666666666666665,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.3055050463303894,
+        "broker_pending_count__slope": 0.22912878474779202,
+        "consumer_latency_p99_ms__max": 11.469085883800853,
+        "validator_error_rate__mean": 0.0960881814908692,
+        "processor_latency_p99_ms__max": 15.147970669696981,
+        "processor_to_consumer_latency_ratio": 0.16502122180753565,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 4.166666666666666,
+        "broker_pending_count__slope": 1.5,
+        "consumer_latency_p99_ms__max": 75.63,
+        "validator_error_rate__mean": 0.13076666666666667,
+        "processor_latency_p99_ms__max": 18.8565,
+        "processor_to_consumer_latency_ratio": 0.27121851390664475,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.16666666666666696,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 10.1965,
+        "validator_error_rate__mean": 0.06196666666666667,
+        "processor_latency_p99_ms__max": 6.508500000000001,
+        "processor_to_consumer_latency_ratio": 0.10174976842986858,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 4.0,
+        "broker_pending_count__slope": 1.125,
+        "consumer_latency_p99_ms__max": 68.971,
+        "validator_error_rate__mean": 0.06945,
+        "processor_latency_p99_ms__max": 17.83775,
+        "processor_to_consumer_latency_ratio": 0.2654565695831381,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 4.333333333333333,
+        "broker_pending_count__slope": 1.5,
+        "consumer_latency_p99_ms__max": 86.12424999999999,
+        "validator_error_rate__mean": 0.17165833333333333,
+        "processor_latency_p99_ms__max": 43.293499999999995,
+        "processor_to_consumer_latency_ratio": 0.5064943242155687,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          1.377914951989026,
+          0.0,
+          0.0,
+          -0.17777777777777728,
+          -0.08253126141202305,
+          0.0068691521415043255,
+          0.3885629629629629,
+          0.03813965363736995,
+          0.02371655035573674,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.17777777777777728,
+          0.0,
+          0.0,
+          4.233333333333329,
+          0.1485562705416408,
+          0.09272770751623992,
+          -0.6925688888888877,
+          -0.6987783004099853,
+          -0.6665931008551179,
+          0.0
+        ],
+        [
+          -0.08253126141202305,
+          0.0,
+          0.0,
+          0.1485562705416408,
+          1.3045977011494254,
+          0.09973216016716072,
+          -0.3312144582987309,
+          0.5613146702177106,
+          0.3522321525331252,
+          0.0
+        ],
+        [
+          0.0068691521415043255,
+          0.0,
+          0.0,
+          0.09272770751623992,
+          0.09973216016716072,
+          0.8469195531012459,
+          -0.19630110224258554,
+          0.3601292890243362,
+          0.1733980339775061,
+          0.0
+        ],
+        [
+          0.3885629629629629,
+          0.0,
+          0.0,
+          -0.6925688888888877,
+          -0.3312144582987309,
+          -0.19630110224258554,
+          4.6035282765432095,
+          -0.14115612045362105,
+          0.10120109782464128,
+          0.0
+        ],
+        [
+          0.03813965363736995,
+          0.0,
+          0.0,
+          -0.6987783004099853,
+          0.5613146702177106,
+          0.3601292890243362,
+          -0.14115612045362105,
+          12.448616866873966,
+          2.460518015606692,
+          0.0
+        ],
+        [
+          0.02371655035573674,
+          0.0,
+          0.0,
+          -0.6665931008551179,
+          0.3522321525331252,
+          0.1733980339775061,
+          0.10120109782464128,
+          2.460518015606692,
+          6.436562219604875,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          0.7471334291697456,
+          0.0,
+          0.0,
+          0.020756181907475826,
+          0.0329581120605332,
+          -0.02475343028107977,
+          -0.05870715870802201,
+          -0.002594135693947616,
+          0.0001746174335995701,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.020756181907475826,
+          0.0,
+          0.0,
+          0.24954163706145255,
+          -0.028120617073153442,
+          -0.026371093443066703,
+          0.03249840395608263,
+          0.011798226785232265,
+          0.0229951208551916,
+          0.0
+        ],
+        [
+          0.0329581120605332,
+          0.0,
+          0.0,
+          -0.028120617073153435,
+          0.8108765993118568,
+          -0.06186938497832394,
+          0.04858392392855001,
+          -0.028892764334298403,
+          -0.03546008161477431,
+          0.0
+        ],
+        [
+          -0.02475343028107977,
+          0.0,
+          0.0,
+          -0.026371093443066703,
+          -0.06186938497832394,
+          1.218399651514473,
+          0.04521026327042185,
+          -0.02906485452934688,
+          -0.021677436778373183,
+          0.0
+        ],
+        [
+          -0.05870715870802201,
+          0.0,
+          0.0,
+          0.03249840395608264,
+          0.04858392392855001,
+          0.04521026327042185,
+          0.23266064159214603,
+          0.0020822975697046067,
+          -0.004748760240305134,
+          0.0
+        ],
+        [
+          -0.002594135693947616,
+          0.0,
+          0.0,
+          0.011798226785232267,
+          -0.0288927643342984,
+          -0.029064854529346883,
+          0.0020822975697046063,
+          0.08920344915144479,
+          -0.030537191757154324,
+          0.0
+        ],
+        [
+          0.00017461743359956984,
+          0.0,
+          0.0,
+          0.0229951208551916,
+          -0.03546008161477432,
+          -0.02167743677837317,
+          -0.004748760240305134,
+          -0.030537191757154324,
+          0.1720159156124128,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.066667,
+          "Down": 0.2,
+          "Flat": 0.6,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 10.3569,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1110_11110",
+          "EXP_TRN_1111_11111",
+          "EXP_TRN_1112_11112",
+          "EXP_TRN_1113_11113",
+          "EXP_TRN_1114_11114",
+          "EXP_TRN_1115_11115",
+          "EXP_TRN_1116_11116",
+          "EXP_TRN_1117_11117",
+          "EXP_TRN_1118_11118",
+          "EXP_TRN_1119_11119"
+        ],
+        "seeds": [
+          11110,
+          11111,
+          11112,
+          11113,
+          11114,
+          11115,
+          11116,
+          11117,
+          11118,
+          11119
+        ]
+      }
+    },
+    "PAIR::broker_backlog+processor_slowdown": {
+      "hypothesis_id": "PAIR::broker_backlog+processor_slowdown",
+      "mode": "PAIR",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 4.1,
+        "broker_pending_count__slope": 1.35,
+        "consumer_latency_p99_ms__max": 107.0531,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 51.7428,
+        "processor_to_consumer_latency_ratio": 0.32219761509365047,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.3666666666666668,
+        "broker_pending_count__slope": 0.22912878474779202,
+        "consumer_latency_p99_ms__max": 93.84969064461534,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 98.99767704325188,
+        "processor_to_consumer_latency_ratio": 0.20422007824124802,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 4.0,
+        "broker_pending_count__slope": 1.5,
+        "consumer_latency_p99_ms__max": 77.01599999999999,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 18.8525,
+        "processor_to_consumer_latency_ratio": 0.2578221556935082,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.33333333333333326,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 11.907499999999999,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 1.0525000000000002,
+        "processor_to_consumer_latency_ratio": 0.03473254177786474,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 3.75,
+        "broker_pending_count__slope": 1.125,
+        "consumer_latency_p99_ms__max": 71.00825,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 18.10475,
+        "processor_to_consumer_latency_ratio": 0.2402317501260747,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 4.333333333333333,
+        "broker_pending_count__slope": 1.5,
+        "consumer_latency_p99_ms__max": 90.6315,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 20.146,
+        "processor_to_consumer_latency_ratio": 0.31992324305234077,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          5.877777777777774,
+          0.11141720290623056,
+          -1.1205858214267035,
+          0.0,
+          -6.0052260527536,
+          -0.8148567270310744,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.11141720290623056,
+          1.3045977011494252,
+          0.23531815118492486,
+          0.0,
+          1.4142833998499829,
+          0.2878085478343811,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          -1.1205858214267035,
+          0.23531815118492486,
+          23.729339394006956,
+          0.0,
+          32.221326268426985,
+          3.924076004865579,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          -6.0052260527536,
+          1.4142833998499829,
+          32.221326268426985,
+          0.0,
+          510.83897002361414,
+          19.558463196628914,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          -0.8148567270310744,
+          0.2878085478343811,
+          3.924076004865579,
+          0.0,
+          19.558463196628914,
+          9.591850875542844,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          -0.0,
+          0.17431013001686094,
+          -0.019599517390317078,
+          0.004777842156069321,
+          -0.0,
+          0.0013963988544400201,
+          0.010594270139178406,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          -0.01959951739031703,
+          0.774858845230904,
+          -0.003313607439046397,
+          0.0,
+          -0.001371701494155274,
+          -0.020762476352826038,
+          0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          -0.0,
+          0.0047778421560692895,
+          -0.0033136074390464816,
+          0.04803725943782359,
+          -0.0,
+          -0.002420514615540219,
+          -0.014211372911916206,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          -0.0,
+          0.0013963988544400292,
+          -0.0013717014941551963,
+          -0.00242051461554022,
+          -0.0,
+          0.0022631004726868793,
+          -0.003464590098302304,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.01059427013917836,
+          -0.0207624763528261,
+          -0.01421137291191622,
+          0.0,
+          -0.003464590098302303,
+          0.11865666080467832,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.733333,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 175.1404,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1120_11120",
+          "EXP_TRN_1121_11121",
+          "EXP_TRN_1122_11122",
+          "EXP_TRN_1123_11123",
+          "EXP_TRN_1124_11124",
+          "EXP_TRN_1125_11125",
+          "EXP_TRN_1126_11126",
+          "EXP_TRN_1127_11127",
+          "EXP_TRN_1128_11128",
+          "EXP_TRN_1129_11129"
+        ],
+        "seeds": [
+          11120,
+          11121,
+          11122,
+          11123,
+          11124,
+          11125,
+          11126,
+          11127,
+          11128,
+          11129
+        ]
+      }
+    },
+    "PAIR::consumer_slowdown+schema_corruption": {
+      "hypothesis_id": "PAIR::consumer_slowdown+schema_corruption",
+      "mode": "PAIR",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 4.833333333333334,
+        "validator_invalid_rate": 1.6666666666666667,
+        "broker_dead_letter_rate": 1.6666666666666667,
+        "broker_pending_count__mean": 1.4333333333333333,
+        "broker_pending_count__slope": 0.65,
+        "consumer_latency_p99_ms__max": 432.5647,
+        "validator_error_rate__mean": 0.18675000000000003,
+        "processor_latency_p99_ms__max": 24.057100000000002,
+        "processor_to_consumer_latency_ratio": 0.05485653476274819,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.5,
+        "validator_invalid_rate": 1.2909944487358056,
+        "broker_dead_letter_rate": 1.2909944487358056,
+        "broker_pending_count__mean": 0.334995854037363,
+        "broker_pending_count__slope": 0.45,
+        "consumer_latency_p99_ms__max": 53.591477757288985,
+        "validator_error_rate__mean": 0.15204341868909244,
+        "processor_latency_p99_ms__max": 13.856188570093872,
+        "processor_to_consumer_latency_ratio": 0.026079243211140152,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 1.6666666666666667,
+        "broker_dead_letter_rate": 1.6666666666666667,
+        "broker_pending_count__mean": 1.3333333333333333,
+        "broker_pending_count__slope": 0.5,
+        "consumer_latency_p99_ms__max": 440.4045,
+        "validator_error_rate__mean": 0.14305,
+        "processor_latency_p99_ms__max": 20.0905,
+        "processor_to_consumer_latency_ratio": 0.043871262976395806,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 1.6666666666666667,
+        "broker_dead_letter_rate": 1.6666666666666667,
+        "broker_pending_count__mean": 0.16666666666666663,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 37.84649999999999,
+        "validator_error_rate__mean": 0.09953333333333333,
+        "processor_latency_p99_ms__max": 2.0229999999999997,
+        "processor_to_consumer_latency_ratio": 0.0028556863911585254,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.4166666666666667,
+        "broker_dead_letter_rate": 0.4166666666666667,
+        "broker_pending_count__mean": 1.3333333333333333,
+        "broker_pending_count__slope": 0.5,
+        "consumer_latency_p99_ms__max": 413.01800000000003,
+        "validator_error_rate__mean": 0.075,
+        "processor_latency_p99_ms__max": 17.78425,
+        "processor_to_consumer_latency_ratio": 0.04175212755843752,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 2.916666666666667,
+        "broker_dead_letter_rate": 2.916666666666667,
+        "broker_pending_count__mean": 1.5833333333333335,
+        "broker_pending_count__slope": 0.5,
+        "consumer_latency_p99_ms__max": 475.615,
+        "validator_error_rate__mean": 0.28518333333333334,
+        "processor_latency_p99_ms__max": 21.31575,
+        "processor_to_consumer_latency_ratio": 0.05175361097259973,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          0.9938271604938272,
+          5.112508496113375e-17,
+          5.112508496113375e-17,
+          0.19259259259259245,
+          0.1788177330593834,
+          -0.008124683312056645,
+          -0.17074074074074072,
+          0.10131607200061686,
+          0.014588126823758022,
+          0.0
+        ],
+        [
+          5.112508496113375e-17,
+          741.2407407407408,
+          222.22222222222226,
+          -8.888888888888888,
+          -4.126563070601153,
+          -15.278576497989224,
+          20.653333333333332,
+          -0.9140431623486743,
+          0.39983245872518336,
+          0.0
+        ],
+        [
+          5.112508496113375e-17,
+          222.22222222222226,
+          741.2407407407408,
+          -8.888888888888888,
+          -4.126563070601153,
+          -15.278576497989224,
+          20.653333333333332,
+          -0.9140431623486743,
+          0.39983245872518336,
+          0.0
+        ],
+        [
+          0.19259259259259245,
+          -8.888888888888888,
+          -8.888888888888888,
+          4.988888888888886,
+          0.2599734734478724,
+          0.7521090400920987,
+          -0.8089555555555551,
+          -0.11654483287759368,
+          -0.03881089282462683,
+          0.0
+        ],
+        [
+          0.1788177330593834,
+          -4.126563070601153,
+          -4.126563070601153,
+          0.2599734734478724,
+          3.6034482758620685,
+          0.3762250242839902,
+          -0.902376179463707,
+          1.0197641066174052,
+          0.11993410462829163,
+          0.0
+        ],
+        [
+          -0.008124683312056645,
+          -15.278576497989224,
+          -15.278576497989224,
+          0.7521090400920987,
+          0.3762250242839902,
+          8.074651108035546,
+          -1.3968340154399819,
+          1.1598752715048397,
+          0.07463458419923517,
+          0.0
+        ],
+        [
+          -0.17074074074074072,
+          20.653333333333332,
+          20.653333333333332,
+          -0.8089555555555551,
+          -0.902376179463707,
+          -1.3968340154399819,
+          10.774311629629626,
+          -0.9662821843298305,
+          -0.08478889819793202,
+          0.0
+        ],
+        [
+          0.10131607200061686,
+          -0.9140431623486743,
+          -0.9140431623486743,
+          -0.11654483287759368,
+          1.0197641066174052,
+          1.1598752715048397,
+          -0.9662821843298305,
+          10.497612382600451,
+          0.3558577372246425,
+          0.0
+        ],
+        [
+          0.014588126823758022,
+          0.39983245872518336,
+          0.39983245872518336,
+          -0.03881089282462683,
+          0.11993410462829163,
+          0.07463458419923517,
+          -0.08478889819793202,
+          0.3558577372246425,
+          0.648267305944622,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          1.0248682232999464,
+          -0.0007106719782574023,
+          -0.0007106719782574023,
+          -0.03898520019502092,
+          -0.045365072415667625,
+          0.007134458470620005,
+          0.012595629868986487,
+          -0.005248911554946031,
+          -0.012420001988886481,
+          0.0
+        ],
+        [
+          -0.0007106719782574023,
+          0.0015710200931951404,
+          -0.00035569343304741154,
+          0.0015444978951985966,
+          0.0007517489101059003,
+          0.0018327175475583433,
+          -0.0019588963281793733,
+          -0.00028910239090072716,
+          -0.0010887084821885784,
+          0.0
+        ],
+        [
+          -0.0007106719782574022,
+          -0.0003556934330474116,
+          0.0015710200931951402,
+          0.0015444978951985966,
+          0.0007517489101059003,
+          0.0018327175475583437,
+          -0.001958896328179373,
+          -0.0002891023909007272,
+          -0.0010887084821885784,
+          0.0
+        ],
+        [
+          -0.03898520019502092,
+          0.0015444978951985964,
+          0.0015444978951985964,
+          0.2113171044844445,
+          -0.008510809986185988,
+          -0.013092181637178717,
+          0.007512109354795134,
+          0.005527107292010145,
+          0.012653717333686781,
+          0.0
+        ],
+        [
+          -0.04536507241566761,
+          0.0007517489101058999,
+          0.0007517489101059004,
+          -0.008510809986185988,
+          0.29516144326451876,
+          -0.00319121236501947,
+          0.017527383973520536,
+          -0.024921193612074743,
+          -0.03868294632827583,
+          0.0
+        ],
+        [
+          0.0071344584706200045,
+          0.0018327175475583433,
+          0.0018327175475583433,
+          -0.013092181637178717,
+          -0.003191212365019472,
+          0.13558901096899456,
+          0.008128551064992643,
+          -0.013487195428465604,
+          -0.00975819393369228,
+          0.0
+        ],
+        [
+          0.01259562986898649,
+          -0.0019588963281793733,
+          -0.001958896328179373,
+          0.007512109354795133,
+          0.017527383973520532,
+          0.008128551064992646,
+          0.10424346342992673,
+          0.006324921202124496,
+          0.008566496835447397,
+          0.0
+        ],
+        [
+          -0.005248911554946033,
+          -0.00028910239090072716,
+          -0.0002891023909007272,
+          0.005527107292010146,
+          -0.02492119361207474,
+          -0.013487195428465605,
+          0.006324921202124496,
+          0.10143803770739777,
+          -0.047886799352338,
+          0.0
+        ],
+        [
+          -0.012420001988886481,
+          -0.0010887084821885786,
+          -0.0010887084821885786,
+          0.012653717333686783,
+          -0.038682946328275826,
+          -0.009758193933692282,
+          0.008566496835447397,
+          -0.047886799352338,
+          1.5806409090528706,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.066667,
+          "Down": 0.133333,
+          "Flat": 0.666667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.266667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.533333,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 481.4765,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1130_11130",
+          "EXP_TRN_1131_11131",
+          "EXP_TRN_1132_11132",
+          "EXP_TRN_1133_11133",
+          "EXP_TRN_1134_11134",
+          "EXP_TRN_1135_11135",
+          "EXP_TRN_1136_11136",
+          "EXP_TRN_1137_11137",
+          "EXP_TRN_1138_11138",
+          "EXP_TRN_1139_11139"
+        ],
+        "seeds": [
+          11130,
+          11131,
+          11132,
+          11133,
+          11134,
+          11135,
+          11136,
+          11137,
+          11138,
+          11139
+        ]
+      }
+    },
+    "PAIR::consumer_slowdown+processor_slowdown": {
+      "hypothesis_id": "PAIR::consumer_slowdown+processor_slowdown",
+      "mode": "PAIR",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 4.833333333333334,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.3666666666666667,
+        "broker_pending_count__slope": 0.1,
+        "consumer_latency_p99_ms__max": 628.7544999999999,
+        "validator_error_rate__mean": 0.009089999999999999,
+        "processor_latency_p99_ms__max": 322.0633000000001,
+        "processor_to_consumer_latency_ratio": 0.5093588559884995,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.5,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.4068851871911235,
+        "broker_pending_count__slope": 0.30000000000000004,
+        "consumer_latency_p99_ms__max": 94.93048264625013,
+        "validator_error_rate__mean": 0.02727,
+        "processor_latency_p99_ms__max": 65.85008230070787,
+        "processor_to_consumer_latency_ratio": 0.04841241391864078,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.3333333333333333,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 623.037,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 324.257,
+        "processor_to_consumer_latency_ratio": 0.5116416441593293,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 0.3333333333333335,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 66.69850000000002,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 52.791,
+        "processor_to_consumer_latency_ratio": 0.043199905028343616,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.3333333333333333,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 555.23875,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 266.97075,
+        "processor_to_consumer_latency_ratio": 0.4749229456924322,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 0.0,
+        "broker_dead_letter_rate": 0.0,
+        "broker_pending_count__mean": 1.6666666666666667,
+        "broker_pending_count__slope": 0.375,
+        "consumer_latency_p99_ms__max": 666.9185,
+        "validator_error_rate__mean": 0.0,
+        "processor_latency_p99_ms__max": 363.5245,
+        "processor_to_consumer_latency_ratio": 0.5512818551090641,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          0.9938271604938272,
+          0.0,
+          0.0,
+          0.014814814814814826,
+          0.027510420470674354,
+          -0.10561222173219138,
+          0.013466666666666665,
+          -0.46351128762701327,
+          -0.024913756261797138,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.014814814814814826,
+          0.0,
+          0.0,
+          7.12222222222222,
+          -0.27235316265967613,
+          -1.4190838641634163,
+          -0.01212000000000001,
+          -0.9699243937672314,
+          0.21706254026274602,
+          0.0
+        ],
+        [
+          0.027510420470674354,
+          0.0,
+          0.0,
+          -0.27235316265967613,
+          1.8793103448275863,
+          -0.8718659139226647,
+          0.09002509994823475,
+          -2.958785489102262,
+          -0.106578946975151,
+          0.0
+        ],
+        [
+          -0.10561222173219138,
+          0.0,
+          0.0,
+          -1.4190838641634163,
+          -0.8718659139226647,
+          24.26744766940766,
+          0.08638659645408396,
+          20.03481422274866,
+          0.4098259727320828,
+          0.0
+        ],
+        [
+          0.013466666666666665,
+          0.0,
+          0.0,
+          -0.01212000000000001,
+          0.09002509994823475,
+          0.08638659645408396,
+          0.8305123999999997,
+          0.5988356226800859,
+          0.04198240251452836,
+          0.0
+        ],
+        [
+          -0.46351128762701327,
+          0.0,
+          0.0,
+          -0.9699243937672314,
+          -2.958785489102262,
+          20.03481422274866,
+          0.5988356226800859,
+          226.29866440762788,
+          2.363689382421622,
+          0.0
+        ],
+        [
+          -0.024913756261797138,
+          0.0,
+          0.0,
+          0.21706254026274602,
+          -0.106578946975151,
+          0.4098259727320828,
+          0.04198240251452836,
+          2.363689382421622,
+          1.0109388226180331,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          1.008240764241074,
+          0.0,
+          0.0,
+          -0.002441724636172779,
+          -0.009567465300347125,
+          0.0023337725741299207,
+          -0.017748587047110912,
+          0.0015556050804214027,
+          0.02051667347518503,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0024417246361727795,
+          0.0,
+          0.0,
+          0.14430322875520188,
+          0.024155307861083445,
+          0.009498527971273162,
+          -0.00008941229781464248,
+          0.0004371305348807657,
+          -0.03336645149052463,
+          0.0
+        ],
+        [
+          -0.009567465300347132,
+          -0.0,
+          -0.0,
+          0.024155307861083445,
+          0.5576280463174188,
+          0.01630216669706699,
+          -0.06759469955663744,
+          0.005732646525993705,
+          0.0361608200342544,
+          -0.0
+        ],
+        [
+          0.0023337725741299216,
+          0.0,
+          0.0,
+          0.009498527971273162,
+          0.016302166697066956,
+          0.04556291212166967,
+          -0.0032579697503831505,
+          -0.0036617060513523913,
+          -0.010037319024955877,
+          0.0
+        ],
+        [
+          -0.01774858704711091,
+          0.0,
+          0.0,
+          -0.00008941229781464659,
+          -0.06759469955663754,
+          -0.0032579697503831496,
+          1.2169117278465016,
+          -0.003341031395036632,
+          -0.04894803090964828,
+          0.0
+        ],
+        [
+          0.0015556050804214053,
+          0.0,
+          0.0,
+          0.0004371305348807623,
+          0.0057326465259936185,
+          -0.003661706051352391,
+          -0.0033410313950366275,
+          0.004929676766302838,
+          -0.00935412402700082,
+          0.0
+        ],
+        [
+          0.02051667347518503,
+          0.0,
+          0.0,
+          -0.03336645149052464,
+          0.03616082003425442,
+          -0.010037319024955872,
+          -0.048948030909648284,
+          -0.009354124027000827,
+          1.0286344401769085,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.066667,
+          "Down": 0.133333,
+          "Flat": 0.666667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.733333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 83.4534,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1140_11140",
+          "EXP_TRN_1141_11141",
+          "EXP_TRN_1142_11142",
+          "EXP_TRN_1143_11143",
+          "EXP_TRN_1144_11144",
+          "EXP_TRN_1145_11145",
+          "EXP_TRN_1146_11146",
+          "EXP_TRN_1147_11147",
+          "EXP_TRN_1148_11148",
+          "EXP_TRN_1149_11149"
+        ],
+        "seeds": [
+          11140,
+          11141,
+          11142,
+          11143,
+          11144,
+          11145,
+          11146,
+          11147,
+          11148,
+          11149
+        ]
+      }
+    },
+    "PAIR::processor_slowdown+schema_corruption": {
+      "hypothesis_id": "PAIR::processor_slowdown+schema_corruption",
+      "mode": "PAIR",
+      "sample_count": 10,
+      "feature_names": [
+        "producer_gen_rate",
+        "validator_invalid_rate",
+        "broker_dead_letter_rate",
+        "broker_pending_count__mean",
+        "broker_pending_count__slope",
+        "consumer_latency_p99_ms__max",
+        "validator_error_rate__mean",
+        "processor_latency_p99_ms__max",
+        "processor_to_consumer_latency_ratio",
+        "unhealthy_service_count__mean"
+      ],
+      "mean": {
+        "producer_gen_rate": 4.666666666666667,
+        "validator_invalid_rate": 4.0,
+        "broker_dead_letter_rate": 4.0,
+        "broker_pending_count__mean": 0.5666666666666667,
+        "broker_pending_count__slope": 0.05,
+        "consumer_latency_p99_ms__max": 332.8057,
+        "validator_error_rate__mean": 0.3341233333333334,
+        "processor_latency_p99_ms__max": 291.90610000000004,
+        "processor_to_consumer_latency_ratio": 0.8194660485387486,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "std": {
+        "producer_gen_rate": 0.6666666666666665,
+        "validator_invalid_rate": 2.0,
+        "broker_dead_letter_rate": 2.0,
+        "broker_pending_count__mean": 0.2603416558635552,
+        "broker_pending_count__slope": 0.47169905660283024,
+        "consumer_latency_p99_ms__max": 109.14227867609324,
+        "validator_error_rate__mean": 0.0945977425734885,
+        "processor_latency_p99_ms__max": 112.4157774918183,
+        "processor_to_consumer_latency_ratio": 0.19425038289807942,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "median": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 4.166666666666667,
+        "broker_dead_letter_rate": 4.166666666666667,
+        "broker_pending_count__mean": 0.5,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 357.9095,
+        "validator_error_rate__mean": 0.34623333333333334,
+        "processor_latency_p99_ms__max": 322.60699999999997,
+        "processor_to_consumer_latency_ratio": 0.8999108848445967,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "mad": {
+        "producer_gen_rate": 0.0,
+        "validator_invalid_rate": 0.8333333333333335,
+        "broker_dead_letter_rate": 0.8333333333333335,
+        "broker_pending_count__mean": 0.16666666666666669,
+        "broker_pending_count__slope": 0.5,
+        "consumer_latency_p99_ms__max": 63.36850000000001,
+        "validator_error_rate__mean": 0.03373333333333334,
+        "processor_latency_p99_ms__max": 61.07200000000003,
+        "processor_to_consumer_latency_ratio": 0.010813941560574192,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q25": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 3.3333333333333335,
+        "broker_dead_letter_rate": 3.3333333333333335,
+        "broker_pending_count__mean": 0.3333333333333333,
+        "broker_pending_count__slope": 0.0,
+        "consumer_latency_p99_ms__max": 287.5965,
+        "validator_error_rate__mean": 0.31101666666666666,
+        "processor_latency_p99_ms__max": 240.49724999999998,
+        "processor_to_consumer_latency_ratio": 0.8592265041333238,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "q75": {
+        "producer_gen_rate": 5.0,
+        "validator_invalid_rate": 5.0,
+        "broker_dead_letter_rate": 5.0,
+        "broker_pending_count__mean": 0.6666666666666666,
+        "broker_pending_count__slope": 0.5,
+        "consumer_latency_p99_ms__max": 410.3115,
+        "validator_error_rate__mean": 0.36160833333333336,
+        "processor_latency_p99_ms__max": 374.546,
+        "processor_to_consumer_latency_ratio": 0.907159021752527,
+        "unhealthy_service_count__mean": 0.0
+      },
+      "cov_matrix": [
+        [
+          1.3779149519890257,
+          -5.432098765432098,
+          -5.432098765432098,
+          -0.237037037037037,
+          0.1650625228240461,
+          -0.4360890295335934,
+          -0.006449382716049367,
+          -2.091231333215056,
+          -0.18316569829885435,
+          0.0
+        ],
+        [
+          -5.432098765432098,
+          1778.2777777777774,
+          533.3333333333333,
+          -1.7777777777777752,
+          -4.951875684721384,
+          10.446867427023992,
+          7.646074074074073,
+          52.31348041823658,
+          -2.7277137305707364,
+          0.0
+        ],
+        [
+          -5.432098765432098,
+          533.3333333333333,
+          1778.2777777777774,
+          -1.7777777777777752,
+          -4.951875684721384,
+          10.446867427023992,
+          7.646074074074073,
+          52.31348041823658,
+          -2.7277137305707364,
+          0.0
+        ],
+        [
+          -0.237037037037037,
+          -1.7777777777777752,
+          -1.7777777777777752,
+          3.211111111111111,
+          -0.5818453929547627,
+          1.2355934871371632,
+          -0.7270177777777779,
+          5.64443253033459,
+          0.4970144854855289,
+          0.0
+        ],
+        [
+          0.1650625228240461,
+          -4.951875684721384,
+          -4.951875684721384,
+          -0.5818453929547627,
+          3.909961685823756,
+          -1.0543323018996658,
+          0.5222702019044939,
+          -4.265186688607628,
+          0.0303636783458663,
+          0.0
+        ],
+        [
+          -0.4360890295335934,
+          10.446867427023992,
+          10.446867427023992,
+          1.2355934871371632,
+          -1.0543323018996658,
+          31.91645672888064,
+          -1.9840100528941345,
+          42.94459027881355,
+          4.363690893626643,
+          0.0
+        ],
+        [
+          -0.006449382716049367,
+          7.646074074074073,
+          7.646074074074073,
+          -0.7270177777777779,
+          0.5222702019044939,
+          -1.9840100528941345,
+          4.477214622222222,
+          -8.731841700245761,
+          -0.9409296154713773,
+          0.0
+        ],
+        [
+          -2.091231333215056,
+          52.31348041823658,
+          52.31348041823658,
+          5.64443253033459,
+          -4.265186688607628,
+          42.94459027881355,
+          -8.731841700245761,
+          658.5566186802866,
+          20.046749226516134,
+          0.0
+        ],
+        [
+          -0.18316569829885435,
+          -2.7277137305707364,
+          -2.7277137305707364,
+          0.4970144854855289,
+          0.0303636783458663,
+          4.363690893626643,
+          -0.9409296154713773,
+          20.046749226516134,
+          8.72581985783975,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "cov_inv": [
+        [
+          0.7548565452230486,
+          0.0016993961546948651,
+          0.0016993961546948038,
+          0.05161090388247534,
+          -0.019203582829678198,
+          0.004381275351106728,
+          0.012246937208079003,
+          0.0011141788332980642,
+          0.010604825180123767,
+          -0.0
+        ],
+        [
+          0.0016993961546948474,
+          0.0006281934667852982,
+          -0.0001750552279355732,
+          0.00037705476273928936,
+          0.0005900331735024118,
+          -0.0001535817880118797,
+          -0.0008748249187760231,
+          -0.00003842940625630415,
+          0.00022455250054824238,
+          -0.0
+        ],
+        [
+          0.0016993961546948474,
+          -0.00017505522793557308,
+          0.0006281934667852981,
+          0.00037705476273928936,
+          0.0005900331735024118,
+          -0.0001535817880118797,
+          -0.0008748249187760231,
+          -0.00003842940625630415,
+          0.00022455250054824238,
+          -0.0
+        ],
+        [
+          0.05161090388247582,
+          0.0003770547627392927,
+          0.0003770547627392883,
+          0.33833389907449296,
+          0.04048817299903797,
+          -0.005815956640719539,
+          0.042184500283662364,
+          -0.001366874044288898,
+          -0.0074953200604591,
+          0.0
+        ],
+        [
+          -0.019203582829678077,
+          0.0005900331735024127,
+          0.0005900331735024112,
+          0.040488172999038015,
+          0.26994951111058774,
+          0.005415253930022865,
+          -0.025082868336895346,
+          0.0008875785248543514,
+          -0.01073173600073959,
+          0.0
+        ],
+        [
+          0.0043812753511065245,
+          -0.00015358178801187992,
+          -0.00015358178801188054,
+          -0.005815956640719582,
+          0.005415253930022862,
+          0.03658564117725524,
+          0.009027666992192018,
+          -0.0017470843704580033,
+          -0.0130004786808521,
+          -0.0
+        ],
+        [
+          0.012246937208078904,
+          -0.0008748249187760231,
+          -0.0008748249187760231,
+          0.042184500283662295,
+          -0.025082868336895343,
+          0.009027666992191985,
+          0.24699109793259713,
+          0.00187732183117289,
+          0.015200756847423998,
+          0.0
+        ],
+        [
+          0.0011141788332980844,
+          -0.00003842940625630416,
+          -0.00003842940625630409,
+          -0.0013668740442889177,
+          0.0008875785248543518,
+          -0.001747084370458007,
+          0.0018773218311728692,
+          0.0017734056470264056,
+          -0.002923967979533862,
+          0.0
+        ],
+        [
+          0.010604825180123881,
+          0.00022455250054824187,
+          0.00022455250054824382,
+          -0.007495320060459015,
+          -0.01073173600073958,
+          -0.013000478680852098,
+          0.015200756847424042,
+          -0.002923967979533864,
+          0.13028776571054562,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "categorical_probs": {
+        "producer_gen_rate": {
+          "Stopped": 0.066667,
+          "Down": 0.2,
+          "Flat": 0.6,
+          "Up": 0.066667,
+          "Missing": 0.066667
+        },
+        "broker_pending_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "consumer_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "validator_invalid_rate": {
+          "Stopped": 0.133333,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.666667,
+          "Missing": 0.066667
+        },
+        "processor_latency_p99_max": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        },
+        "processor_throughput_mean": {
+          "Stopped": 0.066667,
+          "Down": 0.066667,
+          "Flat": 0.066667,
+          "Up": 0.066667,
+          "Missing": 0.733333
+        }
+      },
+      "uncertainty": 1350.0493,
+      "training_provenance": {
+        "experiment_ids": [
+          "EXP_TRN_1150_11150",
+          "EXP_TRN_1151_11151",
+          "EXP_TRN_1152_11152",
+          "EXP_TRN_1153_11153",
+          "EXP_TRN_1154_11154",
+          "EXP_TRN_1155_11155",
+          "EXP_TRN_1156_11156",
+          "EXP_TRN_1157_11157",
+          "EXP_TRN_1158_11158",
+          "EXP_TRN_1159_11159"
+        ],
+        "seeds": [
+          11150,
+          11151,
+          11152,
+          11153,
+          11154,
+          11155,
+          11156,
+          11157,
+          11158,
+          11159
+        ]
+      }
+    }
+  },
+  "pair_non_additivity": {
+    "PAIR::broker_backlog+producer_slowdown": 0.6867,
+    "PAIR::consumer_slowdown+producer_slowdown": 0.8032,
+    "PAIR::producer_slowdown+schema_corruption": 0.9961,
+    "PAIR::processor_slowdown+producer_slowdown": 0.1051,
+    "PAIR::broker_backlog+consumer_slowdown": 0.8285,
+    "PAIR::broker_backlog+schema_corruption": 0.9743,
+    "PAIR::broker_backlog+processor_slowdown": 0.8587,
+    "PAIR::consumer_slowdown+schema_corruption": 0.5761,
+    "PAIR::consumer_slowdown+processor_slowdown": 0.3478,
+    "PAIR::processor_slowdown+schema_corruption": 0.0953
+  },
+  "training_metadata": {
+    "train_record_count": 160,
+    "hypotheses_trained": [
+      "NORMAL",
+      "PAIR::broker_backlog+consumer_slowdown",
+      "PAIR::broker_backlog+processor_slowdown",
+      "PAIR::broker_backlog+producer_slowdown",
+      "PAIR::broker_backlog+schema_corruption",
+      "PAIR::consumer_slowdown+processor_slowdown",
+      "PAIR::consumer_slowdown+producer_slowdown",
+      "PAIR::consumer_slowdown+schema_corruption",
+      "PAIR::processor_slowdown+producer_slowdown",
+      "PAIR::processor_slowdown+schema_corruption",
+      "PAIR::producer_slowdown+schema_corruption",
+      "broker_backlog",
+      "consumer_slowdown",
+      "processor_slowdown",
+      "producer_slowdown",
+      "schema_corruption"
+    ],
+    "cov_shrinkage": 0.7
+  }
+}

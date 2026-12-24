@@ -1,0 +1,258 @@
+{
+  "phase3_nearest_fingerprint_baseline": {
+    "top1_accuracy": 0.7937
+  },
+  "marginal_independent_bayes_uniform": {
+    "top1_accuracy": 0.7875,
+    "top3_accuracy": 0.9313,
+    "log_loss": 1.0761,
+    "brier_score": 0.2763,
+    "ece": 0.1119
+  },
+  "covariance_gaussian_bayes_uniform": {
+    "eval_count": 160,
+    "prior_scheme": "uniform",
+    "likelihood_mode": "covariance_gaussian",
+    "top1_accuracy": 0.7937,
+    "top1_wilson_95ci": [
+      0.7245,
+      0.8492
+    ],
+    "top3_accuracy": 0.9313,
+    "multiclass_log_loss": 1.0192,
+    "brier_score": 0.266,
+    "expected_calibration_error": 0.0969,
+    "calibration_bins": [
+      {
+        "bin": "[0.2, 0.3]",
+        "count": 1,
+        "mean_confidence": 0.2965,
+        "empirical_accuracy": 0.0
+      },
+      {
+        "bin": "[0.3, 0.4]",
+        "count": 3,
+        "mean_confidence": 0.3514,
+        "empirical_accuracy": 0.3333
+      },
+      {
+        "bin": "[0.4, 0.5]",
+        "count": 18,
+        "mean_confidence": 0.4497,
+        "empirical_accuracy": 0.2222
+      },
+      {
+        "bin": "[0.5, 0.6]",
+        "count": 5,
+        "mean_confidence": 0.5449,
+        "empirical_accuracy": 0.0
+      },
+      {
+        "bin": "[0.7, 0.8]",
+        "count": 3,
+        "mean_confidence": 0.782,
+        "empirical_accuracy": 0.3333
+      },
+      {
+        "bin": "[0.8, 0.9]",
+        "count": 13,
+        "mean_confidence": 0.8768,
+        "empirical_accuracy": 0.7692
+      },
+      {
+        "bin": "[0.9, 1.0]",
+        "count": 117,
+        "mean_confidence": 0.9965,
+        "empirical_accuracy": 0.9487
+      }
+    ],
+    "normal_vs_fault_discrimination": {
+      "normal_specificity": 0.7,
+      "fault_sensitivity": 1.0
+    },
+    "single_vs_pair_mode_accuracy": 0.8933,
+    "per_hypothesis": {
+      "NORMAL": {
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235,
+        "support": 10
+      },
+      "producer_slowdown": {
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1": 0.9091,
+        "support": 10
+      },
+      "broker_backlog": {
+        "precision": 0.4286,
+        "recall": 0.3,
+        "f1": 0.3529,
+        "support": 10
+      },
+      "consumer_slowdown": {
+        "precision": 0.7692,
+        "recall": 1.0,
+        "f1": 0.8696,
+        "support": 10
+      },
+      "schema_corruption": {
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1": 0.9091,
+        "support": 10
+      },
+      "processor_slowdown": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "support": 10
+      },
+      "PAIR::broker_backlog+producer_slowdown": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10
+      },
+      "PAIR::consumer_slowdown+producer_slowdown": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10
+      },
+      "PAIR::producer_slowdown+schema_corruption": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "support": 10
+      },
+      "PAIR::processor_slowdown+producer_slowdown": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10
+      },
+      "PAIR::broker_backlog+consumer_slowdown": {
+        "precision": 0.25,
+        "recall": 0.3,
+        "f1": 0.2727,
+        "support": 10
+      },
+      "PAIR::broker_backlog+schema_corruption": {
+        "precision": 0.4444,
+        "recall": 0.8,
+        "f1": 0.5714,
+        "support": 10
+      },
+      "PAIR::broker_backlog+processor_slowdown": {
+        "precision": 0.3333,
+        "recall": 0.1,
+        "f1": 0.1538,
+        "support": 10
+      },
+      "PAIR::consumer_slowdown+schema_corruption": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "support": 10
+      },
+      "PAIR::consumer_slowdown+processor_slowdown": {
+        "precision": 0.9091,
+        "recall": 1.0,
+        "f1": 0.9524,
+        "support": 10
+      },
+      "PAIR::processor_slowdown+schema_corruption": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "support": 10
+      }
+    },
+    "confusion_matrix": {
+      "NORMAL": {
+        "NORMAL": 7,
+        "consumer_slowdown": 3
+      },
+      "PAIR::broker_backlog+consumer_slowdown": {
+        "PAIR::broker_backlog+processor_slowdown": 1,
+        "PAIR::broker_backlog+schema_corruption": 3,
+        "broker_backlog": 3,
+        "PAIR::broker_backlog+consumer_slowdown": 3
+      },
+      "PAIR::broker_backlog+processor_slowdown": {
+        "PAIR::broker_backlog+schema_corruption": 5,
+        "PAIR::broker_backlog+processor_slowdown": 1,
+        "PAIR::broker_backlog+consumer_slowdown": 4
+      },
+      "PAIR::broker_backlog+producer_slowdown": {
+        "PAIR::broker_backlog+producer_slowdown": 10
+      },
+      "PAIR::broker_backlog+schema_corruption": {
+        "PAIR::broker_backlog+processor_slowdown": 1,
+        "PAIR::broker_backlog+schema_corruption": 8,
+        "broker_backlog": 1
+      },
+      "PAIR::consumer_slowdown+processor_slowdown": {
+        "PAIR::consumer_slowdown+processor_slowdown": 10
+      },
+      "PAIR::consumer_slowdown+producer_slowdown": {
+        "PAIR::consumer_slowdown+producer_slowdown": 10
+      },
+      "PAIR::consumer_slowdown+schema_corruption": {
+        "PAIR::consumer_slowdown+schema_corruption": 9,
+        "schema_corruption": 1
+      },
+      "PAIR::processor_slowdown+producer_slowdown": {
+        "PAIR::processor_slowdown+producer_slowdown": 10
+      },
+      "PAIR::processor_slowdown+schema_corruption": {
+        "PAIR::processor_slowdown+schema_corruption": 9,
+        "schema_corruption": 1
+      },
+      "PAIR::producer_slowdown+schema_corruption": {
+        "PAIR::producer_slowdown+schema_corruption": 8,
+        "producer_slowdown": 2
+      },
+      "broker_backlog": {
+        "broker_backlog": 3,
+        "PAIR::broker_backlog+schema_corruption": 2,
+        "PAIR::broker_backlog+consumer_slowdown": 5
+      },
+      "consumer_slowdown": {
+        "consumer_slowdown": 10
+      },
+      "processor_slowdown": {
+        "processor_slowdown": 9,
+        "PAIR::consumer_slowdown+processor_slowdown": 1
+      },
+      "producer_slowdown": {
+        "producer_slowdown": 10
+      },
+      "schema_corruption": {
+        "schema_corruption": 10
+      }
+    }
+  },
+  "covariance_gaussian_bayes_operational": {
+    "top1_accuracy": 0.8187,
+    "top3_accuracy": 0.925,
+    "log_loss": 1.0911,
+    "brier_score": 0.2711,
+    "ece": 0.1
+  },
+  "missing_telemetry_robustness": {
+    "drop_10pct": {
+      "top1_accuracy": 0.7812,
+      "top3_accuracy": 0.9125,
+      "log_loss": 1.2103,
+      "brier_score": 0.2864
+    },
+    "drop_25pct": {
+      "top1_accuracy": 0.7875,
+      "top3_accuracy": 0.9437,
+      "log_loss": 1.0935,
+      "brier_score": 0.2937
+    }
+  }
+}

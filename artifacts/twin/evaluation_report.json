@@ -1,0 +1,205 @@
+{
+  "model_version": "twin-fp-v1.0",
+  "feature_version": "twin-feat-v1.0",
+  "eval_record_count": 32,
+  "overall_nearest_fingerprint_match_rate": 0.6562,
+  "normal_vs_fault_separation": {
+    "mean_normal_fit_on_normal": 0.2233,
+    "mean_normal_fit_on_fault": 0.0013
+  },
+  "single_vs_pair_mode_separability": 0.8667,
+  "per_hypothesis": {
+    "NORMAL": {
+      "eval_count": 2,
+      "mean_fit_score": 0.2233,
+      "std_fit_score": 0.2233,
+      "mean_mahalanobis": 41.3543,
+      "nearest_fingerprint_match_rate": 0.5
+    },
+    "PAIR::broker_backlog+consumer_slowdown": {
+      "eval_count": 2,
+      "mean_fit_score": 0.4449,
+      "std_fit_score": 0.4449,
+      "mean_mahalanobis": 14.9199,
+      "nearest_fingerprint_match_rate": 0.0
+    },
+    "PAIR::broker_backlog+processor_slowdown": {
+      "eval_count": 2,
+      "mean_fit_score": 0.8238,
+      "std_fit_score": 0.0967,
+      "mean_mahalanobis": 1.9061,
+      "nearest_fingerprint_match_rate": 0.5
+    },
+    "PAIR::broker_backlog+producer_slowdown": {
+      "eval_count": 2,
+      "mean_fit_score": 0.7925,
+      "std_fit_score": 0.0378,
+      "mean_mahalanobis": 2.1508,
+      "nearest_fingerprint_match_rate": 1.0
+    },
+    "PAIR::broker_backlog+schema_corruption": {
+      "eval_count": 2,
+      "mean_fit_score": 0.6502,
+      "std_fit_score": 0.0831,
+      "mean_mahalanobis": 2.9295,
+      "nearest_fingerprint_match_rate": 0.5
+    },
+    "PAIR::consumer_slowdown+processor_slowdown": {
+      "eval_count": 2,
+      "mean_fit_score": 0.0937,
+      "std_fit_score": 0.0895,
+      "mean_mahalanobis": 8.144,
+      "nearest_fingerprint_match_rate": 0.5
+    },
+    "PAIR::consumer_slowdown+producer_slowdown": {
+      "eval_count": 2,
+      "mean_fit_score": 0.4794,
+      "std_fit_score": 0.3646,
+      "mean_mahalanobis": 4.2107,
+      "nearest_fingerprint_match_rate": 0.5
+    },
+    "PAIR::consumer_slowdown+schema_corruption": {
+      "eval_count": 2,
+      "mean_fit_score": 0.7844,
+      "std_fit_score": 0.0356,
+      "mean_mahalanobis": 2.1987,
+      "nearest_fingerprint_match_rate": 1.0
+    },
+    "PAIR::processor_slowdown+producer_slowdown": {
+      "eval_count": 2,
+      "mean_fit_score": 0.0043,
+      "std_fit_score": 0.0022,
+      "mean_mahalanobis": 10.5721,
+      "nearest_fingerprint_match_rate": 0.0
+    },
+    "PAIR::processor_slowdown+schema_corruption": {
+      "eval_count": 2,
+      "mean_fit_score": 0.5028,
+      "std_fit_score": 0.2234,
+      "mean_mahalanobis": 3.79,
+      "nearest_fingerprint_match_rate": 1.0
+    },
+    "PAIR::producer_slowdown+schema_corruption": {
+      "eval_count": 2,
+      "mean_fit_score": 0.8253,
+      "std_fit_score": 0.0292,
+      "mean_mahalanobis": 1.9544,
+      "nearest_fingerprint_match_rate": 0.5
+    },
+    "broker_backlog": {
+      "eval_count": 2,
+      "mean_fit_score": 0.7542,
+      "std_fit_score": 0.1717,
+      "mean_mahalanobis": 2.2643,
+      "nearest_fingerprint_match_rate": 1.0
+    },
+    "consumer_slowdown": {
+      "eval_count": 2,
+      "mean_fit_score": 0.5503,
+      "std_fit_score": 0.1834,
+      "mean_mahalanobis": 3.4832,
+      "nearest_fingerprint_match_rate": 1.0
+    },
+    "processor_slowdown": {
+      "eval_count": 2,
+      "mean_fit_score": 0.5226,
+      "std_fit_score": 0.0227,
+      "mean_mahalanobis": 3.603,
+      "nearest_fingerprint_match_rate": 1.0
+    },
+    "producer_slowdown": {
+      "eval_count": 2,
+      "mean_fit_score": 0.7299,
+      "std_fit_score": 0.0585,
+      "mean_mahalanobis": 2.5017,
+      "nearest_fingerprint_match_rate": 1.0
+    },
+    "schema_corruption": {
+      "eval_count": 2,
+      "mean_fit_score": 0.3664,
+      "std_fit_score": 0.3664,
+      "mean_mahalanobis": 34.5952,
+      "nearest_fingerprint_match_rate": 0.5
+    }
+  },
+  "pair_non_additivity": {
+    "PAIR::broker_backlog+producer_slowdown": 1.4776,
+    "PAIR::consumer_slowdown+producer_slowdown": 0.3749,
+    "PAIR::producer_slowdown+schema_corruption": 0.9943,
+    "PAIR::processor_slowdown+producer_slowdown": 0.1406,
+    "PAIR::broker_backlog+consumer_slowdown": 0.6902,
+    "PAIR::broker_backlog+schema_corruption": 0.973,
+    "PAIR::broker_backlog+processor_slowdown": 0.7064,
+    "PAIR::consumer_slowdown+schema_corruption": 0.5338,
+    "PAIR::consumer_slowdown+processor_slowdown": 0.0799,
+    "PAIR::processor_slowdown+schema_corruption": 0.2731
+  },
+  "missing_telemetry_sensitivity": {
+    "drop_10pct": {
+      "mean_coverage": 1.0,
+      "nearest_fingerprint_match_rate": 0.7188
+    },
+    "drop_25pct": {
+      "mean_coverage": 0.9859,
+      "nearest_fingerprint_match_rate": 0.5938
+    }
+  },
+  "confusion_matrix": {
+    "NORMAL": {
+      "PAIR::processor_slowdown+schema_corruption": 1,
+      "NORMAL": 1
+    },
+    "PAIR::broker_backlog+consumer_slowdown": {
+      "PAIR::broker_backlog+processor_slowdown": 1,
+      "broker_backlog": 1
+    },
+    "PAIR::broker_backlog+processor_slowdown": {
+      "PAIR::broker_backlog+processor_slowdown": 1,
+      "broker_backlog": 1
+    },
+    "PAIR::broker_backlog+producer_slowdown": {
+      "PAIR::broker_backlog+producer_slowdown": 2
+    },
+    "PAIR::broker_backlog+schema_corruption": {
+      "PAIR::broker_backlog+consumer_slowdown": 1,
+      "PAIR::broker_backlog+schema_corruption": 1
+    },
+    "PAIR::consumer_slowdown+processor_slowdown": {
+      "PAIR::broker_backlog+processor_slowdown": 1,
+      "PAIR::consumer_slowdown+processor_slowdown": 1
+    },
+    "PAIR::consumer_slowdown+producer_slowdown": {
+      "PAIR::consumer_slowdown+producer_slowdown": 1,
+      "PAIR::producer_slowdown+schema_corruption": 1
+    },
+    "PAIR::consumer_slowdown+schema_corruption": {
+      "PAIR::consumer_slowdown+schema_corruption": 2
+    },
+    "PAIR::processor_slowdown+producer_slowdown": {
+      "PAIR::broker_backlog+producer_slowdown": 2
+    },
+    "PAIR::processor_slowdown+schema_corruption": {
+      "PAIR::processor_slowdown+schema_corruption": 2
+    },
+    "PAIR::producer_slowdown+schema_corruption": {
+      "PAIR::producer_slowdown+schema_corruption": 1,
+      "producer_slowdown": 1
+    },
+    "broker_backlog": {
+      "broker_backlog": 2
+    },
+    "consumer_slowdown": {
+      "consumer_slowdown": 2
+    },
+    "processor_slowdown": {
+      "processor_slowdown": 2
+    },
+    "producer_slowdown": {
+      "producer_slowdown": 2
+    },
+    "schema_corruption": {
+      "schema_corruption": 1,
+      "PAIR::consumer_slowdown+schema_corruption": 1
+    }
+  }
+}

@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.env/
+
+# Environment variables
+.env
+.env.*
+
+# Build files
+dist/
+build/
+coverage/
+
+# IDE
+.vscode/
+.idea/
+# SQLite databases and temporary files
+*.db
+*.db-shm
+*.db-wal
+
+# Runtime logs
+**/logs/
+
+# TypeScript build cache
+frontend/tsconfig.tsbuildinfo
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
+# Runtime logs
+**/logs/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Dependencies and environments
+node_modules/
+venv/
+.env
+.env.*

@@ -1,0 +1,10 @@
+[project]
+name = "tracewise"
+version = "0.1.0"
+description = "TRACEWISE 3.0 - Calibrated Differential Reenactment for Root-Cause Diagnosis"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"

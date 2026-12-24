@@ -1,0 +1,152 @@
+{
+  "passive": {
+    "known_cohort": {
+      "n": 160,
+      "accepted_rate": 0.0,
+      "accepted_accuracy": 0.0,
+      "selective_risk": 0.0,
+      "remaining_ambiguous_rate": 1.0,
+      "false_unknown_rate": 0.0
+    },
+    "efficiency": {
+      "mean_queries": 0.0,
+      "mean_total_cost": 0.0,
+      "mean_latency_ms": 0.0,
+      "mean_entropy_reduction": 0.0,
+      "entropy_reduction_per_query": 0.0,
+      "duplicate_observations": 0,
+      "overlapping_observations": 0
+    },
+    "information_gain_accuracy": {
+      "step_count": 0,
+      "spearman_corr_pred_vs_actual": 0.0,
+      "mae_nats": 0.0
+    },
+    "unknown_cohort": {
+      "n": 20,
+      "unknown_abstention_rate": 1.0,
+      "unknown_strict_detection_rate": 0.5,
+      "unknown_false_acceptance_rate": 0.0
+    }
+  },
+  "random": {
+    "known_cohort": {
+      "n": 160,
+      "accepted_rate": 0.0875,
+      "accepted_accuracy": 1.0,
+      "selective_risk": 0.0,
+      "remaining_ambiguous_rate": 0.9125,
+      "false_unknown_rate": 0.0
+    },
+    "efficiency": {
+      "mean_queries": 3.85,
+      "mean_total_cost": 6.315,
+      "mean_latency_ms": 98.625,
+      "mean_entropy_reduction": 0.5487,
+      "entropy_reduction_per_query": 0.1425,
+      "duplicate_observations": 0,
+      "overlapping_observations": 0
+    },
+    "information_gain_accuracy": {
+      "step_count": 616,
+      "spearman_corr_pred_vs_actual": 0.7268,
+      "mae_nats": 0.0623
+    },
+    "unknown_cohort": {
+      "n": 20,
+      "unknown_abstention_rate": 1.0,
+      "unknown_strict_detection_rate": 0.75,
+      "unknown_false_acceptance_rate": 0.0
+    }
+  },
+  "fixed_priority": {
+    "known_cohort": {
+      "n": 160,
+      "accepted_rate": 0.0875,
+      "accepted_accuracy": 1.0,
+      "selective_risk": 0.0,
+      "remaining_ambiguous_rate": 0.9125,
+      "false_unknown_rate": 0.0
+    },
+    "efficiency": {
+      "mean_queries": 3.8375,
+      "mean_total_cost": 5.72,
+      "mean_latency_ms": 90.0,
+      "mean_entropy_reduction": 0.5474,
+      "entropy_reduction_per_query": 0.1427,
+      "duplicate_observations": 0,
+      "overlapping_observations": 0
+    },
+    "information_gain_accuracy": {
+      "step_count": 614,
+      "spearman_corr_pred_vs_actual": 0.716,
+      "mae_nats": 0.0581
+    },
+    "unknown_cohort": {
+      "n": 20,
+      "unknown_abstention_rate": 1.0,
+      "unknown_strict_detection_rate": 0.75,
+      "unknown_false_acceptance_rate": 0.0
+    }
+  },
+  "ig_only": {
+    "known_cohort": {
+      "n": 160,
+      "accepted_rate": 0.0625,
+      "accepted_accuracy": 1.0,
+      "selective_risk": 0.0,
+      "remaining_ambiguous_rate": 0.9375,
+      "false_unknown_rate": 0.0
+    },
+    "efficiency": {
+      "mean_queries": 1.8125,
+      "mean_total_cost": 2.5,
+      "mean_latency_ms": 35.312,
+      "mean_entropy_reduction": 0.5486,
+      "entropy_reduction_per_query": 0.3027,
+      "duplicate_observations": 0,
+      "overlapping_observations": 0
+    },
+    "information_gain_accuracy": {
+      "step_count": 290,
+      "spearman_corr_pred_vs_actual": 0.7538,
+      "mae_nats": 0.1253
+    },
+    "unknown_cohort": {
+      "n": 20,
+      "unknown_abstention_rate": 1.0,
+      "unknown_strict_detection_rate": 0.75,
+      "unknown_false_acceptance_rate": 0.0
+    }
+  },
+  "cost_aware_ig": {
+    "known_cohort": {
+      "n": 160,
+      "accepted_rate": 0.0625,
+      "accepted_accuracy": 1.0,
+      "selective_risk": 0.0,
+      "remaining_ambiguous_rate": 0.9375,
+      "false_unknown_rate": 0.0
+    },
+    "efficiency": {
+      "mean_queries": 1.8125,
+      "mean_total_cost": 2.5,
+      "mean_latency_ms": 35.312,
+      "mean_entropy_reduction": 0.5486,
+      "entropy_reduction_per_query": 0.3027,
+      "duplicate_observations": 0,
+      "overlapping_observations": 0
+    },
+    "information_gain_accuracy": {
+      "step_count": 290,
+      "spearman_corr_pred_vs_actual": 0.7538,
+      "mae_nats": 0.1253
+    },
+    "unknown_cohort": {
+      "n": 20,
+      "unknown_abstention_rate": 1.0,
+      "unknown_strict_detection_rate": 0.75,
+      "unknown_false_acceptance_rate": 0.0
+    }
+  }
+}

@@ -1,0 +1,117 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tracewise
+      POSTGRES_PASSWORD: tracewise_dev_password
+      POSTGRES_DB: tracewise_ops
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tracewise -d tracewise_ops"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  telemetry:
+    build:
+      context: ..
+      dockerfile: logistics_platform/Dockerfile
+    command: uvicorn logistics_platform.telemetry.app:app --host 0.0.0.0 --port 8006
+    environment:
+      TW_PRODUCER_URL: http://producer:8001
+      TW_BROKER_URL: http://broker:8002
+      TW_CONSUMER_URL: http://consumer:8003
+      TW_VALIDATOR_URL: http://schema_validator:8004
+      TW_PROCESSOR_URL: http://processor:8005
+      TW_TELEMETRY_URL: http://telemetry:8006
+    ports:
+      - "8006:8006"
+
+  broker:
+    build:
+      context: ..
+      dockerfile: logistics_platform/Dockerfile
+    command: uvicorn logistics_platform.broker.app:app --host 0.0.0.0 --port 8002
+    environment:
+      TW_TELEMETRY_URL: http://telemetry:8006
+      TW_REDIS_URL: redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+    ports:
+      - "8002:8002"
+
+  schema_validator:
+    build:
+      context: ..
+      dockerfile: logistics_platform/Dockerfile
+    command: uvicorn logistics_platform.schema_validator.app:app --host 0.0.0.0 --port 8004
+    environment:
+      TW_TELEMETRY_URL: http://telemetry:8006
+    ports:
+      - "8004:8004"
+
+  processor:
+    build:
+      context: ..
+      dockerfile: logistics_platform/Dockerfile
+    command: uvicorn logistics_platform.processor.app:app --host 0.0.0.0 --port 8005
+    environment:
+      TW_DATABASE_URL: postgresql+psycopg2://tracewise:tracewise_dev_password@postgres:5432/tracewise_ops
+      TW_TELEMETRY_URL: http://telemetry:8006
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8005:8005"
+
+  producer:
+    build:
+      context: ..
+      dockerfile: logistics_platform/Dockerfile
+    command: uvicorn logistics_platform.producer_api.app:app --host 0.0.0.0 --port 8001
+    environment:
+      TW_BROKER_URL: http://broker:8002
+      TW_TELEMETRY_URL: http://telemetry:8006
+    depends_on:
+      - broker
+    ports:
+      - "8001:8001"
+
+  consumer:
+    build:
+      context: ..
+      dockerfile: logistics_platform/Dockerfile
+    command: uvicorn logistics_platform.consumer.app:app --host 0.0.0.0 --port 8003
+    environment:
+      TW_BROKER_URL: http://broker:8002
+      TW_VALIDATOR_URL: http://schema_validator:8004
+      TW_PROCESSOR_URL: http://processor:8005
+      TW_TELEMETRY_URL: http://telemetry:8006
+    depends_on:
+      - broker
+      - schema_validator
+      - processor
+    ports:
+      - "8003:8003"
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"

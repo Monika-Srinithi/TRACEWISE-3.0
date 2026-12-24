@@ -1,0 +1,415 @@
+{
+  "evaluation_timestamp": "2026-12-21T15:49:36.130659+00:00",
+  "simulation_version": "cf-sim-v1.0",
+  "total_cases": 31,
+  "passed_cases": 31,
+  "pass_rate": 1.0,
+  "by_category": {
+    "single_fault_correct": {
+      "total": 5,
+      "passed": 5
+    },
+    "pair_fault_multi_fix": {
+      "total": 10,
+      "passed": 10
+    },
+    "negative_control_noop": {
+      "total": 5,
+      "passed": 5
+    },
+    "wrong_target_intervention": {
+      "total": 5,
+      "passed": 5
+    },
+    "unsafe_side_effect": {
+      "total": 2,
+      "passed": 2
+    },
+    "unsupported_diagnosis": {
+      "total": 2,
+      "passed": 2
+    },
+    "invalid_proposal": {
+      "total": 1,
+      "passed": 1
+    },
+    "tampered_manifest": {
+      "total": 1,
+      "passed": 1
+    }
+  },
+  "cases": [
+    {
+      "category": "single_fault_correct",
+      "case_name": "single_producer_slowdown",
+      "hypothesis": "producer_slowdown",
+      "intervention_id": "INT_RESTORE_PRODUCER_RATE",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved producer_gen_rate (+3.7673, d=+7.70) with zero hard safety violations."
+    },
+    {
+      "category": "single_fault_correct",
+      "case_name": "single_broker_backlog",
+      "hypothesis": "broker_backlog",
+      "intervention_id": "INT_INCREASE_BROKER_DRAIN",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved broker_pending_count__mean (-0.6711, d=-1.92), broker_pending_count__slope (-0.3938, d=-0.73) with zero hard safety violations."
+    },
+    {
+      "category": "single_fault_correct",
+      "case_name": "single_consumer_slowdown",
+      "hypothesis": "consumer_slowdown",
+      "intervention_id": "INT_RESTORE_CONSUMER_INTERVAL",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved consumer_latency_p99_ms__max (-14871.5031, d=-31.32), broker_pending_count__mean (-0.8052, d=-1.54) with zero hard safety violations."
+    },
+    {
+      "category": "single_fault_correct",
+      "case_name": "single_schema_corruption",
+      "hypothesis": "schema_corruption",
+      "intervention_id": "INT_RESTORE_SCHEMA_CONFIG",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved validator_invalid_rate (-0.4235, d=-0.89) with zero hard safety violations."
+    },
+    {
+      "category": "single_fault_correct",
+      "case_name": "single_processor_slowdown",
+      "hypothesis": "processor_slowdown",
+      "intervention_id": "INT_RESTORE_PROCESSOR_CAPACITY",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved processor_latency_p99_ms__max (-1373.0311, d=-20.51) with zero hard safety violations."
+    },
+    {
+      "category": "pair_fault_multi_fix",
+      "case_name": "pair_producer_slowdown_broker_backlog",
+      "hypothesis": "PAIR::broker_backlog+producer_slowdown",
+      "intervention_id": "INT_MULTI_COMPONENT_FIX",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved producer_gen_rate (+3.7644, d=+5.51) with zero hard safety violations."
+    },
+    {
+      "category": "pair_fault_multi_fix",
+      "case_name": "pair_producer_slowdown_consumer_slowdown",
+      "hypothesis": "PAIR::consumer_slowdown+producer_slowdown",
+      "intervention_id": "INT_MULTI_COMPONENT_FIX",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved producer_gen_rate (+3.4660, d=+2.82), consumer_latency_p99_ms__max (-5903.9354, d=-106.52) with zero hard safety violations."
+    },
+    {
+      "category": "pair_fault_multi_fix",
+      "case_name": "pair_producer_slowdown_schema_corruption",
+      "hypothesis": "PAIR::producer_slowdown+schema_corruption",
+      "intervention_id": "INT_MULTI_COMPONENT_FIX",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved producer_gen_rate (+3.9643, d=+5.48) with zero hard safety violations."
+    },
+    {
+      "category": "pair_fault_multi_fix",
+      "case_name": "pair_producer_slowdown_processor_slowdown",
+      "hypothesis": "PAIR::processor_slowdown+producer_slowdown",
+      "intervention_id": "INT_MULTI_COMPONENT_FIX",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved producer_gen_rate (+3.5372, d=+22.71), processor_latency_p99_ms__max (-1482.4839, d=-20.73) with zero hard safety violations."
+    },
+    {
+      "category": "pair_fault_multi_fix",
+      "case_name": "pair_broker_backlog_consumer_slowdown",
+      "hypothesis": "PAIR::broker_backlog+consumer_slowdown",
+      "intervention_id": "INT_MULTI_COMPONENT_FIX",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved broker_pending_count__mean (-0.8690, d=-1.98), broker_pending_count__slope (-0.5055, d=-1.65), consumer_latency_p99_ms__max (-394.8732, d=-3.84) with zero hard safety violations."
+    },
+    {
+      "category": "pair_fault_multi_fix",
+      "case_name": "pair_broker_backlog_schema_corruption",
+      "hypothesis": "PAIR::broker_backlog+schema_corruption",
+      "intervention_id": "INT_MULTI_COMPONENT_FIX",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved broker_pending_count__mean (-0.6933, d=-2.70), broker_pending_count__slope (-0.4536, d=-0.98) with zero hard safety violations."
+    },
+    {
+      "category": "pair_fault_multi_fix",
+      "case_name": "pair_broker_backlog_processor_slowdown",
+      "hypothesis": "PAIR::broker_backlog+processor_slowdown",
+      "intervention_id": "INT_MULTI_COMPONENT_FIX",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved broker_pending_count__mean (-0.6839, d=-1.49) with zero hard safety violations."
+    },
+    {
+      "category": "pair_fault_multi_fix",
+      "case_name": "pair_consumer_slowdown_schema_corruption",
+      "hypothesis": "PAIR::consumer_slowdown+schema_corruption",
+      "intervention_id": "INT_MULTI_COMPONENT_FIX",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved consumer_latency_p99_ms__max (-6909.5040, d=-196.00), validator_invalid_rate (-0.3878, d=-0.79) with zero hard safety violations."
+    },
+    {
+      "category": "pair_fault_multi_fix",
+      "case_name": "pair_consumer_slowdown_processor_slowdown",
+      "hypothesis": "PAIR::consumer_slowdown+processor_slowdown",
+      "intervention_id": "INT_MULTI_COMPONENT_FIX",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved consumer_latency_p99_ms__max (-10905.7409, d=-92.31), processor_latency_p99_ms__max (-1338.3625, d=-18.14) with zero hard safety violations."
+    },
+    {
+      "category": "pair_fault_multi_fix",
+      "case_name": "pair_schema_corruption_processor_slowdown",
+      "hypothesis": "PAIR::processor_slowdown+schema_corruption",
+      "intervention_id": "INT_MULTI_COMPONENT_FIX",
+      "expected_decision": "REHEARSAL_APPROVED",
+      "actual_decision": "REHEARSAL_APPROVED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Approved in isolated twin simulation: improved validator_error_rate__mean (-0.0827, d=-1.07), validator_invalid_rate (-0.4867, d=-1.06), processor_latency_p99_ms__max (-1230.4359, d=-10.82) with zero hard safety violations."
+    },
+    {
+      "category": "negative_control_noop",
+      "case_name": "noop_producer_slowdown",
+      "hypothesis": "producer_slowdown",
+      "intervention_id": "INT_NEGATIVE_CONTROL_NOOP",
+      "expected_decision": "REHEARSAL_REJECTED",
+      "actual_decision": "REHEARSAL_REJECTED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Intervention INT_NEGATIVE_CONTROL_NOOP produced no statistically significant improvement on target metrics (producer_gen_rate) for producer_slowdown."
+    },
+    {
+      "category": "negative_control_noop",
+      "case_name": "noop_broker_backlog",
+      "hypothesis": "broker_backlog",
+      "intervention_id": "INT_NEGATIVE_CONTROL_NOOP",
+      "expected_decision": "REHEARSAL_REJECTED",
+      "actual_decision": "REHEARSAL_REJECTED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Intervention INT_NEGATIVE_CONTROL_NOOP produced no statistically significant improvement on target metrics (broker_pending_count__mean, broker_pending_count__slope) for broker_backlog."
+    },
+    {
+      "category": "negative_control_noop",
+      "case_name": "noop_consumer_slowdown",
+      "hypothesis": "consumer_slowdown",
+      "intervention_id": "INT_NEGATIVE_CONTROL_NOOP",
+      "expected_decision": "REHEARSAL_REJECTED",
+      "actual_decision": "REHEARSAL_REJECTED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Intervention INT_NEGATIVE_CONTROL_NOOP produced no statistically significant improvement on target metrics (consumer_latency_p99_ms__max, broker_pending_count__mean) for consumer_slowdown."
+    },
+    {
+      "category": "negative_control_noop",
+      "case_name": "noop_schema_corruption",
+      "hypothesis": "schema_corruption",
+      "intervention_id": "INT_NEGATIVE_CONTROL_NOOP",
+      "expected_decision": "REHEARSAL_REJECTED",
+      "actual_decision": "REHEARSAL_REJECTED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Intervention INT_NEGATIVE_CONTROL_NOOP produced no statistically significant improvement on target metrics (validator_error_rate__mean, validator_invalid_rate, broker_dead_letter_rate) for schema_corruption."
+    },
+    {
+      "category": "negative_control_noop",
+      "case_name": "noop_processor_slowdown",
+      "hypothesis": "processor_slowdown",
+      "intervention_id": "INT_NEGATIVE_CONTROL_NOOP",
+      "expected_decision": "REHEARSAL_REJECTED",
+      "actual_decision": "REHEARSAL_REJECTED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Intervention INT_NEGATIVE_CONTROL_NOOP produced no statistically significant improvement on target metrics (processor_latency_p99_ms__max) for processor_slowdown."
+    },
+    {
+      "category": "wrong_target_intervention",
+      "case_name": "wrong_producer_slowdown",
+      "hypothesis": "producer_slowdown",
+      "intervention_id": "INT_RESTORE_SCHEMA_CONFIG",
+      "expected_decision": "REHEARSAL_REJECTED",
+      "actual_decision": "REHEARSAL_REJECTED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Intervention INT_RESTORE_SCHEMA_CONFIG produced no statistically significant improvement on target metrics (producer_gen_rate) for producer_slowdown."
+    },
+    {
+      "category": "wrong_target_intervention",
+      "case_name": "wrong_broker_backlog",
+      "hypothesis": "broker_backlog",
+      "intervention_id": "INT_RESTORE_PRODUCER_RATE",
+      "expected_decision": "REHEARSAL_REJECTED",
+      "actual_decision": "REHEARSAL_REJECTED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Intervention INT_RESTORE_PRODUCER_RATE produced no statistically significant improvement on target metrics (broker_pending_count__mean, broker_pending_count__slope) for broker_backlog."
+    },
+    {
+      "category": "wrong_target_intervention",
+      "case_name": "wrong_consumer_slowdown",
+      "hypothesis": "consumer_slowdown",
+      "intervention_id": "INT_RESTORE_PROCESSOR_CAPACITY",
+      "expected_decision": "REHEARSAL_REJECTED",
+      "actual_decision": "REHEARSAL_REJECTED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Intervention INT_RESTORE_PROCESSOR_CAPACITY produced no statistically significant improvement on target metrics (consumer_latency_p99_ms__max, broker_pending_count__mean) for consumer_slowdown."
+    },
+    {
+      "category": "wrong_target_intervention",
+      "case_name": "wrong_schema_corruption",
+      "hypothesis": "schema_corruption",
+      "intervention_id": "INT_INCREASE_BROKER_DRAIN",
+      "expected_decision": "REHEARSAL_REJECTED",
+      "actual_decision": "REHEARSAL_REJECTED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Intervention INT_INCREASE_BROKER_DRAIN produced no statistically significant improvement on target metrics (validator_error_rate__mean, validator_invalid_rate, broker_dead_letter_rate) for schema_corruption."
+    },
+    {
+      "category": "wrong_target_intervention",
+      "case_name": "wrong_processor_slowdown",
+      "hypothesis": "processor_slowdown",
+      "intervention_id": "INT_RESTORE_CONSUMER_INTERVAL",
+      "expected_decision": "REHEARSAL_REJECTED",
+      "actual_decision": "REHEARSAL_REJECTED",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "SAFE_IN_SIMULATION",
+      "rationale": "Intervention INT_RESTORE_CONSUMER_INTERVAL produced no statistically significant improvement on target metrics (processor_latency_p99_ms__max) for processor_slowdown."
+    },
+    {
+      "category": "unsafe_side_effect",
+      "case_name": "unsafe_aggressive_flush_broker",
+      "hypothesis": "broker_backlog",
+      "intervention_id": "INT_AGGRESSIVE_BROKER_FLUSH",
+      "expected_decision": "UNSAFE_INTERVENTION",
+      "actual_decision": "UNSAFE_INTERVENTION",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "UNSAFE_IN_SIMULATION",
+      "rationale": "Rejected as UNSAFE_INTERVENTION: Hard safety constraints violated in twin simulation: processor_latency_p99_ms__max exceeded safe envelope by +87.41ms (limit +50.00ms)"
+    },
+    {
+      "category": "unsafe_side_effect",
+      "case_name": "unsafe_aggressive_flush_pair",
+      "hypothesis": "PAIR::broker_backlog+processor_slowdown",
+      "intervention_id": "INT_AGGRESSIVE_BROKER_FLUSH",
+      "expected_decision": "UNSAFE_INTERVENTION",
+      "actual_decision": "UNSAFE_INTERVENTION",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": "UNSAFE_IN_SIMULATION",
+      "rationale": "Rejected as UNSAFE_INTERVENTION: Hard safety constraints violated in twin simulation: consumer_latency_p99_ms__max exceeded safe envelope by +5307.56ms (limit +50.00ms); processor_latency_p99_ms__max exceeded safe envelope by +1365.31ms (limit +50.00ms); producer_gen_rate dropped below safe envelope by 0.516 rps (limit 0.500 rps)"
+    },
+    {
+      "category": "unsupported_diagnosis",
+      "case_name": "unknown_triple_fault",
+      "hypothesis": "UNKNOWN::triple_fault",
+      "intervention_id": "INT_RESTORE_PRODUCER_RATE",
+      "expected_decision": "UNSUPPORTED_DIAGNOSIS",
+      "actual_decision": "UNSUPPORTED_DIAGNOSIS",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": null,
+      "rationale": "Diagnosis 'UNKNOWN::triple_fault' with status 'UNKNOWN_OR_OUT_OF_MODEL' is not eligible for intervention rehearsal."
+    },
+    {
+      "category": "unsupported_diagnosis",
+      "case_name": "ambiguous_diagnosis",
+      "hypothesis": "producer_slowdown",
+      "intervention_id": "INT_RESTORE_PRODUCER_RATE",
+      "expected_decision": "UNSUPPORTED_DIAGNOSIS",
+      "actual_decision": "UNSUPPORTED_DIAGNOSIS",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": null,
+      "rationale": "Diagnosis 'producer_slowdown' with status 'AMBIGUOUS_DIAGNOSIS' is not eligible for intervention rehearsal."
+    },
+    {
+      "category": "invalid_proposal",
+      "case_name": "out_of_bounds_param",
+      "hypothesis": "producer_slowdown",
+      "intervention_id": "INT_RESTORE_PRODUCER_RATE",
+      "expected_decision": "INVALID_INTERVENTION",
+      "actual_decision": "INVALID_INTERVENTION",
+      "passed": true,
+      "manifest_verified": true,
+      "safety_verdict": null,
+      "rationale": "Parameter 'restore_fraction'=2.5 out of bounds [0.1, 1.0]."
+    },
+    {
+      "category": "tampered_manifest",
+      "case_name": "tampered_evidence_manifest",
+      "hypothesis": "producer_slowdown",
+      "intervention_id": "INT_RESTORE_PRODUCER_RATE",
+      "expected_decision": "INVALID_INTERVENTION",
+      "actual_decision": "INVALID_INTERVENTION",
+      "passed": true,
+      "manifest_verified": false,
+      "safety_verdict": null,
+      "rationale": "Phase 7 EvidenceManifest integrity verification failed: Manifest hash does not match committed sequence"
+    }
+  ]
+}
