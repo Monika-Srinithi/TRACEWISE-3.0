@@ -140,7 +140,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
                 ))}
                 {investigation.steps.length === 0 && (
                   <tr>
-                    <td colSpan={6} style={{ color: "#64748b" }}>
+                    <td colSpan={6} style={{ color: "var(--navy-400)" }}>
                       No adaptive queries executed (diagnosis already accepted or abstained before query loop).
                     </td>
                   </tr>
@@ -176,7 +176,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({
         </div>
         {err && <div className="alert alert-err">{err}</div>}
         {singleObs && (
-          <pre className="mono" style={{ background: "#f8fafc", padding: 12, borderRadius: 8, overflowX: "auto" }}>
+          <pre className="hash-box" style={{ overflowX: "auto", margin: 0 }}>
             {JSON.stringify(singleObs, null, 2)}
           </pre>
         )}

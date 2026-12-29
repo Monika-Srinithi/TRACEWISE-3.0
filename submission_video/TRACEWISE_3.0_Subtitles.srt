@@ -1,0 +1,223 @@
+1
+00:00:00,450 --> 00:00:03,372
+Modern distributed systems are deeply interconnected.
+
+2
+00:00:03,372 --> 00:00:06,736
+When a failure occurs, dashboards reveal symptoms—not causes.
+
+3
+00:00:06,736 --> 00:00:10,540
+And acting on the wrong fix introduces even greater operational risk.
+
+4
+00:00:11,290 --> 00:00:14,855
+In a live logistics pipeline, a slow consumer, a broker backlog,
+
+5
+00:00:14,855 --> 00:00:18,531
+or corrupted schemas can all trigger cascading latency and errors.
+
+6
+00:00:18,531 --> 00:00:21,650
+Telemetry is often correlated, incomplete, or ambiguous.
+
+7
+00:00:21,650 --> 00:00:24,769
+Conventional classifiers—and ungrounded language models—
+
+8
+00:00:24,769 --> 00:00:26,997
+suffer from closed-world overconfidence,
+
+9
+00:00:26,997 --> 00:00:30,618
+choosing an incorrect root cause simply because it ranks highest.
+
+10
+00:00:31,268 --> 00:00:32,689
+Introducing TRACEWISE 3.0—
+
+11
+00:00:32,689 --> 00:00:36,023
+Calibrated Differential Reenactment for Root-Cause Diagnosis.
+
+12
+00:00:36,023 --> 00:00:40,396
+Our core principle is simple: a diagnosis must never be accepted just because it
+
+13
+00:00:40,396 --> 00:00:41,927
+has the highest probability.
+
+14
+00:00:41,927 --> 00:00:45,917
+It must also be statistically consistent with a learned operational twin.
+
+15
+00:00:45,917 --> 00:00:50,236
+TRACEWISE combines Bayesian differential diagnosis, conformal-style abstention,
+
+16
+00:00:50,236 --> 00:00:53,953
+information-gain investigation, cryptographic evidence verification,
+
+17
+00:00:53,953 --> 00:00:56,959
+counterfactual rehearsal, and mandatory human approval.
+
+18
+00:00:57,609 --> 00:01:02,311
+Here is the live TRACEWISE platform running fourteen local services and eight
+
+19
+00:01:02,311 --> 00:01:04,570
+Ollama agents powered by Qwen 2.5 3B.
+
+20
+00:01:04,570 --> 00:01:09,027
+During a fresh live operational broker backlog experiment—EXP E1CF4EEB22—
+
+21
+00:01:09,027 --> 00:01:11,530
+all eight agents coordinate in real time,
+
+22
+00:01:11,530 --> 00:01:15,866
+and Phase 6 dynamically executes three read-only investigation queries.
+
+23
+00:01:15,866 --> 00:01:18,858
+The Bayesian model surfaces competing hypotheses,
+
+24
+00:01:18,858 --> 00:01:22,277
+while the conformal gate detects ambiguity and abstains.
+
+25
+00:01:22,277 --> 00:01:27,223
+Phase 7 reports inconclusive verification, Phase 8 refuses unsupported rehearsal,
+
+26
+00:01:27,223 --> 00:01:29,115
+and Phase 9 blocks remediation.
+
+27
+00:01:29,115 --> 00:01:32,840
+Abstention is a safety feature—preventing unsupported action.
+
+28
+00:01:33,540 --> 00:01:35,132
+When a diagnosis is verified—
+
+29
+00:01:35,132 --> 00:01:39,578
+shown here using a clearly labeled evaluation fixture for a consumer slowdown and
+
+30
+00:01:39,578 --> 00:01:43,147
+schema corruption pair—the Remediation Assurance Arena activates.
+
+31
+00:01:43,147 --> 00:01:46,660
+Hypothesis Duel compares competing faults and next-best queries.
+
+32
+00:01:46,660 --> 00:01:50,009
+Blast Radius maps observed and inferred service dependencies.
+
+33
+00:01:50,009 --> 00:01:52,644
+The matched-seed tournament compares candidates,
+
+34
+00:01:52,644 --> 00:01:57,035
+vetoing unsafe fixes and surfacing three non-dominated Pareto-optimal trade-offs
+
+35
+00:01:57,035 --> 00:01:57,968
+for human review.
+
+36
+00:01:57,968 --> 00:01:59,945
+Rollback is rehearsed in simulation,
+
+37
+00:01:59,945 --> 00:02:03,129
+a canonical SHA-256 Assurance Passport binds the approval,
+
+38
+00:02:03,129 --> 00:02:05,599
+and execution permanently stays NOT EXECUTED.
+
+39
+00:02:06,299 --> 00:02:11,834
+Evaluated across sixteen learned operational classes and four hundred live Phase 3
+
+40
+00:02:11,834 --> 00:02:12,644
+experiments,
+
+41
+00:02:12,644 --> 00:02:17,842
+TRACEWISE achieves 0.7937 nearest-fingerprint match and 0.7937 Bayesian Top-1
+
+42
+00:02:17,842 --> 00:02:20,272
+accuracy—with 0.9313 Top-3 accuracy—
+
+43
+00:02:20,272 --> 00:02:23,917
+on the untouched one-hundred-sixty-run evaluation set.
+
+44
+00:02:23,917 --> 00:02:29,317
+Conformal abstention recorded zero false accepts across twenty evaluated unknown
+
+45
+00:02:29,317 --> 00:02:33,435
+cases, though this small cohort is not a universal guarantee.
+
+46
+00:02:33,435 --> 00:02:38,970
+All eighty-seven automated tests pass, with SHA-256 integrity, fail-closed gating,
+
+47
+00:02:38,970 --> 00:02:41,062
+and zero automatic remediation.
+
+48
+00:02:41,812 --> 00:02:44,643
+TRACEWISE does not simply guess a root cause.
+
+49
+00:02:44,643 --> 00:02:48,166
+It verifies whether the evidence supports the diagnosis,
+
+50
+00:02:48,166 --> 00:02:53,325
+investigates when uncertainty remains, rehearses remediation safely in simulation,
+
+51
+00:02:53,325 --> 00:02:55,653
+and stops at the human approval gate.
+
+52
+00:02:55,653 --> 00:02:56,534
+TRACEWISE 3.0.
+
+53
+00:02:56,534 --> 00:02:57,540
+Evidence-Driven.
+
+54
+00:02:57,540 --> 00:02:58,673
+Uncertainty-Aware.
+
+55
+00:02:58,673 --> 00:02:59,742
+Human-Controlled.
+
+56
+00:02:59,742 --> 00:03:02,196
+IITM FedEx SMART Center Hackathon 2027.

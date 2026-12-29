@@ -11,6 +11,10 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 from tracewise.agents.config import AgentOrchestratorConfig, DEFAULT_AGENT_CONFIG
+from tracewise.agents.evidence_selector import (
+    build_evidence_record_from_observation,
+    select_relevant_queries,
+)
 from tracewise.agents.ollama_client import ensure_ollama_model_ready, invoke_ollama_json
 from tracewise.agents.persistence import WorkflowHistoryStore
 from tracewise.agents.schemas import (
@@ -29,6 +33,9 @@ from tracewise.agents.tools import (
     call_json_tool,
     snapshot_to_sample,
 )
+from tracewise.investigation.read_only_connectors import ReplayReadOnlyConnector
+from tracewise.remediation.catalogue_mapper import resolve_eligible_intervention_id
+from tracewise.twin.schemas import FeatureVector
 
 
 def _utc_now() -> str:
@@ -434,9 +441,9 @@ class AgentOrchestrator:
             )
             self._post_message(ctx, "diagnosis_agent", "investigation_agent", f"Phase 4 top={ (diag_res or {}).get('leading_hypothesis') }, Phase 5 gate={dec_status}.", [exp_id])
 
-            # 5. Investigation Agent
+            # 5. Investigation Agent (catalogue-driven relevant read-only query execution)
             t0 = time.perf_counter()
-            ag5 = await self._begin_agent(ctx, "investigation_agent", "Run Phase 6 EIG planner & read-only broker query")
+            ag5 = await self._begin_agent(ctx, "investigation_agent", "Run Phase 6 EIG planner & diagnosis-relevant read-only queries")
             inv_res = await self._record_tool(
                 ctx,
                 ag5,
@@ -446,76 +453,151 @@ class AgentOrchestrator:
                 json_body={"initial_feature_vector": fv, "selection_policy": "cost_aware_ig", "max_steps": 4},
                 req_summary={"policy": "cost_aware_ig"},
             )
-            ro_obs = await self._record_tool(
-                ctx,
-                ag5,
-                tool_name="execute_ro_broker_query",
-                method="POST",
-                url=f"{urls['investigation']}/investigation/execute",
-                json_body={"query_id": "Q_BROKER_QUEUE"},
-                req_summary={"query_id": "Q_BROKER_QUEUE"},
-            )
+            focus_hyps: List[str] = []
+            if (ver_res or {}).get("accepted_hypothesis"):
+                focus_hyps.append(str(ver_res["accepted_hypothesis"]))
+            elif (diag_res or {}).get("leading_hypothesis"):
+                focus_hyps.append(str(diag_res["leading_hypothesis"]))
+            for cand in ((ver_res or {}).get("prediction_set") or [])[:2]:
+                if cand not in focus_hyps:
+                    focus_hyps.append(str(cand))
+
+            selected_queries = select_relevant_queries(focus_hyps, max_queries=5)
+            collected_pairs: List[tuple[Any, Dict[str, Any]]] = []
+            skipped_queries: List[str] = []
+
+            if req.data_source == "EVALUATION_FIXTURE":
+                replay_fv = FeatureVector(
+                    feature_version=fv["feature_version"],
+                    window_start=fv["window_start"],
+                    window_end=fv["window_end"],
+                    sample_count=fv["sample_count"],
+                    values=fv["values"],
+                    coverage=fv["coverage"],
+                )
+                replay_conn = ReplayReadOnlyConnector(replay_fv)
+                for q_def in selected_queries:
+                    obs_obj, lat_ms = replay_conn.execute_query(q_def)
+                    obs_dict = obs_obj.model_dump()
+                    ag5.tool_calls.append(
+                        ToolCallRecord(
+                            tool_name=f"replay_ro_query:{q_def.query_id}",
+                            endpoint=obs_dict["source_id"],
+                            method="REPLAY_RO",
+                            request_summary={"query_id": q_def.query_id, "data_source": "EVALUATION_FIXTURE"},
+                            response_summary={"query_id": q_def.query_id, "value": obs_dict.get("value")},
+                            status_code=200 if obs_dict.get("value") is not None else None,
+                            duration_ms=round(lat_ms, 2),
+                            timestamp=obs_dict["observation_timestamp"],
+                        )
+                    )
+                    if obs_dict.get("value") is not None:
+                        collected_pairs.append((q_def, obs_dict))
+                    else:
+                        skipped_queries.append(f"{q_def.query_id}: missing value in fixture")
+            else:
+                for q_def in selected_queries:
+                    obs_dict = await self._record_tool(
+                        ctx,
+                        ag5,
+                        tool_name=f"execute_ro_query:{q_def.query_id}",
+                        method="POST",
+                        url=f"{urls['investigation']}/investigation/execute",
+                        json_body={"query_id": q_def.query_id},
+                        req_summary={"query_id": q_def.query_id, "overlap_group": q_def.overlap_group},
+                    )
+                    if isinstance(obs_dict, dict) and obs_dict.get("value") is not None and obs_dict.get("source_id"):
+                        collected_pairs.append((q_def, obs_dict))
+                    else:
+                        skipped_queries.append(f"{q_def.query_id}: unavailable or missing value")
+
             inv_llm = await self._run_llm(
                 ctx,
                 ag5,
-                "You are the Investigation Agent. Explain why adaptive queries were or were not selected and summarize the read-only Q_BROKER_QUEUE observation. Return JSON with keys: query_selection_reason, ro_observation_summary.",
+                "You are the Investigation Agent. Explain why adaptive queries were or were not selected and summarize the executed read-only observations. Return JSON with keys: query_selection_reason, ro_observation_summary.",
                 {
-                    "queries_executed": (inv_res or {}).get("queries_executed"),
+                    "focus_hypotheses": focus_hyps,
+                    "selected_query_ids": [q.query_id for q in selected_queries],
+                    "queries_executed_adaptive": (inv_res or {}).get("queries_executed"),
                     "stop_reason": (inv_res or {}).get("stop_reason"),
-                    "ro_broker_obs": ro_obs,
+                    "collected_observations": [
+                        {"query_id": o.get("query_id"), "value": o.get("value"), "source_id": o.get("source_id")}
+                        for _, o in collected_pairs
+                    ],
+                    "skipped_queries": skipped_queries,
                 },
             )
-            self._finish_agent(ctx, ag5, AgentStatus.COMPLETED, {"investigation": inv_res, "ro_broker_obs": ro_obs, "llm": inv_llm}, t0)
+            self._finish_agent(
+                ctx,
+                ag5,
+                AgentStatus.COMPLETED,
+                {
+                    "investigation": inv_res,
+                    "focus_hypotheses": focus_hyps,
+                    "selected_query_ids": [q.query_id for q in selected_queries],
+                    "collected_observations": [o for _, o in collected_pairs],
+                    "skipped_queries": skipped_queries,
+                    "llm": inv_llm,
+                },
+                t0,
+            )
 
-            clean_id = re.sub(r"[^A-Za-z0-9_]", "_", exp_id).upper()[:22]
-            evd_id = f"EVD_{clean_id}_01"
-            self._post_message(ctx, "investigation_agent", "evidence_auditor", f"Forwarding read-only observation {evd_id} (Q_BROKER_QUEUE={ (ro_obs or {}).get('value') }).", [evd_id])
+            ev_records: List[Dict[str, Any]] = []
+            for idx, (q_def, obs_dict) in enumerate(collected_pairs, start=1):
+                rec = build_evidence_record_from_observation(
+                    experiment_id=exp_id,
+                    index=idx,
+                    query_def=q_def,
+                    obs=obs_dict,
+                )
+                if rec is not None:
+                    ev_records.append(rec)
+
+            ev_ids = [r["evidence_id"] for r in ev_records]
+            obs_summary_str = ", ".join(f"{r['query_id']}={r['value']}" for r in ev_records) or "none"
+            self._post_message(
+                ctx,
+                "investigation_agent",
+                "evidence_auditor",
+                f"Forwarding {len(ev_records)} read-only observation(s) ({obs_summary_str}).",
+                ev_ids,
+            )
 
             # 6. Evidence Auditor Agent
             t0 = time.perf_counter()
             ag6 = await self._begin_agent(ctx, "evidence_auditor", "Commit SHA-256 manifest & run Phase 7 verification")
-            ev_records = [
-                {
-                    "evidence_id": evd_id,
-                    "investigation_id": exp_id,
-                    "query_id": (ro_obs or {}).get("query_id") or "Q_BROKER_QUEUE",
-                    "source_service": "broker",
-                    "source_id": (ro_obs or {}).get("source_id") or "",
-                    "metric_name": (ro_obs or {}).get("metric_name") or "pending_count",
-                    "target_feature_name": (ro_obs or {}).get("target_feature_name") or "broker_pending_count__mean",
-                    "value": (ro_obs or {}).get("value") if (ro_obs or {}).get("value") is not None else (latest.get("broker_pending_count") or 0.0),
-                    "observation_timestamp": (ro_obs or {}).get("observation_timestamp") or _utc_now(),
-                    "window_start": (ro_obs or {}).get("window_start"),
-                    "window_end": (ro_obs or {}).get("window_end"),
-                    "data_version": "1.0",
-                    "overlap_group": (ro_obs or {}).get("overlap_group") or "broker_queue",
+            if ev_records:
+                manifest = await self._record_tool(
+                    ctx,
+                    ag6,
+                    tool_name="commit_evidence_manifest",
+                    method="POST",
+                    url=f"{urls['evidence']}/evidence/commit",
+                    json_body={"investigation_id": exp_id, "evidence_records": ev_records},
+                    req_summary={"investigation_id": exp_id, "record_count": len(ev_records)},
+                )
+                ev_report = await self._record_tool(
+                    ctx,
+                    ag6,
+                    tool_name="verify_evidence_gate",
+                    method="POST",
+                    url=f"{urls['evidence']}/evidence/verify",
+                    json_body={
+                        "investigation_id": exp_id,
+                        "evidence_records": ev_records,
+                        "feature_vector": fv,
+                        "diagnosis_response": ver_res,
+                        "conformal_guarantee_preserved": (inv_res or {}).get("conformal_guarantee_preserved", False),
+                        "manifest": manifest,
+                    },
+                    req_summary={"investigation_id": exp_id, "record_count": len(ev_records)},
+                )
+            else:
+                manifest = None
+                ev_report = {
+                    "gate_decision": "VERIFIED_BUT_INSUFFICIENT_EVIDENCE",
+                    "decision_rationale": "No valid read-only evidence records collected for Phase 7 verification.",
                 }
-            ]
-            manifest = await self._record_tool(
-                ctx,
-                ag6,
-                tool_name="commit_evidence_manifest",
-                method="POST",
-                url=f"{urls['evidence']}/evidence/commit",
-                json_body={"investigation_id": exp_id, "evidence_records": ev_records},
-                req_summary={"investigation_id": exp_id, "record_count": 1},
-            )
-            ev_report = await self._record_tool(
-                ctx,
-                ag6,
-                tool_name="verify_evidence_gate",
-                method="POST",
-                url=f"{urls['evidence']}/evidence/verify",
-                json_body={
-                    "investigation_id": exp_id,
-                    "evidence_records": ev_records,
-                    "feature_vector": fv,
-                    "diagnosis_response": ver_res,
-                    "conformal_guarantee_preserved": (inv_res or {}).get("conformal_guarantee_preserved", False),
-                    "manifest": manifest,
-                },
-                req_summary={"investigation_id": exp_id},
-            )
             gate_dec = (ev_report or {}).get("gate_decision", "INCONCLUSIVE_VERIFICATION")
             ev_llm = await self._run_llm(
                 ctx,
@@ -523,38 +605,48 @@ class AgentOrchestrator:
                 "You are the Evidence Auditor Agent. Summarize provenance, SHA-256 integrity, and gate decision without overriding it. Return JSON with keys: gate_decision, integrity_summary.",
                 {
                     "gate_decision": gate_dec,
+                    "record_count": len(ev_records),
                     "integrity_valid": ((ev_report or {}).get("integrity_validation") or {}).get("valid"),
+                    "necessary_count": ((ev_report or {}).get("necessity_analysis") or {}).get("necessary_count"),
                     "rationale": (ev_report or {}).get("decision_rationale"),
                 },
             )
             ag6_status = AgentStatus.COMPLETED if gate_dec == "VERIFIED_DIAGNOSIS" else AgentStatus.REJECTED
-            self._finish_agent(ctx, ag6, ag6_status, {"gate_decision": gate_dec, "manifest_hash": (manifest or {}).get("manifest_hash"), "report": ev_report, "llm": ev_llm}, t0)
-            self._post_message(ctx, "evidence_auditor", "counterfactual_safety", f"Phase 7 gate={gate_dec}, SHA-256={(manifest or {}).get('manifest_hash', '')[:12]}...", [evd_id])
+            self._finish_agent(ctx, ag6, ag6_status, {"gate_decision": gate_dec, "manifest_hash": (manifest or {}).get("manifest_hash"), "evidence_ids": ev_ids, "report": ev_report, "llm": ev_llm}, t0)
+            self._post_message(ctx, "evidence_auditor", "counterfactual_safety", f"Phase 7 gate={gate_dec} ({len(ev_records)} records), SHA-256={((manifest or {}).get('manifest_hash') or '')[:12]}...", ev_ids)
 
             # 7. Counterfactual Safety Agent
             t0 = time.perf_counter()
             ag7 = await self._begin_agent(ctx, "counterfactual_safety", "Evaluate proposed fix in isolated Phase 8 counterfactual twin")
-            target_hyp = (ver_res or {}).get("accepted_hypothesis") or (diag_res or {}).get("leading_hypothesis") or "broker_backlog"
-            int_id = "INT_MULTI_COMPONENT_FIX" if str(target_hyp).startswith("PAIR::") else "INT_INCREASE_BROKER_DRAIN"
-            cf_rep = await self._record_tool(
-                ctx,
-                ag7,
-                tool_name="rehearse_counterfactual_fix",
-                method="POST",
-                url=f"{urls['counterfactual']}/counterfactual/rehearse",
-                json_body={
-                    "investigation_id": exp_id,
-                    "diagnosed_hypothesis": target_hyp,
-                    "diagnosis_status": dec_status,
-                    "evidence_gate_decision": gate_dec,
-                    "evidence_records": ev_records,
-                    "manifest": manifest,
-                    "intervention_id": int_id,
-                    "seed": 8801,
-                    "n_repetitions": 10,
-                },
-                req_summary={"intervention_id": int_id, "hypothesis": target_hyp},
-            )
+            target_hyp = (ver_res or {}).get("accepted_hypothesis") or (diag_res or {}).get("leading_hypothesis")
+            int_id = resolve_eligible_intervention_id(target_hyp)
+            if int_id is None:
+                cf_rep = {
+                    "decision": "UNSUPPORTED_DIAGNOSIS",
+                    "decision_rationale": f"No eligible catalogue intervention maps to hypothesis {target_hyp!r}.",
+                    "intervention_id": None,
+                    "manifest_verified": False,
+                }
+            else:
+                cf_rep = await self._record_tool(
+                    ctx,
+                    ag7,
+                    tool_name="rehearse_counterfactual_fix",
+                    method="POST",
+                    url=f"{urls['counterfactual']}/counterfactual/rehearse",
+                    json_body={
+                        "investigation_id": exp_id,
+                        "diagnosed_hypothesis": target_hyp,
+                        "diagnosis_status": dec_status,
+                        "evidence_gate_decision": gate_dec,
+                        "evidence_records": ev_records,
+                        "manifest": manifest,
+                        "intervention_id": int_id,
+                        "seed": 8801,
+                        "n_repetitions": 10,
+                    },
+                    req_summary={"intervention_id": int_id, "hypothesis": target_hyp},
+                )
             cf_dec = (cf_rep or {}).get("decision", "UNSUPPORTED_DIAGNOSIS")
             cf_safety = (((cf_rep or {}).get("counterfactual_result") or {}).get("safety_assessment") or {}).get("verdict")
             cf_llm = await self._run_llm(
@@ -565,7 +657,7 @@ class AgentOrchestrator:
             )
             ag7_status = AgentStatus.COMPLETED if cf_dec == "REHEARSAL_APPROVED" else AgentStatus.REJECTED
             self._finish_agent(ctx, ag7, ag7_status, {"decision": cf_dec, "safety_verdict": cf_safety, "rationale": (cf_rep or {}).get("decision_rationale"), "llm": cf_llm}, t0)
-            self._post_message(ctx, "counterfactual_safety", "decision_coordinator", f"Phase 8 rehearsal={cf_dec} (safety={cf_safety or 'N/A'}).", [evd_id])
+            self._post_message(ctx, "counterfactual_safety", "decision_coordinator", f"Phase 8 rehearsal={cf_dec} (safety={cf_safety or 'N/A'}).", ev_ids)
 
             # 8. Decision Coordinator Agent (strictly obeys deterministic gates)
             t0 = time.perf_counter()
@@ -585,6 +677,50 @@ class AgentOrchestrator:
                 "You are the Decision Coordinator Agent. Summarize the authoritative deterministic verdict (ACCEPT, ABSTAIN, REJECT, or UNSAFE) and its limitations. Never override the verdict. Return JSON with keys: summary.",
                 {"verdict": verdict, "conformal": dec_status, "evidence_gate": gate_dec, "counterfactual": cf_dec},
             )
+
+            # 9. Request Level 02 Remediation Approval Package (Phase 9 :8020) — strictly stops at human gate
+            pkg_source = "EVALUATION_FIXTURE" if req.data_source == "EVALUATION_FIXTURE" else "MEASURED_LIVE_TELEMETRY"
+            approval_pkg = await self._record_tool(
+                ctx,
+                ag8,
+                tool_name="generate_approval_package",
+                method="POST",
+                url=f"{urls['remediation']}/remediation/packages/generate",
+                json_body={
+                    "experiment_id": exp_id,
+                    "workflow_id": ctx.run.workflow_id,
+                    "data_source": pkg_source,
+                    "diagnosis_status": dec_status,
+                    "accepted_hypothesis": (ver_res or {}).get("accepted_hypothesis"),
+                    "leading_hypothesis": (diag_res or {}).get("leading_hypothesis"),
+                    "bayesian_posterior": float((diag_res or {}).get("leading_posterior") or 0.0),
+                    "conformal_prediction_set": (ver_res or {}).get("prediction_set", []),
+                    "evidence_gate_decision": gate_dec,
+                    "evidence_records": ev_records,
+                    "evidence_report": ev_report,
+                    "rehearsal_report": cf_rep,
+                    "measured_samples": samples,
+                    "observed_anomalies": anomalies,
+                    "read_only_observations": [o for _, o in collected_pairs],
+                    "conformal_guarantee_preserved": (inv_res or {}).get("conformal_guarantee_preserved"),
+                    "llm_model_used": ctx.run.model_name,
+                    "llm_incident_narrative": (tel_llm or {}).get("summary"),
+                    "llm_justification_narrative": (coord_llm or {}).get("summary"),
+                },
+                req_summary={"experiment_id": exp_id, "verdict": verdict},
+            )
+            pkg_id = (approval_pkg or {}).get("package_id")
+            pkg_status = (approval_pkg or {}).get("approval_status")
+            ctx.run.approval_package = approval_pkg
+            if approval_pkg:
+                self._emit(
+                    ctx,
+                    "remediation_package_generated",
+                    f"Phase 9 package {pkg_id} created with status={pkg_status}, execution_status=NOT_EXECUTED",
+                    agent_id=ag8.agent_id,
+                    payload={"package_id": pkg_id, "approval_status": pkg_status, "execution_status": "NOT_EXECUTED"},
+                )
+
             final_dec = FinalAgentDecision(
                 verdict=verdict,  # type: ignore[arg-type]
                 leading_hypothesis=(diag_res or {}).get("leading_hypothesis"),
@@ -595,21 +731,31 @@ class AgentOrchestrator:
                 evidence_gate_decision=gate_dec,
                 counterfactual_decision=cf_dec,
                 counterfactual_safety_verdict=cf_safety,
-                supporting_evidence=[f"{evd_id}: Q_BROKER_QUEUE={(ro_obs or {}).get('value')}"],
+                supporting_evidence=[f"{r['evidence_id']}: {r['query_id']}={r['value']}" for r in ev_records],
                 contradictory_or_missing_evidence=[
                     f"Phase 5={dec_status}",
                     f"Phase 7={gate_dec}",
                     f"Phase 8={cf_dec}",
                 ],
                 limitations=[
-                    "No autonomous production remediation executed.",
+                    "No autonomous production remediation executed (execution_status=NOT_EXECUTED).",
                     "Deterministic safety gates (Phases 5, 7, 8) are authoritative over LLM summaries.",
+                    "Workflow stopped at the Level 02 human approval gate.",
                 ],
                 summary=coord_llm.get("summary", f"Authoritative verdict: {verdict}."),
+                approval_package_id=pkg_id,
+                approval_status=pkg_status,
+                execution_status="NOT_EXECUTED",
             )
             ctx.run.final_decision = final_dec
             self._finish_agent(ctx, ag8, AgentStatus.COMPLETED, final_dec.model_dump(), t0)
-            self._post_message(ctx, "decision_coordinator", "ALL", f"Final authoritative verdict: {verdict}.", [evd_id])
+            self._post_message(
+                ctx,
+                "decision_coordinator",
+                "ALL",
+                f"Final authoritative verdict: {verdict}. Approval package: {pkg_id or 'unavailable'} ({pkg_status or 'n/a'}, NOT_EXECUTED).",
+                [ref for ref in (*ev_ids, pkg_id) if ref],
+            )
 
             ctx.run.status = WorkflowStatus.COMPLETED
             ctx.run.completed_at = _utc_now()

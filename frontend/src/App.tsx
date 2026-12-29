@@ -4,18 +4,26 @@ import {
   Bot,
   Brain,
   CheckCircle2,
+  ClipboardCheck,
   GitBranch,
   LayoutDashboard,
   Menu,
+  Network,
   RefreshCw,
+  Scale,
   Search,
   ShieldCheck,
+  Swords,
 } from "lucide-react";
 import { api, samplesToFeatureVector, snapshotToSample } from "./api/client";
 import { AgenticWorkflowView } from "./components/AgenticWorkflowView";
+import { ApprovalPackageView } from "./components/ApprovalPackageView";
+import { ArenaView } from "./components/ArenaView";
+import { BlastRadiusView } from "./components/BlastRadiusView";
 import { CounterfactualView } from "./components/CounterfactualView";
 import { DiagnosisView } from "./components/DiagnosisView";
 import { EvidenceView } from "./components/EvidenceView";
+import { HypothesisDuelView } from "./components/HypothesisDuelView";
 import { InvestigationView } from "./components/InvestigationView";
 import { LiveOperationsView } from "./components/LiveOperationsView";
 import { OverviewView } from "./components/OverviewView";
@@ -39,6 +47,10 @@ type TabId =
   | "investigation"
   | "evidence"
   | "counterfactual"
+  | "arena"
+  | "duel"
+  | "blast"
+  | "approval"
   | "timeline";
 
 const KNOWN_FIXTURE_SAMPLES: TelemetrySample[] = [
@@ -659,18 +671,44 @@ export default function App() {
     }
   };
 
-  const navItems: Array<{ id: TabId; label: string; icon: React.ReactNode }> = [
-    { id: "agentic", label: "LIVE AGENTIC WORKFLOW", icon: <Bot size={16} /> },
-    { id: "overview", label: "Monitoring Overview", icon: <LayoutDashboard size={16} /> },
-    { id: "live", label: "Live Operations", icon: <Activity size={16} /> },
-    { id: "diagnosis", label: "Diagnostic Intelligence", icon: <Brain size={16} /> },
-    { id: "investigation", label: "Investigation Planner", icon: <Search size={16} /> },
-    { id: "evidence", label: "Evidence Verification", icon: <ShieldCheck size={16} /> },
-    { id: "counterfactual", label: "Counterfactual Rehearsal", icon: <CheckCircle2 size={16} /> },
-    { id: "timeline", label: "End-to-End Timeline", icon: <GitBranch size={16} /> },
+  const navGroups: Array<{
+    group: string;
+    items: Array<{ id: TabId; label: string; subtitle: string; icon: React.ReactNode }>;
+  }> = [
+    {
+      group: "Intelligence & Workflow",
+      items: [
+        { id: "agentic", label: "Live Agentic Workflow", subtitle: "8-agent Ollama orchestration, SSE trace & deterministic gates", icon: <Bot size={15} /> },
+        { id: "overview", label: "Operations Overview", subtitle: "Live platform telemetry, diagnostic KPIs & pipeline state", icon: <LayoutDashboard size={15} /> },
+        { id: "diagnosis", label: "Diagnostic Intelligence", subtitle: "Phases 3–5 twin fingerprints, Bayesian ranking & conformal gate", icon: <Brain size={15} /> },
+        { id: "duel", label: "Hypothesis Duel", subtitle: "Competing hypotheses, supporting/missing evidence & next-best query", icon: <Scale size={15} /> },
+      ],
+    },
+    {
+      group: "Assurance & Governance",
+      items: [
+        { id: "arena", label: "Assurance Arena", subtitle: "Matched-seed CRN tournament, Pareto trade-offs & rollback sim", icon: <Swords size={15} /> },
+        { id: "approval", label: "Remediation & Approval", subtitle: "21-field package, SHA-256 passport & human gate (NOT_EXECUTED)", icon: <ClipboardCheck size={15} /> },
+        { id: "evidence", label: "Evidence Verification", subtitle: "Phase 7 provenance, SHA-256 manifests & leave-one-out necessity", icon: <ShieldCheck size={15} /> },
+        { id: "counterfactual", label: "Counterfactual Rehearsal", subtitle: "Phase 8 isolated CRN twin intervention verification", icon: <CheckCircle2 size={15} /> },
+      ],
+    },
+    {
+      group: "Operations & Topology",
+      items: [
+        { id: "blast", label: "Blast Radius", subtitle: "Service dependency topology, observed metrics & unmodeled scope", icon: <Network size={15} /> },
+        { id: "live", label: "Live Operations", subtitle: "Telemetry inspection, shipment lifecycle & fault controller", icon: <Activity size={15} /> },
+        { id: "investigation", label: "Investigation Planner", subtitle: "Phase 6 EIG read-only connector execution", icon: <Search size={15} /> },
+        { id: "timeline", label: "End-to-End Timeline", subtitle: "Chronological execution trace across Phases 1–8", icon: <GitBranch size={15} /> },
+      ],
+    },
   ];
+  const allNavItems = navGroups.flatMap((g) => g.items);
+  const currentNav = allNavItems.find((n) => n.id === tab);
 
   const latestSample = history.length > 0 ? history[history.length - 1] : null;
+  const servicesUp = Object.values(snapshot?.services_health || {}).filter((s) => s.status === "UP").length;
+  const servicesTotal = Object.keys(snapshot?.services_health || {}).length;
 
   return (
     <div className="layout">
@@ -680,27 +718,53 @@ export default function App() {
       />
       <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
         <div className="brand">
-          <div className="brand-title">TRACEWISE 3.0</div>
-          <div className="brand-sub">Calibrated Differential Reenactment</div>
+          <div className="brand-mark">TW</div>
+          <div>
+            <div className="brand-title">
+              TRACEWISE <span className="brand-version">3.0</span>
+            </div>
+            <div className="brand-sub">Operational RCA &amp; Assurance</div>
+          </div>
         </div>
-        {navItems.map((item) => (
-          <button
-            key={item.id}
-            className={`nav-item ${tab === item.id ? "active" : ""}`}
-            onClick={() => {
-              setTab(item.id);
-              setSidebarOpen(false);
-            }}
-          >
-            {item.icon}
-            <span>{item.label}</span>
-          </button>
+
+        {navGroups.map((grp) => (
+          <div key={grp.group} className="nav-group">
+            <div className="nav-group-label">{grp.group}</div>
+            {grp.items.map((item) => (
+              <button
+                key={item.id}
+                className={`nav-item ${tab === item.id ? "active" : ""}`}
+                onClick={() => {
+                  setTab(item.id);
+                  setSidebarOpen(false);
+                }}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
         ))}
+
+        <div className="sidebar-footer">
+          <div className="sidebar-footer-row">
+            <span><span className="sidebar-dot" />Platform Core</span>
+            <span className="mono">{servicesTotal ? `${servicesUp}/${servicesTotal} UP` : "—"}</span>
+          </div>
+          <div className="sidebar-footer-row">
+            <span>Primary LLM</span>
+            <span className="mono" style={{ color: "var(--amber-500)" }}>qwen2.5:3b</span>
+          </div>
+          <div className="sidebar-footer-row">
+            <span>Safety Policy</span>
+            <span className="mono">NOT_EXECUTED</span>
+          </div>
+        </div>
       </aside>
 
       <div className="main">
         <header className="topbar">
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div className="topbar-title-row">
             <button
               className="btn mobile-menu-btn"
               onClick={() => setSidebarOpen((o) => !o)}
@@ -708,30 +772,27 @@ export default function App() {
             >
               <Menu size={16} />
             </button>
+            <div className="topbar-accent-pip" />
             <div>
-              <div className="topbar-title">
-                {navItems.find((n) => n.id === tab)?.label}
-              </div>
-              <div className="kpi-sub">
-                Live Backend: <code>127.0.0.1:8001–8007, 8014–8019</code> · Deployment{" "}
-                {snapshot?.deployment_version || "1.0.0"}
-              </div>
+              <div className="topbar-title">{currentNav?.label}</div>
+              <div className="topbar-sub">{currentNav?.subtitle}</div>
             </div>
           </div>
           <div className="topbar-actions">
-            <span className={`badge ${pollError ? "badge-err" : "badge-ok"}`}>
-              {pollError ? "Telemetry Error" : polling ? "Live Polling (3s)" : "Polling Paused"}
+            <span className={`badge ${pollError ? "badge-err" : polling ? "badge-ok" : "badge-warn"}`}>
+              {pollError ? "API OFFLINE" : polling ? "LIVE · 3s" : "PAUSED"}
             </span>
+            <span className="badge badge-neutral mono">127.0.0.1:8001–8020</span>
             <button className="btn" onClick={() => setPolling((p) => !p)}>
               {polling ? "Pause Polling" : "Resume Polling"}
             </button>
             <button className="btn" onClick={refreshLive}>
-              <RefreshCw size={14} /> Refresh
+              <RefreshCw size={13} /> Refresh
             </button>
           </div>
         </header>
 
-        <main className="content">
+        <main className="content" key={tab}>
           {pollError && (
             <div className="alert alert-err">
               <strong>Backend Connection Error:</strong> {pollError}
@@ -821,6 +882,23 @@ export default function App() {
               onRehearse={handleRehearse}
             />
           )}
+          {tab === "arena" && <ArenaView />}
+          {tab === "duel" && (
+            <HypothesisDuelView
+              capturedSamples={capturedSamples}
+              sampleSourceLabel={sampleSourceLabel}
+              diagnosis={diagnosis}
+              verified={verified}
+            />
+          )}
+          {tab === "blast" && (
+            <BlastRadiusView
+              snapshot={snapshot}
+              shipmentsCount={shipments.length}
+              activeHypothesis={verified?.accepted_hypothesis || diagnosis?.leading_hypothesis || null}
+            />
+          )}
+          {tab === "approval" && <ApprovalPackageView />}
           {tab === "timeline" && <TimelineView items={timeline} />}
         </main>
       </div>

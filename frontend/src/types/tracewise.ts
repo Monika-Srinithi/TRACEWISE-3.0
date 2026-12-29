@@ -267,6 +267,9 @@ export interface FinalAgentDecision {
   contradictory_or_missing_evidence: string[];
   limitations: string[];
   summary: string;
+  approval_package_id?: string | null;
+  approval_status?: string | null;
+  execution_status?: "NOT_EXECUTED";
 }
 
 export interface WorkflowRun {
@@ -282,5 +285,190 @@ export interface WorkflowRun {
   messages: AgentMessageItem[];
   events: WorkflowEventItem[];
   final_decision?: FinalAgentDecision | null;
+  approval_package?: ApprovalPackage | null;
   error?: string | null;
+}
+
+export interface ApprovalPackage {
+  package_id: string;
+  experiment_id: string;
+  workflow_id?: string | null;
+  incident_summary: string;
+  verified_root_cause?: string | null;
+  diagnosis_status: string;
+  bayesian_posterior: number;
+  conformal_prediction_set: string[];
+  supporting_evidence_ids: string[];
+  provenance_and_integrity: {
+    evidence_gate_decision: string;
+    manifest_verified: boolean;
+    evidence_manifest_hash?: string | null;
+    id_all_valid?: boolean | null;
+    provenance_all_verified?: boolean | null;
+    integrity_valid?: boolean | null;
+    conformal_guarantee_preserved?: boolean | null;
+  };
+  recommended_intervention?: {
+    intervention_id: string;
+    target_component: string;
+    affected_operational_services: string[];
+    description: string;
+    parameters: Record<string, number>;
+    expected_effects: Record<string, string>;
+    resource_cost: number;
+    catalogue_discrepancy_note?: string | null;
+  } | null;
+  technical_justification: string;
+  expected_impact: {
+    simulation_version: string;
+    rehearsal_experiment_id?: string | null;
+    rehearsal_decision: string;
+    safety_verdict?: string | null;
+    n_repetitions?: number | null;
+    seed?: number | null;
+    hard_violations: string[];
+    warnings: string[];
+    key_metric_changes: Array<{
+      metric: string;
+      direction: string;
+      baseline_mean: number;
+      intervention_mean: number;
+      absolute_change: number;
+      relative_change_pct: number;
+      ci95_low: number;
+      ci95_high: number;
+      cohens_d: number;
+      improved: boolean;
+      regressed: boolean;
+    }>;
+    simulation_disclaimer: string;
+  };
+  risks: string[];
+  side_effects: string[];
+  blast_radius: string[];
+  preconditions: string[];
+  validation_procedure: string[];
+  acceptance_criteria: string[];
+  monitoring_requirements: string[];
+  rollback_triggers: string[];
+  rollback_procedure: string[];
+  measured_telemetry: {
+    source_label: "MEASURED_LIVE_TELEMETRY" | "EVALUATION_FIXTURE";
+    sample_count: number;
+    latest_sample: Record<string, any>;
+    observed_anomalies: string[];
+    read_only_observations: Array<Record<string, any>>;
+  };
+  llm_narrative: {
+    generated_by_model?: string | null;
+    authoritative: false;
+    incident_narrative?: string | null;
+    justification_narrative?: string | null;
+    note: string;
+  };
+  human_approver?: {
+    approver_id: string;
+    approver_role?: string | null;
+    decision: "APPROVE" | "REJECT" | "REQUEST_MODIFICATIONS";
+    rationale?: string | null;
+    decided_at: string;
+  } | null;
+  created_at: string;
+  updated_at: string;
+  approval_status:
+    | "PENDING_HUMAN_APPROVAL"
+    | "APPROVED_NOT_EXECUTED"
+    | "REJECTED"
+    | "MODIFICATIONS_REQUESTED"
+    | "BLOCKED_INELIGIBLE"
+    | "INCOMPLETE_PACKAGE";
+  execution_status: "NOT_EXECUTED";
+  eligibility_reasons: string[];
+  tournament_summary?: TournamentResult | null;
+  rollback_readiness?: RollbackReadinessReport | null;
+  passport_hash?: string | null;
+  bound_passport_hash?: string | null;
+  approval_invalidated?: boolean;
+  non_execution_notice: string;
+}
+
+export interface TournamentCandidateResult {
+  candidate_key: string;
+  intervention_id: string;
+  target_component: string;
+  parameters: Record<string, number>;
+  resource_cost: number;
+  expected_benefit: number;
+  max_side_effect_risk: number;
+  uncertainty_width: number;
+  baseline_metrics: Record<string, number>;
+  simulated_post_metrics: Record<string, number>;
+  primary_metric_comparisons: Array<Record<string, any>>;
+  rehearsal_decision: string;
+  safety_verdict: string;
+  hard_violations: string[];
+  warnings: string[];
+  eligible: boolean;
+  pareto_optimal: boolean;
+  vetoed_by_safety: boolean;
+  rejection_reason?: string | null;
+}
+
+export interface TournamentResult {
+  scenario_hypothesis: string;
+  simulation_version: string;
+  seed: number;
+  n_repetitions: number;
+  seeds: number[];
+  status: "RECOMMENDATION_SELECTED" | "NO_RECOMMENDATION";
+  selected_candidate_key?: string | null;
+  selected_intervention_id?: string | null;
+  selected_parameters: Record<string, number>;
+  pareto_frontier_keys: string[];
+  candidates: TournamentCandidateResult[];
+  selection_method: string;
+  rationale: string;
+  simulation_disclaimer: string;
+}
+
+export interface RollbackReadinessReport {
+  status: "ROLLBACK_VERIFIED_IN_SIMULATION" | "ROLLBACK_FAILED" | "ROLLBACK_UNVERIFIED" | "PLAN_ONLY";
+  scenario_hypothesis?: string | null;
+  intervention_id?: string | null;
+  seed?: number | null;
+  n_repetitions?: number | null;
+  required_pre_intervention_state: string[];
+  rollback_trigger_conditions: string[];
+  required_recovery_information: string[];
+  simulated_restoration_steps: string[];
+  recovery_validation_checks: string[];
+  residual_deviation_by_metric: Record<string, number>;
+  failure_reasons: string[];
+  remaining_uncertainty: string[];
+  simulation_disclaimer: string;
+}
+
+export interface PassportVerificationResult {
+  package_id: string;
+  valid_integrity: boolean;
+  approval_binding_valid: boolean;
+  requires_fresh_review: boolean;
+  stored_passport_hash?: string | null;
+  recomputed_passport_hash: string;
+  bound_passport_hash?: string | null;
+  canonical_version: string;
+  findings: string[];
+}
+
+export interface ApprovalAuditEntry {
+  audit_id: string;
+  package_id: string;
+  event_type: string;
+  actor: string;
+  actor_role?: string | null;
+  previous_status?: string | null;
+  new_status: string;
+  rationale?: string | null;
+  execution_status: "NOT_EXECUTED";
+  timestamp: string;
 }

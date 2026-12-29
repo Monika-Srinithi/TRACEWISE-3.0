@@ -3,59 +3,41 @@ node_modules/
 frontend/node_modules/
 backend/node_modules/
 
-# Python
+# Python virtual environments & caches
+.venv/
+venv/
+.venv_video/
 __pycache__/
 *.pyc
-venv/
-.env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Environment variables
+# Environment variables & secrets
 .env
 .env.*
 
-# Build files
+# Build outputs & TypeScript cache
 dist/
 build/
 coverage/
+*.tsbuildinfo
+frontend/tsconfig.tsbuildinfo
 
 # IDE
 .vscode/
 .idea/
-# SQLite databases and temporary files
+
+# Runtime SQLite databases & logs
 *.db
 *.db-shm
 *.db-wal
-
-# Runtime logs
 **/logs/
+data/local_runtime/
 
-# TypeScript build cache
-frontend/tsconfig.tsbuildinfo
-
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# SQLite databases
-*.db
-*.db-shm
-*.db-wal
-
-# Runtime logs
-**/logs/
-
-# TypeScript cache
-*.tsbuildinfo
-
-# Python cache
-__pycache__/
-*.pyc
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Dependencies and environments
-node_modules/
-venv/
-.env
-.env.*
+# Intermediate video rendering scratch assets (final MP4/WAV/docs preserved)
+submission_video/.venv_video/
+submission_video/__pycache__/
+submission_video/assets/
+submission_video/recordings/
+submission_video/audio/

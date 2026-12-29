@@ -21,13 +21,13 @@ const AGENT_ORDER = [
 ];
 
 const statusStyle = (status: string) => {
-  if (status === "completed") return { bg: "linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%)", border: "#10b981", badge: "badge-ok", ring: "none" };
-  if (status === "running") return { bg: "linear-gradient(180deg, #ffffff 0%, #eff6ff 100%)", border: "#2563eb", badge: "badge-info", ring: "0 0 0 3px rgba(37, 99, 235, 0.18)" };
-  if (status === "rejected") return { bg: "linear-gradient(180deg, #ffffff 0%, #fffbeb 100%)", border: "#d97706", badge: "badge-warn", ring: "none" };
-  if (status === "failed") return { bg: "linear-gradient(180deg, #ffffff 0%, #fef2f2 100%)", border: "#dc2626", badge: "badge-err", ring: "none" };
-  if (status === "paused") return { bg: "linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%)", border: "#7c3aed", badge: "badge-purple", ring: "none" };
-  if (status === "cancelled") return { bg: "#f1f5f9", border: "#64748b", badge: "badge-neutral", ring: "none" };
-  return { bg: "#ffffff", border: "#dbe3ee", badge: "badge-neutral", ring: "none" };
+  if (status === "completed") return { bg: "linear-gradient(180deg, #FFFFFF 0%, #E6EBF3 100%)", border: "#16284C", badge: "badge-ok", ring: "none" };
+  if (status === "running") return { bg: "linear-gradient(180deg, #FFFFFF 0%, #FFF0D4 100%)", border: "#FFB547", badge: "badge-info", ring: "0 0 0 3px rgba(255, 181, 71, 0.36)" };
+  if (status === "rejected") return { bg: "linear-gradient(180deg, #FFFFFF 0%, #FFF8EB 100%)", border: "#C98212", badge: "badge-warn", ring: "none" };
+  if (status === "failed") return { bg: "linear-gradient(180deg, #2C2830 0%, #1F1C22 100%)", border: "#FFB547", badge: "badge-err", ring: "none" };
+  if (status === "paused") return { bg: "linear-gradient(180deg, #FFFFFF 0%, #E9E7EC 100%)", border: "#453F4B", badge: "badge-purple", ring: "none" };
+  if (status === "cancelled") return { bg: "#ECEAF0", border: "#A59FAD", badge: "badge-neutral", ring: "none" };
+  return { bg: "#FFFFFF", border: "#DDDCE3", badge: "badge-neutral", ring: "none" };
 };
 
 export const AgenticWorkflowView: React.FC<AgenticWorkflowViewProps> = ({
@@ -182,28 +182,39 @@ export const AgenticWorkflowView: React.FC<AgenticWorkflowViewProps> = ({
   return (
     <div className="grid" style={{ gap: 16 }}>
       {/* Orchestration Control Header */}
-      <div className="card" style={{ borderLeft: "4px solid #1d4ed8" }}>
-        <div className="card-header" style={{ marginBottom: 10 }}>
+      <div className="card card-hero">
+        <div className="card-header" style={{ marginBottom: 0 }}>
           <div>
-            <h3 className="card-title">LIVE AGENTIC WORKFLOW — 8-Agent Ollama &amp; Tool Orchestration</h3>
-            <div className="kpi-sub">
+            <div className="section-eyebrow" style={{ color: "var(--amber-500)" }}>
+              Multi-Agent Control Plane · Port 8019
+            </div>
+            <h3 className="card-title" style={{ fontSize: 16 }}>
+              LIVE AGENTIC WORKFLOW — 8-Agent Ollama &amp; Tool Orchestration
+            </h3>
+            <div className="kpi-sub" style={{ marginTop: 6 }}>
               Ollama:{" "}
               <span className={`badge ${health?.ollama_connected ? "badge-ok" : "badge-err"}`}>
                 {health?.ollama_connected ? `CONNECTED (${(health.installed_models || []).join(", ")})` : "OFFLINE"}
               </span>{" "}
-              · Active Fault: <span className="mono">{runningExp ? `${runningExp.experiment_id} (RUNNING)` : "None (Normal Baseline)"}</span>
+              · Active Fault: <code className="mono">{runningExp ? `${runningExp.experiment_id} (RUNNING)` : "None (Normal Baseline)"}</code>
               {workflow && (
                 <>
                   {" "}
-                  · Workflow: <span className="mono">{workflow.workflow_id}</span> · Exp:{" "}
-                  <span className="mono">{workflow.experiment_id}</span> (
+                  · Workflow: <code className="mono">{workflow.workflow_id}</code> · Exp:{" "}
+                  <code className="mono">{workflow.experiment_id}</code> (
                   <strong>{workflow.data_source}</strong>)
                 </>
               )}
             </div>
           </div>
+          <span className={`badge ${statusStyle(workflow?.status || "waiting").badge}`}>
+            {(workflow?.status || "IDLE").toUpperCase()}
+          </span>
+        </div>
 
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+        <div className="toolbar-row">
+          <div className="field-group">
+            <span className="field-label">Model</span>
             <select
               className="select"
               value={modelName}
@@ -215,6 +226,9 @@ export const AgenticWorkflowView: React.FC<AgenticWorkflowViewProps> = ({
                 )
               )}
             </select>
+          </div>
+          <div className="field-group">
+            <span className="field-label">Data Source</span>
             <select
               className="select"
               value={dataSource}
@@ -223,11 +237,32 @@ export const AgenticWorkflowView: React.FC<AgenticWorkflowViewProps> = ({
               <option value="LIVE_OPERATIONAL">LIVE_OPERATIONAL</option>
               <option value="EVALUATION_FIXTURE">EVALUATION_FIXTURE (Known Pair)</option>
             </select>
+          </div>
+          <div className="field-group" style={{ flex: "1 1 240px", maxWidth: 340 }}>
+            <span className="field-label">Execution History ({history.length})</span>
+            <select
+              className="select"
+              value={workflow?.workflow_id || ""}
+              onChange={async (e) => {
+                if (!e.target.value) return;
+                const loaded = await api.getAgentWorkflow(e.target.value);
+                setWorkflow(loaded);
+              }}
+            >
+              <option value="">Select past workflow…</option>
+              {history.map((h) => (
+                <option key={h.workflow_id} value={h.workflow_id}>
+                  {h.workflow_id} · {h.experiment_id} ({h.status})
+                </option>
+              ))}
+            </select>
+          </div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginLeft: "auto" }}>
             <button className="btn btn-primary" disabled={busy} onClick={handleStartWorkflow}>
               {busy ? "Launching…" : "Start Agent Workflow"}
             </button>
             <button className="btn btn-danger" disabled={busy} onClick={() => setConfirmFaultOpen(true)}>
-              Inject broker_backlog &amp; Run Agents…
+              Inject broker_backlog &amp; Run
             </button>
             {workflow?.status === "running" && (
               <button className="btn" onClick={() => handleControl("pause")}>Pause</button>
@@ -238,34 +273,37 @@ export const AgenticWorkflowView: React.FC<AgenticWorkflowViewProps> = ({
             {(workflow?.status === "running" || workflow?.status === "paused") && (
               <button className="btn btn-danger" onClick={() => handleControl("cancel")}>Cancel</button>
             )}
-            <select
-              className="select"
-              value={workflow?.workflow_id || ""}
-              onChange={async (e) => {
-                if (!e.target.value) return;
-                const loaded = await api.getAgentWorkflow(e.target.value);
-                setWorkflow(loaded);
-              }}
-            >
-              <option value="">Execution History ({history.length})</option>
-              {history.map((h) => (
-                <option key={h.workflow_id} value={h.workflow_id}>
-                  {h.workflow_id} · {h.experiment_id} ({h.status})
-                </option>
-              ))}
-            </select>
           </div>
         </div>
-        {error && <div className="alert alert-err" style={{ marginBottom: 0 }}>{error}</div>}
+        {error && <div className="alert alert-err" style={{ marginTop: 12, marginBottom: 0 }}>{error}</div>}
       </div>
 
       {/* A. Workflow Canvas */}
       <div className="card">
-        <div className="card-header">
-          <h3 className="card-title">A. Agent Workflow Canvas (SSE Real-Time State)</h3>
+        <div className="card-header" style={{ marginBottom: 6 }}>
+          <div>
+            <div className="section-eyebrow">Real-Time SSE Orchestration</div>
+            <h3 className="card-title">A. Agent Workflow Canvas (SSE Real-Time State)</h3>
+          </div>
           <span className={`badge ${statusStyle(workflow?.status || "waiting").badge}`}>
             Workflow: {(workflow?.status || "IDLE").toUpperCase()}
           </span>
+        </div>
+        <div className="progress-strip" style={{ marginBottom: 14 }} aria-label="Agent workflow progression">
+          {AGENT_ORDER.map((aid) => {
+            const st = workflow?.agents?.[aid]?.status || "waiting";
+            const cls =
+              st === "completed"
+                ? "done"
+                : st === "running"
+                ? "running"
+                : st === "rejected"
+                ? "rejected"
+                : st === "failed"
+                ? "failed"
+                : "";
+            return <div key={aid} className={`progress-seg ${cls}`} title={`${aid}: ${st}`} />;
+          })}
         </div>
         <div className="agent-canvas-grid">
           {AGENT_ORDER.map((aid, idx) => {
@@ -273,34 +311,39 @@ export const AgenticWorkflowView: React.FC<AgenticWorkflowViewProps> = ({
             const st = ag?.status || "waiting";
             const sty = statusStyle(st);
             const isSelected = selectedAgentId === aid;
+            const isFailed = st === "failed";
             return (
               <button
                 key={aid}
                 onClick={() => setSelectedAgentId(aid)}
                 style={{
                   textAlign: "left",
-                  padding: 13,
+                  padding: "13px 14px",
+                  minHeight: 112,
                   borderRadius: 10,
                   background: sty.bg,
-                  border: `${isSelected ? "2px" : "1.5px"} solid ${isSelected ? "#1d4ed8" : sty.border}`,
-                  boxShadow: isSelected ? "0 0 0 3px rgba(37, 99, 235, 0.2)" : sty.ring,
+                  border: `${isSelected ? "2px" : "1px"} solid ${isSelected ? "#FFB547" : sty.border}`,
+                  boxShadow: isSelected ? "0 0 0 3px rgba(255, 181, 71, 0.34)" : sty.ring,
                   cursor: "pointer",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
                   gap: 6,
+                  transition: "transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease",
                 }}
               >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6 }}>
-                  <span style={{ fontWeight: 700, fontSize: 12.5, color: "#0f172a" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 6 }}>
+                  <span style={{ fontWeight: 700, fontSize: 12.75, color: isFailed ? "#FFFFFF" : "#16284C", lineHeight: 1.25 }}>
                     {idx + 1}. {ag?.agent_name || aid}
                   </span>
                 </div>
-                <div style={{ fontSize: 11, color: "#475569" }}>{ag?.role || "Specialist"}</div>
+                <div style={{ fontSize: 11.25, color: isFailed ? "#CFCBD4" : "#554F5C", lineHeight: 1.35 }}>{ag?.role || "Specialist"}</div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 2 }}>
                   <span className={`badge ${sty.badge}`}>{st.toUpperCase()}</span>
                   {ag?.duration_ms !== undefined && ag?.duration_ms !== null && (
-                    <span className="mono" style={{ fontSize: 10.5 }}>{ag.duration_ms.toFixed(0)}ms</span>
+                    <span className="mono" style={{ fontSize: 10.75, color: isFailed ? "#FFB547" : "#554F5C" }}>
+                      {ag.duration_ms.toFixed(0)}ms
+                    </span>
                   )}
                 </div>
               </button>
@@ -384,12 +427,8 @@ export const AgenticWorkflowView: React.FC<AgenticWorkflowViewProps> = ({
                   Structured Agent &amp; LLM Output
                 </div>
                 <pre
-                  className="mono"
+                  className="hash-box"
                   style={{
-                    background: "#f8fafc",
-                    border: "1px solid #e2e8f0",
-                    borderRadius: 8,
-                    padding: 10,
                     maxHeight: 210,
                     overflow: "auto",
                     margin: 0,
@@ -413,23 +452,19 @@ export const AgenticWorkflowView: React.FC<AgenticWorkflowViewProps> = ({
             {(workflow?.messages || []).map((m) => (
               <div
                 key={m.message_id}
-                style={{
-                  padding: 10,
-                  borderRadius: 8,
-                  background: "#f8fafc",
-                  border: "1px solid #e2e8f0",
-                }}
+                className="card-inset"
+                style={{ padding: 10 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11.5, marginBottom: 4 }}>
-                  <span className="mono" style={{ fontWeight: 700, color: "#1d4ed8" }}>
+                  <span className="mono" style={{ fontWeight: 700, color: "var(--navy-800)" }}>
                     {m.sender} → {m.receiver}
                   </span>
-                  <span className="mono" style={{ color: "#64748b" }}>
+                  <span className="mono" style={{ color: "var(--navy-400)" }}>
                     {new Date(m.timestamp).toLocaleTimeString()}
                   </span>
                 </div>
-                <div style={{ fontSize: 13 }}>{m.content}</div>
-                <div className="mono" style={{ fontSize: 11, color: "#64748b", marginTop: 4 }}>
+                <div style={{ fontSize: 13, color: "var(--plum-900)" }}>{m.content}</div>
+                <div className="mono" style={{ fontSize: 11, color: "var(--navy-500)", marginTop: 4 }}>
                   Exp: {m.experiment_id} · Refs: {m.evidence_refs.join(", ") || "—"}
                 </div>
               </div>
@@ -467,7 +502,7 @@ export const AgenticWorkflowView: React.FC<AgenticWorkflowViewProps> = ({
                 ))}
                 {(!workflow?.events || workflow.events.length === 0) && (
                   <tr>
-                    <td colSpan={3} style={{ color: "#64748b" }}>Awaiting workflow events.</td>
+                    <td colSpan={3} style={{ color: "var(--navy-400)" }}>Awaiting workflow events.</td>
                   </tr>
                 )}
               </tbody>
@@ -544,7 +579,7 @@ export const AgenticWorkflowView: React.FC<AgenticWorkflowViewProps> = ({
         <div className="modal-backdrop">
           <div className="modal">
             <h3 style={{ marginTop: 0 }}>Confirm Controlled Fault Injection &amp; Agent Run</h3>
-            <p style={{ color: "#475569" }}>
+            <p style={{ color: "var(--navy-500)" }}>
               This will inject <strong>broker_backlog</strong> (`visibility_delay_sec=2.2`) into the local Phase 1
               broker via Phase 2 and immediately launch the 8-agent Ollama workflow with the resulting experiment ID.
             </p>

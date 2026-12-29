@@ -30,6 +30,7 @@ class AgentOrchestratorConfig:
             "investigation": "http://127.0.0.1:8016",
             "evidence": "http://127.0.0.1:8017",
             "counterfactual": "http://127.0.0.1:8018",
+            "remediation": "http://127.0.0.1:8020",
         }
     )
 

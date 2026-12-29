@@ -1,9 +1,14 @@
 import type {
+  ApprovalAuditEntry,
+  ApprovalPackage,
   DiagnosisResponse,
   InvestigationResult,
+  PassportVerificationResult,
   RehearsalReport,
+  RollbackReadinessReport,
   TelemetrySample,
   TelemetrySnapshot,
+  TournamentResult,
   VerificationReport,
   VerifiedDiagnosisResponse,
 } from "../types/tracewise";
@@ -209,4 +214,67 @@ export const api = {
     fetchJson<any>(`/api/agents/workflows/${workflowId}/resume`, { method: "POST" }),
   cancelAgentWorkflow: (workflowId: string) =>
     fetchJson<any>(`/api/agents/workflows/${workflowId}/cancel`, { method: "POST" }),
+
+  // Phase 9 Remediation & Human Approval Gate (Port 8020)
+  getRemediationHealth: () => fetchJson<any>("/api/remediation/health"),
+  getCatalogueMapping: () => fetchJson<any>("/api/remediation/catalogue-mapping"),
+  listApprovalPackages: (limit = 50) =>
+    fetchJson<ApprovalPackage[]>(`/api/remediation/packages?limit=${limit}`),
+  getApprovalPackage: (packageId: string) =>
+    fetchJson<ApprovalPackage>(`/api/remediation/packages/${packageId}`),
+  getApprovalAudit: (packageId: string) =>
+    fetchJson<ApprovalAuditEntry[]>(`/api/remediation/packages/${packageId}/audit`),
+  generateApprovalPackage: (body: any) =>
+    fetchJson<ApprovalPackage>("/api/remediation/packages/generate", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  submitApprovalDecision: (
+    packageId: string,
+    body: {
+      approver_id: string;
+      approver_role?: string;
+      decision: "APPROVE" | "REJECT" | "REQUEST_MODIFICATIONS";
+      rationale?: string;
+      expected_passport_hash?: string;
+    }
+  ) =>
+    fetchJson<ApprovalPackage>(`/api/remediation/packages/${packageId}/decision`, {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  verifyPassport: (packageId: string) =>
+    fetchJson<PassportVerificationResult>(`/api/remediation/packages/${packageId}/verify-passport`),
+  runTournament: (body: {
+    scenario_hypothesis: string;
+    diagnosis_status?: string;
+    evidence_gate_decision?: string;
+    manifest_verified?: boolean;
+    seed?: number;
+    n_repetitions?: number;
+  }) =>
+    fetchJson<TournamentResult>("/api/remediation/tournament/run", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  simulateRollback: (body: {
+    scenario_hypothesis: string;
+    intervention_id: string;
+    parameters?: Record<string, number>;
+    seed?: number;
+    n_repetitions?: number;
+    residual_spike_ms?: number;
+  }) =>
+    fetchJson<RollbackReadinessReport>("/api/remediation/rollback/simulate", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  planInvestigationQueries: (samples: TelemetrySample[]) =>
+    fetchJson<any[]>("/api/investigation/plan", {
+      method: "POST",
+      body: JSON.stringify({
+        feature_vector: samplesToFeatureVector(samples),
+        selection_policy: "cost_aware_ig",
+      }),
+    }),
 };

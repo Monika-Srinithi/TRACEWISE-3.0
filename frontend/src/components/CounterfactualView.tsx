@@ -29,9 +29,12 @@ export const CounterfactualView: React.FC<CounterfactualViewProps> = ({
 
   return (
     <div className="grid" style={{ gap: 18 }}>
-      <div className="card">
+      <div className="card card-hero">
         <div className="card-header">
           <div>
+            <div className="section-eyebrow" style={{ color: "var(--amber-500)" }}>
+              Matched-Seed CRN Simulation · Phase 8
+            </div>
             <h3 className="card-title">Counterfactual Fix Rehearsal (Phase 8 — Isolated Twin Only)</h3>
             <div className="kpi-sub">
               Target Hypothesis: <strong className="mono">{diagnosedHypothesis || "None"}</strong> · Never executes live production remediation.

@@ -15,6 +15,7 @@ const proxyMap = {
   "/api/evidence": "http://127.0.0.1:8017",
   "/api/counterfactual": "http://127.0.0.1:8018",
   "/api/agents": "http://127.0.0.1:8019",
+  "/api/remediation": "http://127.0.0.1:8020",
 };
 
 export default defineConfig({
@@ -36,7 +37,8 @@ export default defineConfig({
               prefix === "/api/investigation" ||
               prefix === "/api/evidence" ||
               prefix === "/api/counterfactual" ||
-              prefix === "/api/agents"
+              prefix === "/api/agents" ||
+              prefix === "/api/remediation"
             ) {
               return path.replace(/^\/api/, "");
             }

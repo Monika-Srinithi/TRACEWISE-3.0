@@ -17,7 +17,10 @@ export const TimelineView: React.FC<TimelineViewProps> = ({ items }) => {
   return (
     <div className="card">
       <div className="card-header">
-        <h3 className="card-title">End-to-End Diagnostic &amp; Verification Timeline (Phases 1–8)</h3>
+        <div>
+          <div className="section-eyebrow">Session Execution Audit</div>
+          <h3 className="card-title">End-to-End Diagnostic &amp; Verification Timeline (Phases 1–8)</h3>
+        </div>
         <span className="kpi-sub">Reflects actual executed API steps in this session</span>
       </div>
       <div className="table-wrap">

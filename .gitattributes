@@ -1,0 +1,2 @@
+# Preserve exact byte-for-byte line endings for calibration-hashed twin model artifact
+artifacts/twin_v2/twin_fingerprint_model_v2.json -text

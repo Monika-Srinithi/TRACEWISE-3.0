@@ -93,6 +93,9 @@ class FinalAgentDecision(BaseModel):
     contradictory_or_missing_evidence: List[str] = Field(default_factory=list)
     limitations: List[str] = Field(default_factory=list)
     summary: str
+    approval_package_id: Optional[str] = None
+    approval_status: Optional[str] = None
+    execution_status: Literal["NOT_EXECUTED"] = "NOT_EXECUTED"
 
 
 class WorkflowRun(BaseModel):
@@ -108,6 +111,7 @@ class WorkflowRun(BaseModel):
     messages: List[AgentMessage] = Field(default_factory=list)
     events: List[WorkflowEvent] = Field(default_factory=list)
     final_decision: Optional[FinalAgentDecision] = None
+    approval_package: Optional[Dict[str, Any]] = None
     error: Optional[str] = None
 
 

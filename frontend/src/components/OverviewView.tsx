@@ -81,15 +81,18 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   return (
     <div className="grid" style={{ gap: 18 }}>
       {/* Unified Control & Continuity Header */}
-      <div className="card" style={{ borderLeft: "4px solid #1d4ed8" }}>
-        <div className="card-header" style={{ marginBottom: 6 }}>
+      <div className="card card-hero">
+        <div className="card-header" style={{ marginBottom: 4 }}>
           <div>
-            <h3 className="card-title">
-              TRACEWISE 3.0 — Calibrated Differential Reenactment Overview
+            <div className="section-eyebrow" style={{ color: "var(--amber-500)" }}>
+              Operational Intelligence Platform
+            </div>
+            <h3 className="card-title" style={{ fontSize: 16 }}>
+              TRACEWISE 3.0 — Calibrated Differential Reenactment
             </h3>
             <div className="kpi-sub">
               Mode: <strong>{sampleSourceLabel}</strong> · Active ID:{" "}
-              <code className="mono">{activeExperimentId}</code> · Deterministic Diagnostic Services (No Autonomous LLM Agents)
+              <code className="mono">{activeExperimentId}</code> · Deterministic Safety Gates Active
             </div>
           </div>
           <button
@@ -97,7 +100,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             disabled={pipelineBusy}
             onClick={onRunFullLivePipeline}
           >
-            {pipelineBusy ? "Running Phases 1–8 Live…" : "Run Live Diagnostic Pipeline (Phases 1–8)"}
+            {pipelineBusy ? "Running Phases 1–8 Live…" : "Run Live Diagnostic Pipeline"}
           </button>
         </div>
       </div>
@@ -154,7 +157,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </span>
         </div>
         <div className="grid grid-3" style={{ gap: 12 }}>
-          <div style={{ padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+          <div className="card-inset">
             <div className="kpi-label">1. Active Incident Detection</div>
             <div style={{ fontWeight: 700, marginTop: 4 }}>
               {activeExps.length > 0
@@ -165,19 +168,19 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             </div>
           </div>
 
-          <div style={{ padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+          <div className="card-inset">
             <div className="kpi-label">2. Current Experiment / Run ID</div>
             <div className="mono" style={{ fontWeight: 700, marginTop: 4 }}>{activeExperimentId}</div>
           </div>
 
-          <div style={{ padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+          <div className="card-inset">
             <div className="kpi-label">3. Detected Anomalies</div>
             <div style={{ fontWeight: 600, marginTop: 4, fontSize: 12.5 }}>
               {anomalies.length > 0 ? anomalies.join(" · ") : "None above threshold"}
             </div>
           </div>
 
-          <div style={{ padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+          <div className="card-inset">
             <div className="kpi-label">4. Twin Fingerprint Analysis</div>
             <div className="mono" style={{ fontWeight: 700, marginTop: 4, fontSize: 12, wordBreak: "break-word" }}>
               {bestConformal
@@ -188,7 +191,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             </div>
           </div>
 
-          <div style={{ padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+          <div className="card-inset">
             <div className="kpi-label">5. Bayesian Top Hypotheses</div>
             <div className="mono" style={{ fontWeight: 700, marginTop: 4, fontSize: 12, wordBreak: "break-word" }}>
               {diagnosis?.posteriors?.length
@@ -200,7 +203,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             </div>
           </div>
 
-          <div style={{ padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+          <div className="card-inset">
             <div className="kpi-label">6. Conformal Prediction Set</div>
             <div className="mono" style={{ fontWeight: 700, marginTop: 4, fontSize: 12, wordBreak: "break-word" }}>
               {verified
@@ -209,14 +212,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             </div>
           </div>
 
-          <div style={{ padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+          <div className="card-inset">
             <div className="kpi-label">7. Current Diagnostic Decision</div>
             <div className="mono" style={{ fontWeight: 700, marginTop: 4 }}>
               {verified ? verified.decision_status : "PENDING"}
             </div>
           </div>
 
-          <div style={{ padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+          <div className="card-inset">
             <div className="kpi-label">8. Investigation Progress</div>
             <div className="mono" style={{ fontWeight: 700, marginTop: 4 }}>
               {investigation
@@ -227,7 +230,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             </div>
           </div>
 
-          <div style={{ padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+          <div className="card-inset">
             <div className="kpi-label">9. Evidence Verification Status</div>
             <div className="mono" style={{ fontWeight: 700, marginTop: 4 }}>
               {verification
@@ -236,7 +239,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             </div>
           </div>
 
-          <div style={{ padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+          <div className="card-inset">
             <div className="kpi-label">10. Counterfactual Safety Verdict</div>
             <div className="mono" style={{ fontWeight: 700, marginTop: 4 }}>
               {rehearsal
@@ -289,31 +292,31 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
       </div>
 
-      {/* Operational Charts */}
+      {/* Operational Charts (#16284C, #FFB547, #2C2830 Palette) */}
       <div className="grid grid-4">
         <SparkChart
           title="Broker Pending Backlog"
           unit="msgs"
           values={history.map((h) => h.broker_pending_count)}
-          color="#1d4ed8"
+          color="#16284C"
         />
         <SparkChart
           title="Consumer p99 Latency"
           unit="ms"
           values={history.map((h) => h.consumer_latency_p99_ms)}
-          color="#047857"
+          color="#FFB547"
         />
         <SparkChart
           title="Processor p99 Latency"
           unit="ms"
           values={history.map((h) => h.processor_latency_p99_ms)}
-          color="#6d28d9"
+          color="#2C2830"
         />
         <SparkChart
           title="Producer Throughput"
           unit="rps"
           values={history.map((h) => h.producer_throughput_rps)}
-          color="#b45309"
+          color="#C98212"
         />
       </div>
 
@@ -393,7 +396,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 ))}
                 {shipments.length === 0 && (
                   <tr>
-                    <td colSpan={3} style={{ color: "#64748b" }}>
+                    <td colSpan={3} style={{ color: "var(--navy-400)" }}>
                       No shipment records returned by processor yet.
                     </td>
                   </tr>

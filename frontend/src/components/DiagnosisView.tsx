@@ -35,9 +35,12 @@ export const DiagnosisView: React.FC<DiagnosisViewProps> = ({
 
   return (
     <div className="grid" style={{ gap: 18 }}>
-      <div className="card">
+      <div className="card card-hero">
         <div className="card-header">
           <div>
+            <div className="section-eyebrow" style={{ color: "var(--amber-500)" }}>
+              Bayesian &amp; Conformal Gate · Phases 3–5
+            </div>
             <h3 className="card-title">Diagnostic Intelligence (Phases 3–5)</h3>
             <div className="kpi-sub">
               Current Input Source: <strong>{sampleSourceLabel}</strong> ({capturedSamples.length} samples)

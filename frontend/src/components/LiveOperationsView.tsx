@@ -215,7 +215,7 @@ export const LiveOperationsView: React.FC<LiveOperationsViewProps> = ({
                 ))}
                 {experiments.length === 0 && (
                   <tr>
-                    <td colSpan={4} style={{ color: "#64748b" }}>
+                    <td colSpan={4} style={{ color: "var(--navy-400)" }}>
                       No fault experiments recorded in local runtime yet.
                     </td>
                   </tr>
@@ -259,7 +259,7 @@ export const LiveOperationsView: React.FC<LiveOperationsViewProps> = ({
         <div className="modal-backdrop">
           <div className="modal">
             <h3 style={{ marginTop: 0 }}>Confirm Controlled Fault Injection</h3>
-            <p style={{ color: "#475569" }}>
+            <p style={{ color: "var(--navy-500)" }}>
               You are about to inject <strong>{selectedFault}</strong> (seed <code>{seed}</code>) into the isolated
               local Phase 1 runtime via Phase 2. Ground truth is stored in <code>data/local_runtime/ground_truth.db</code>.
             </p>

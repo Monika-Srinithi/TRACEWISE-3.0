@@ -52,3 +52,30 @@ Each cognitive/verification service exposes a FastAPI factory (`create_app` / `c
 
 - **Native Multi-Process Platform (`run_local_platform.py`):** Press `Ctrl+C` in the terminal running `run_local_platform.py` (handled cleanly via `stop_platform()`, terminating all 6 Uvicorn child processes).
 - **In-Process FastAPI `TestClient` Demo:** Exits automatically when the Python process completes; temporary evidence registries created under `tempfile.TemporaryDirectory()` are removed automatically.
+
+---
+
+## 4. Level 02 & Round 2 Full-Stack Startup (14 Services Including Phase 9 `:8020`)
+
+1. Start all 14 native backend services (`8001`–`8007`, `8014`–`8020`):
+   ```powershell
+   .\.venv\Scripts\python.exe -m scripts.run_full_stack
+   ```
+   *(Confirms `:8020/remediation/health` reports `execution_enabled: false`, `execution_status_invariant: "NOT_EXECUTED"`, and `:8019/agents/health` reports `qwen2.5:3b` ready.)*
+2. Start the frontend in a second terminal:
+   ```powershell
+   cd frontend
+   npm run dev
+   ```
+3. Open `http://127.0.0.1:5173/` and demonstrate in order:
+   - **LIVE AGENTIC WORKFLOW** (`qwen2.5:3b`, real SSE, dynamic catalogue-driven Phase 6 queries)
+   - **Assurance Arena** (matched-seed CRN Tournament — both `INT_INCREASE_BROKER_DRAIN@1.0` `POLICY DEFAULT` and `@0.5` `PARETO OPTIMAL` shown as non-dominated trade-offs for human review, safety veto on `INT_AGGRESSIVE_BROKER_FLUSH`, and simulated rollback `ROLLBACK_VERIFIED_IN_SIMULATION` vs. `ROLLBACK_FAILED` with residual spike > 50 ms)
+   - **Hypothesis Duel** (Phase 4–6 competing hypotheses, conformal compatibility, next-best RO query)
+   - **Blast Radius** (real service dependency graph overlaid with live telemetry + observed/inferred/unknown separation)
+   - **Remediation & Approval** (21-field package, canonical SHA-256 Assurance Passport verification, `APPROVE` / `REJECT` / `REQUEST_MODIFICATIONS`, permanent **`NOT_EXECUTED`**; pre-populated package `PKG_DF14623419` sits in `PENDING_HUMAN_APPROVAL` from the final audit)
+4. Press `Ctrl+C` in the `run_full_stack` terminal to stop all 14 services cleanly.
+
+### Verified Frozen Release Baseline (2026-12-28)
+- `.\.venv\Scripts\pytest.exe tests/phase1 tests/phase2 tests/phase3 tests/phase4 tests/phase5 tests/phase6 tests/phase7 tests/phase8 tests/phase9 -v` → **`87 passed, 0 failed, 1 warning`** (`122.76s`)
+- `cd frontend; npm run build` → **PASS** (`1591 modules`, `0` errors, `2.60s`)
+- Twin model SHA-256 → `2309a28c185c182a176edc01f24385c87a1af340680db8f9fd8b15d5edb46915`

@@ -127,7 +127,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({
                   ))}
                   {(verification.necessity_analysis?.items || []).length === 0 && (
                     <tr>
-                      <td colSpan={5} style={{ color: "#64748b" }}>
+                      <td colSpan={5} style={{ color: "var(--navy-400)" }}>
                         No necessity items computed for this verification run.
                       </td>
                     </tr>
