@@ -315,3 +315,50 @@ def test_phase9_ast_isolation_no_live_write_or_fault_imports() -> None:
                     assert not alias.name.startswith(forbidden), f"{py_file}: forbidden import {alias.name}"
             elif isinstance(node, ast.ImportFrom) and node.module:
                 assert not node.module.startswith(forbidden), f"{py_file}: forbidden from-import {node.module}"
+
+
+def test_phase9_token_auth_and_auth_mode_header(tmp_path: Path) -> None:
+    # Default loopback demo mode exposes explicit self-declared auth_mode header
+    demo_app = create_app(RemediationConfig(db_path=tmp_path / "demo.db", api_token=None))
+    demo_client = TestClient(demo_app)
+    assert demo_client.get("/remediation/health").json()["auth_mode"] == "LOCALHOST_DEMO_SELF_DECLARED"
+    r_demo = demo_client.post("/remediation/packages/generate", json=_eligible_payload())
+    assert r_demo.status_code == 200
+    assert r_demo.headers.get("X-Tracewise-Auth-Mode") == "LOCALHOST_DEMO_SELF_DECLARED"
+
+    # Configured token mode strictly enforces X-Remediation-Token on mutating endpoints
+    auth_app = create_app(RemediationConfig(db_path=tmp_path / "auth.db", api_token="unit-test-secret"))
+    auth_client = TestClient(auth_app)
+    assert auth_client.get("/remediation/health").json()["auth_mode"] == "TOKEN_REQUIRED"
+
+    assert auth_client.post("/remediation/packages/generate", json=_eligible_payload()).status_code == 401
+    assert (
+        auth_client.post(
+            "/remediation/packages/generate",
+            json=_eligible_payload(),
+            headers={"X-Remediation-Token": "wrong"},
+        ).status_code
+        == 401
+    )
+    ok = auth_client.post(
+        "/remediation/packages/generate",
+        json=_eligible_payload(),
+        headers={"X-Remediation-Token": "unit-test-secret"},
+    )
+    assert ok.status_code == 200
+    assert ok.headers.get("X-Tracewise-Auth-Mode") == "TOKEN_REQUIRED"
+    pkg_id = ok.json()["package_id"]
+    assert (
+        auth_client.post(
+            f"/remediation/packages/{pkg_id}/decision",
+            json={"approver_id": "sec-lead", "decision": "APPROVE"},
+        ).status_code
+        == 401
+    )
+    approved = auth_client.post(
+        f"/remediation/packages/{pkg_id}/decision",
+        json={"approver_id": "sec-lead", "decision": "APPROVE"},
+        headers={"X-Remediation-Token": "unit-test-secret"},
+    )
+    assert approved.status_code == 200
+    assert approved.json()["execution_status"] == "NOT_EXECUTED"

@@ -1,14 +1,29 @@
 # TRACEWISE 3.0
 
-**Calibrated Differential Reenactment for Evidence-Verified Root-Cause Diagnosis & Counterfactual Fix Rehearsal**
+**Calibrated Differential Reenactment for Evidence-Verified Root-Cause Diagnosis, Remediation Assurance & Human-Controlled Approval**
 
-TRACEWISE 3.0 is an autonomous, safety-gated root-cause diagnosis (RCA) and remediation-rehearsal platform for distributed data pipelines. Instead of relying on closed-world classifiers or ungrounded LLM explanations, it combines a live multi-service logistics platform, learned operational twin fingerprints, covariance-aware Bayesian inference, finite-sample conformal abstention, expected information gain (EIG) active investigation, cryptographic evidence verification, isolated counterfactual rehearsal, and an 8-agent Ollama-backed orchestration UI.
+*IITM FedEx SMART Center Hackathon 2027 — Level 01 & Level 02 Complete Solution*
 
-> **Core Decision Principle:** A root cause is accepted only when it has verified evidence provenance and SHA-256 integrity, passes finite-sample conformal compatibility against learned twin distributions (abstaining on ambiguous or out-of-model faults), and—before any intervention is endorsed—demonstrates statistically significant improvement without hard safety violations in isolated counterfactual rehearsal.
+TRACEWISE 3.0 is an evidence-driven, uncertainty-aware operational fault detection, root-cause diagnosis (RCA), remediation rehearsal, and human-approval platform for distributed logistics microservices. Instead of trusting closed-world classifiers or ungrounded LLM outputs, it combines live telemetry, learned operational twin fingerprints, covariance-aware Bayesian inference, finite-sample conformal abstention, expected information gain (EIG) active investigation, SHA-256 evidence verification, isolated counterfactual rehearsal, an 8-agent local Ollama orchestrator, and a **strictly non-executing** Phase 9 Remediation Assurance Arena & Human Approval Gate.
+
+> **Core Safety Principle:** A root cause is accepted only when it has verified evidence provenance and SHA-256 integrity, passes finite-sample conformal compatibility (abstaining on ambiguous or out-of-model faults), and demonstrates safe simulated efficacy. **No remediation is ever executed automatically** — even after human approval, `execution_status` remains permanently **`NOT_EXECUTED`**.
 
 ---
 
-## Architecture Overview
+## Submission Video & Supporting Deliverables
+
+| Deliverable | Path | Spec |
+| :--- | :--- | :--- |
+| **Final Demo Video (Full HD)** | [`submission_video/TRACEWISE_3.0_Final_Submission_Video.mp4`](submission_video/TRACEWISE_3.0_Final_Submission_Video.mp4) | `1920×1080`, `30 fps`, H.264/AAC, `3:04`, `31.28 MB` |
+| **Voice-Over Master Audio** | [`submission_video/TRACEWISE_3.0_Voiceover.wav`](submission_video/TRACEWISE_3.0_Voiceover.wav) | 48 kHz stereo PCM (`en-US-AndrewNeural`) |
+| **Narration Script** | [`submission_video/TRACEWISE_3.0_Narration_Script.md`](submission_video/TRACEWISE_3.0_Narration_Script.md) | Scene-wise script & audit mapping |
+| **Storyboard** | [`submission_video/TRACEWISE_3.0_Storyboard.md`](submission_video/TRACEWISE_3.0_Storyboard.md) | Visual, audio & overlay plan |
+| **Subtitles** | [`submission_video/TRACEWISE_3.0_Subtitles.srt`](submission_video/TRACEWISE_3.0_Subtitles.srt) | Synchronized SRT captions |
+| **Video QA Report** | [`submission_video/TRACEWISE_3.0_Video_Production_Report.md`](submission_video/TRACEWISE_3.0_Video_Production_Report.md) | Stream, audio & frame verification |
+
+---
+
+## System Architecture
 
 ```mermaid
 flowchart LR
@@ -20,10 +35,10 @@ flowchart LR
         P & B & C & V & O --> T["Telemetry Aggregator :8006"]
     end
 
-    FI["Fault Injector :8007 (Isolated)"] -.->|"Injects 5 Single + 10 Pair Faults"| Platform
+    FI["Fault Injector :8007 (Isolated)"] -.->|"5 Single + 10 Pair Faults"| Platform
     FI --> GT[("ground_truth.db (Hidden)")]
 
-    subgraph Core["TRACEWISE Diagnostic & Verification Core (Phases 3-8)"]
+    subgraph Core["Diagnostic & Verification Core (Phases 3-8)"]
         TW["Twin Fingerprints (Phase 3)"] --> BD["Bayesian Diagnosis :8014 (Phase 4)"]
         BD --> CF["Conformal Abstention :8015 (Phase 5)"]
         CF -->|"Ambiguous"| IG["EIG Investigation :8016 (Phase 6)"]
@@ -33,185 +48,178 @@ flowchart LR
         EV --> CR["Counterfactual Rehearsal :8018 (Phase 8)"]
     end
 
+    subgraph L2["Level 02 — Remediation Assurance & Approval (Phase 9)"]
+        RM["Remediation Gate :8020"] --> TN["CRN Tournament & Pareto"]
+        RM --> RB["Simulated Rollback Check"]
+        RM --> AP["SHA-256 Assurance Passport"]
+        RM --> HG["Human Gate · NOT_EXECUTED"]
+    end
+
     AG["8-Agent Orchestrator :8019 (Ollama + SSE)"] <--> Core
-    UI["React/TypeScript Control Center :5173"] <--> AG & Platform & Core
+    AG <--> L2
+    UI["React/TypeScript Control Center :5173"] <--> AG & Platform & Core & L2
 ```
 
 ---
 
-## Implemented Modules & Capabilities
+## Implemented Modules (Level 01, Level 02 & Round 2)
 
-| Phase | Directory | Responsibility | Service / Port |
-|---|---|---|---|
-| **Phase 1** | `logistics_platform/` | 6 FastAPI microservices with SQLite stream persistence and `traceparent` correlation | `:8001`–`:8006` |
-| **Phase 2** | `fault_injector/` | Deterministic controller for 5 single + 10 pair faults with isolated `ground_truth.db` | `:8007` |
-| **Phase 3** | `tracewise/twin/` | 10-feature (`twin-feat-v1.0`) shrinkage-covariance Gaussian twin models (`twin-fp-v2-calibrated`) | Offline / Library |
-| **Phase 4** | `tracewise/diagnosis/` | Log-space covariance-aware Bayesian posterior over 16 hypotheses (`NORMAL` + 5 single + 10 pair) | `:8014` |
-| **Phase 5** | `tracewise/abstention/` | Class-conditional Mahalanobis conformal gate & unknown-fault detection | `:8015` |
-| **Phase 6** | `tracewise/investigation/` | 15-bin Gaussian CDF Expected Information Gain (EIG) planner with 8 read-only connectors | `:8016` |
-| **Phase 7** | `tracewise/evidence_verification/` | `canon-v1.0` canonicalization, SHA-256 hash-chain manifests, provenance & leave-one-out necessity gate | `:8017` |
-| **Phase 8** | `tracewise/counterfactual/` | Isolated Common Random Numbers (CRN) twin rehearsal (`cf-sim-v1.0`) with normal-envelope safety bounds | `:8018` |
-| **Agents** | `tracewise/agents/` | 8-agent real-time orchestrator (`qwen2.5:3b` / `llama3.2:3b` via Ollama), SSE streaming, pause/resume/cancel | `:8019` |
-| **UI** | `frontend/` | React 18 + TypeScript + Vite control center (`AgenticWorkflowView` + Phase 1–8 views) | `:5173` |
+| Component | Directory | Responsibility | Port |
+| :--- | :--- | :--- | :--- |
+| **Phase 1 — Live Platform** | `logistics_platform/` | 6 FastAPI microservices, SQLite WAL stream persistence, `traceparent` tracing | `:8001–8006` |
+| **Phase 2 — Fault Injector** | `fault_injector/` | Deterministic controller for 5 single + 10 pair faults, isolated `ground_truth.db` | `:8007` |
+| **Phase 3 — Learned Twin** | `tracewise/twin/` | 10-feature (`twin-feat-v1.0`) shrinkage-covariance Gaussian model (`twin-fp-v2-calibrated`) | Library |
+| **Phase 4 — Bayesian Diagnosis** | `tracewise/diagnosis/` | Log-space covariance-aware posterior over 16 hypotheses (`NORMAL` + 5 single + 10 pair) | `:8014` |
+| **Phase 5 — Conformal Gate** | `tracewise/abstention/` | Finite-sample class-conditional Mahalanobis conformal abstention & unknown detection | `:8015` |
+| **Phase 6 — EIG Investigation** | `tracewise/investigation/` | 15-bin Gaussian CDF Expected Information Gain planner + 8 read-only connectors | `:8016` |
+| **Phase 7 — Evidence Gate** | `tracewise/evidence_verification/` | `canon-v1.0` canonicalization, SHA-256 hash-chain manifests, leave-one-out necessity | `:8017` |
+| **Phase 8 — Counterfactual** | `tracewise/counterfactual/` | Isolated CRN twin fix rehearsal (`cf-sim-v1.0`) with hard safety envelopes | `:8018` |
+| **8-Agent Orchestrator** | `tracewise/agents/` | 8 specialist Ollama agents (`qwen2.5:3b` default, `llama3.2:3b` fallback), SSE, dynamic Phase 6→7 evidence selector | `:8019` |
+| **Phase 9 — Remediation Gate** | `tracewise/remediation/` | Fail-closed eligibility, 21-field approval package, immutable audit log, permanent `NOT_EXECUTED` | `:8020` |
+| **Assurance Arena (Round 2)** | `tracewise/remediation/` | Matched-seed CRN **Tournament** (Pareto + safety veto), **Simulated Rollback**, **`canon-v1.0` SHA-256 Assurance Passport** | `:8020` |
+| **Frontend Control Center** | `frontend/` | React 18 + TypeScript + Vite UI (`#16284C` / `#FFB547` / `#F7F2E8`), 12 views incl. **Hypothesis Duel**, **Blast Radius**, **Assurance Arena**, **Approval Package** | `:5173` |
 
-### Agentic Workflow (`tracewise/agents/`)
-
-The `AgentOrchestrator` (`agents-v1.0`) coordinates 8 specialist agents in dependency order with real HTTP tool execution, SQLite run persistence (`data/local_runtime/agent_workflows.db`), and live SSE event streaming:
-
-1. `orchestrator_agent` — Workflow & experiment coordinator
-2. `telemetry_analyst` — Live operational telemetry & anomaly analyst
-3. `twin_analyst` — Phase 3 learned twin fingerprint interpreter
-4. `diagnosis_agent` — Phase 4 Bayesian & Phase 5 conformal analyst
-5. `investigation_agent` — Phase 6 EIG & read-only query specialist
-6. `evidence_auditor` — Phase 7 provenance, SHA-256 & necessity auditor
-7. `counterfactual_safety` — Phase 8 isolated twin fix rehearsal specialist
-8. `decision_coordinator` — Authoritative gate summarizer (`ACCEPT`, `ABSTAIN`, `REJECT`, `UNSAFE`)
+### Key Level 02 & Round 2 Capabilities
+- **Remediation Tournament (`tournament.py`):** Evaluates compatible interventions under identical baselines and CRN seeds, applies hard Phase 8 safety vetoes, and exposes non-dominated **Pareto-optimal** trade-offs (`POLICY DEFAULT` / `PARETO OPTIMAL`) for human judgment rather than fabricating a single score.
+- **Rollback Readiness (`rollback_simulator.py`):** Simulates restoration on an isolated cloned state and honestly reports `ROLLBACK_VERIFIED_IN_SIMULATION`, `ROLLBACK_FAILED`, `ROLLBACK_UNVERIFIED`, or `PLAN_ONLY` *(stateless CRN twin only — not production rollback validation)*.
+- **Evidence-to-Action Assurance Passport (`assurance_passport.py`):** Binds experiment, diagnosis, evidence manifest hash, tournament, rollback plan, and approval decision under a canonical SHA-256 hash. Technical edits invalidate prior approval and stale hashes return `HTTP 409 Conflict`.
+- **Hypothesis Duel (`HypothesisDuelView.tsx`):** Side-by-side Phase 4 Bayesian posteriors vs. Phase 5 conformal p-values, supporting/contradicting/missing features, and Phase 6 next-best read-only query.
+- **Blast Radius (`BlastRadiusView.tsx`):** Service dependency graph overlaid with live telemetry, clearly separating **Observed**, **Inferred Downstream**, and **Unknown/Unmodeled** scope.
+- **Human Approval Gate (`ApprovalPackageView.tsx`):** Supports `APPROVE`, `REJECT`, and `REQUEST_MODIFICATIONS` with immutable SQLite audit triggers (`RAISE(ABORT)` on edit/delete). Even after approval, status is `APPROVED_NOT_EXECUTED` and **`execution_status` remains permanently `NOT_EXECUTED`**.
 
 ---
 
-## Repository Structure
+## Technology Stack
 
-```text
-TRACEWISE 3.0/
-├── artifacts/               # Saved models, conformal calibration, and phase evaluation JSON reports
-├── data/                    # Datasets, evaluation cohorts, and local runtime SQLite stores
-├── docs/                    # Architecture specs, audits, protocols, demo runbook, and reports
-├── fault_injector/          # Phase 2 isolated fault-injection FastAPI service & ground truth store
-├── frontend/                # React + TypeScript + Vite control center (tracewise-control-center)
-├── logistics_platform/      # Phase 1 6-service FastAPI logistics platform & docker-compose.yml
-├── scripts/                 # Local multi-process platform runner & Phase 3–8 evaluation scripts
-├── tests/                   # Phase 1–8 unit, integration, statistical, and isolation test suites
-├── tracewise/               # Core diagnostic, verification, counterfactual, and agentic modules
-│   ├── twin/
-│   ├── diagnosis/
-│   ├── abstention/
-│   ├── investigation/
-│   ├── evidence_verification/
-│   ├── counterfactual/
-│   └── agents/
-└── pyproject.toml
-```
+- **Backend:** Python `>=3.11`, FastAPI, Uvicorn, Pydantic v2, NumPy, SciPy, SQLAlchemy, SQLite WAL, `httpx`, `requests`, OpenTelemetry API/SDK
+- **Local LLM:** Ollama (`http://127.0.0.1:11434`) running `qwen2.5:3b` (default) or `llama3.2:3b`
+- **Frontend:** React 18, TypeScript 5.6, Vite 6, `lucide-react`
+- **Testing:** `pytest`, `pytest-asyncio`
 
 ---
 
-## Prerequisites
+## Installation
 
-- **Python** `>= 3.11` (developed on Python 3.11.9) with `fastapi`, `uvicorn`, `pydantic`, `numpy`, `scipy`, `sqlalchemy`, `httpx`, and `pytest` / `pytest-asyncio`
-- **Node.js & npm** (for `frontend/`)
-- **Ollama** running locally on `http://127.0.0.1:11434` with `qwen2.5:3b` (default) or `llama3.2:3b` (fallback) for the 8-agent workflow
-
----
-
-## Quick Start (Local Multi-Process Stack)
-
-Set `PYTHONPATH=.` from the repository root when running Python services.
-
-### 1. Start the Live Logistics Platform (Ports `8001`–`8006`)
-
+### 1. Clone the Repository
 ```bash
-python -m scripts.run_local_platform --data-dir data/demo_platform
+git clone https://github.com/Monika-Srinithi/TRACEWISE-3.0.git
+cd TRACEWISE-3.0
 ```
 
-### 2. Start the Fault Injector & Cognitive/Agent Services
-
-In separate terminals (from the repository root):
-
+### 2. Python Environment & Dependencies
 ```bash
-# Phase 2: Fault Injection Controller (Port 8007)
-python -m uvicorn fault_injector.app:create_app --factory --host 127.0.0.1 --port 8007
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# Linux / macOS:
+# source .venv/bin/activate
 
-# Phase 4: Bayesian Diagnosis (Port 8014)
-python -m uvicorn tracewise.diagnosis.inference_service:create_app --factory --host 127.0.0.1 --port 8014
-
-# Phase 5: Conformal Abstention (Port 8015)
-python -m uvicorn tracewise.abstention.inference_service:create_app --factory --host 127.0.0.1 --port 8015
-
-# Phase 6: EIG Investigation Planner (Port 8016)
-python -m uvicorn tracewise.investigation.inference_service:create_app --factory --host 127.0.0.1 --port 8016
-
-# Phase 7: Evidence Verification Gate (Port 8017)
-python -m uvicorn tracewise.evidence_verification.inference_service:create_app --factory --host 127.0.0.1 --port 8017
-
-# Phase 8: Counterfactual Rehearsal (Port 8018)
-python -m uvicorn tracewise.counterfactual.inference_service:create_counterfactual_app --factory --host 127.0.0.1 --port 8018
-
-# Agentic Orchestrator (Port 8019, requires Ollama on :11434)
-python -m uvicorn tracewise.agents.inference_service:create_app --factory --host 127.0.0.1 --port 8019
+pip install -r requirements-dev.txt
+# Or install as an editable package with dev tools:
+# pip install -e ".[dev]"
 ```
 
-### 3. Start the Frontend Control Center (Port `5173`)
-
+### 3. Frontend Dependencies
 ```bash
 cd frontend
-npm install
-npm run dev
+npm ci
+cd ..
 ```
 
-Open `http://127.0.0.1:5173`. Vite proxies `/api/*` endpoints directly to ports `8001`–`8007` and `8014`–`8019`.
-
-*(A Docker Compose definition for the operational stack is also available at `logistics_platform/docker-compose.yml`.)*
+### 4. Local Ollama Model (Required for Live 8-Agent Workflow)
+```bash
+ollama pull qwen2.5:3b
+```
+*(Without Ollama, Phases 1–9 APIs, Assurance Arena, Hypothesis Duel, Blast Radius, Approval Package, and the entire test suite still run normally.)*
 
 ---
 
-## Testing & Evaluation
+## Environment Configuration (Optional)
 
-### Run the Phase 1–8 Test Suite
+| Variable | Default | Purpose |
+| :--- | :--- | :--- |
+| `TW_FAULT_CONTROLLER_TOKEN` | Dev loopback-only default | Token for Phase 2 fault injection endpoints (`:8007`); non-loopback callers are rejected when unset |
+| `VITE_FAULT_CONTROLLER_TOKEN` | `""` | Optional frontend token injected via Vite env (never hardcoded in source) |
+| `TW_REMEDIATION_API_TOKEN` | Unset (loopback-only) | When set, mutating Phase 9 routes require `X-Remediation-Token` (`TOKEN_REQUIRED`); when unset, mutating routes strictly require loopback client hosts and report `auth_mode="LOCALHOST_DEMO_SELF_DECLARED"` |
+| `TW_GROUND_TRUTH_DB` | `data/fault_injector/ground_truth.db` | Path to isolated ground-truth store |
 
-```bash
-pytest tests/phase1 tests/phase2 tests/phase3 tests/phase4 tests/phase5 tests/phase6 tests/phase7 tests/phase8 -v
+---
+
+## Running the Full 14-Service Stack
+
+### Terminal 1 — All 14 Backend Services (`:8001–8007`, `:8014–8020`)
+```powershell
+python -m scripts.run_full_stack --data-dir data/local_runtime
 ```
+*(Starts Producer, Broker, Consumer, Schema Validator, Processor, Telemetry, Fault Injector, Bayesian Diagnosis, Conformal Abstention, EIG Investigation, Evidence Verification, Counterfactual Rehearsal, 8-Agent Orchestrator, and Phase 9 Remediation Gate — all health-checked automatically; `Ctrl+C` shuts down cleanly.)*
 
-### Run Offline Phase Evaluation Pipelines
-
-```bash
-python -m scripts.run_phase3_validation_upgrade
-python -m scripts.run_phase4_evaluation
-python -m scripts.run_phase5_pipeline
-python -m scripts.run_phase6_evaluation
-python -m scripts.run_phase7_evaluation
-python -m scripts.run_phase8_evaluation
+### Terminal 2 — Frontend Control Center (`:5173`)
+```powershell
+cd frontend
+npm run dev
 ```
+Open **`http://127.0.0.1:5173/`**. Vite proxies `/api/*` to ports `8001–8007` and `8014–8020`.
 
-### Frontend Production Build Check
+> **Docker Compose Note:** A reference template exists at `logistics_platform/docker-compose.yml`, but containerized execution is **untested** on this Windows development host because Docker is not installed. Use the native Python runner above.
+
+---
+
+## Demo Scenarios (Strictly Separated)
+
+1. **`LIVE_OPERATIONAL` (`broker_backlog`):** From **Live Agentic Workflow**, inject a controlled fault or run against live platform telemetry. In the final audit (`EXP_E1CF4EEB22` / `WF_E3AF8542A4`), 8/8 `qwen2.5:3b` agents ran, Phase 6 executed 3 live read-only queries (`Q_BROKER_QUEUE`, `Q_CONSUMER_LAT`, `Q_TELEMETRY_HEALTH`), Phase 5 returned `AMBIGUOUS_DIAGNOSIS`, Coordinator returned **`ABSTAIN`**, and Phase 9 blocked remediation (`PKG_6920F3B2A1` → `BLOCKED_INELIGIBLE`, `NOT_EXECUTED`).
+2. **`EVALUATION_FIXTURE` (`PAIR::consumer_slowdown+schema_corruption`):** Clearly labeled replay fixture (`EXP_R2B_89447C` / `WF_F7AF1580EE` / `PKG_5E18D5C12B`) demonstrating `ACCEPTED_KNOWN_DIAGNOSIS` → `VERIFIED_DIAGNOSIS` → `REHEARSAL_APPROVED` → 3 Pareto-optimal options → `ROLLBACK_VERIFIED_IN_SIMULATION` → SHA-256 Assurance Passport verification → `REQUEST_MODIFICATIONS` → `APPROVE` (`APPROVED_NOT_EXECUTED`, **`NOT_EXECUTED`**).
+
+*(See [`docs/TRACEWISE_3_DEMO_RUNBOOK.md`](docs/TRACEWISE_3_DEMO_RUNBOOK.md) for full walkthrough instructions.)*
+
+---
+
+## Testing & Verification
 
 ```bash
+# Full backend test suite (Phases 1–9 + Assurance Arena + AST isolation)
+pytest tests/phase1 tests/phase2 tests/phase3 tests/phase4 tests/phase5 tests/phase6 tests/phase7 tests/phase8 tests/phase9 -v
+
+# Frontend TypeScript check & production build
 cd frontend
 npm run build
 ```
 
----
-
-## Observed Benchmark Results
-
-All metrics below are recorded in `artifacts/` and documented in `docs/TRACEWISE_3_FINAL_MASTER_REPORT.md` using disjoint train (`160`), shrinkage calibration (`80`), conformal calibration (`320`), held-out known (`160`), and unknown-fault (`20`) runs:
-
-- **Phase 3 (Twin Fingerprints, $n=160$):** `0.7937` nearest-match rate; `0.8933` single-vs-pair mode separability.
-- **Phase 4 (Bayesian Diagnosis, $n=160$):** Covariance-aware Gaussian achieves `0.7937` Top-1 accuracy, `0.9313` Top-3 accuracy, `1.0192` log loss, `0.266` Brier score, and `0.0969` ECE (outperforming the marginal independent baseline across log loss `1.0761`, Brier `0.2763`, and ECE `0.1119`).
-- **Phase 5 (Conformal Abstention, $\alpha=0.05$):**
-  - Known cohort ($n=160$): `1.0` accepted accuracy (`14/14` singletons), `0.0` selective risk, `0.9812` empirical marginal coverage, `0.0875` singleton acceptance rate.
-  - Unknown cohort ($n=20$): `1.0` total unknown abstention (`0.0` unknown false acceptance vs. `1.0` in Phase 4 without abstention) and `0.75` strict `UNKNOWN_OR_OUT_OF_MODEL` detection.
-- **Phase 6 (EIG Investigation, $n=160$):** `1.8125` mean queries (`0.3027` nats/query) vs. `3.85` random (`0.1425` nats/query) and `3.8375` fixed-priority (`0.1427` nats/query), with `0` duplicate/overlapping observations.
-- **Phase 7 (Evidence Verification):** `1.0` detection rate across 60 synthetic mutation cases (tampering, duplicate IDs, invalid provenance) and `0.0` unknown false acceptance.
-- **Phase 8 (Counterfactual Rehearsal):** `31/31` controlled rehearsal cases passed across 16 underlying fault scenarios (approving valid single/pair interventions while rejecting no-ops, wrong targets, tampered manifests, out-of-bounds parameters, and unsafe side effects).
-- **Regression Suite:** `62 passed, 0 failed` across `tests/phase1`–`tests/phase8`.
+**Verified Baseline:** `87 passed, 0 failed` across `tests/phase1`–`tests/phase9`, and frontend `tsc -b && vite build` (`1591 modules`, `0` errors). See [`docs/TRACEWISE_FINAL_SUBMISSION_READINESS_REPORT.md`](docs/TRACEWISE_FINAL_SUBMISSION_READINESS_REPORT.md) for fresh clean-environment results.
 
 ---
 
-## Known Limitations & Scope
+## Verified Research Metrics
 
-- **Adaptive Conformal Scope:** Finite-sample conformal coverage (`conformal_guarantee_preserved=True`) applies to passive full-coverage evaluation; once Phase 6 executes adaptive queries (`queries_executed > 0`), `conformal_guarantee_preserved` is explicitly set to `False`.
-- **Evidence Anchoring:** Phase 7 SHA-256 hash chains are stored in local SQLite (`evidence_registry.db`) rather than an external KMS/ledger, and `canon-v1.0` rounds floats to 8 decimal places.
-- **Counterfactual Simulation Fidelity:** Phase 8 `CounterfactualTwinRuntime` simulates interventions in the learned multivariate Gaussian twin space using CRN rather than discrete-event queueing; `REHEARSAL_APPROVED` never authorizes automatic production remediation.
-- **Future Work:** Adversarial prompt-injection hardening (Phase 9) and Baselines A–F benchmarking / containerized Docker Compose verification (Phase 10).
+Recorded in `artifacts/` and [`docs/TRACEWISE_3_FINAL_MASTER_REPORT.md`](docs/TRACEWISE_3_FINAL_MASTER_REPORT.md) using disjoint train (`160`), shrinkage calibration (`80`), conformal calibration (`320`), held-out known (`160`), and unknown-fault (`20`) cohorts:
+
+- **Phase 3 (Twin Fingerprints, `n=160`):** `0.7937` nearest-fingerprint match; `0.8933` single-vs-pair separability (`16` classes, `400` live runs).
+- **Phase 4 (Bayesian Diagnosis, `n=160`):** `0.7937` Top-1 (Wilson 95% CI `[0.7245, 0.8492]`), `0.9313` Top-3, `1.0192` log loss, `0.266` Brier, `0.0969` ECE.
+- **Phase 5 (Conformal Abstention, `α=0.05`):** Known `14/14` singleton accuracy (`0.9812` marginal coverage, `0.0875` acceptance rate); Unknown `0/20` false accepts (Wilson 95% CI `[0.0, 0.1611]`, `15/20` strict `UNKNOWN_OR_OUT_OF_MODEL`, `5/20` `AMBIGUOUS_DIAGNOSIS` on `triple_fault`) — vs. `100%` unknown false acceptance without abstention.
+- **Phase 6 (EIG Investigation, `n=160`):** `1.8125` mean queries (`0.3027` nats/query) vs. `3.85` random (`0.1425`) and `3.8375` fixed-priority (`0.1427`), `0` duplicate observations.
+- **Phase 7 (Evidence Verification):** `1.0` detection rate across 60 synthetic mutation tests (tampering, duplicate IDs, invalid provenance).
+- **Phase 8 (Counterfactual Rehearsal):** `31/31` controlled offline cases passed.
+- **Frozen Model Artifact Integrity:** `artifacts/twin_v2/twin_fingerprint_model_v2.json` SHA-256 = `2309a28c185c182a176edc01f24385c87a1af340680db8f9fd8b15d5edb46915` (byte-preserved via `.gitattributes`).
 
 ---
 
-## Documentation
+## Known Limitations & Threat Model
 
-Detailed design specifications, audit reports, and demo procedures are located in [`docs/`](docs/):
+- **Small Unknown-Fault Cohort:** `0/20` false accepts (Wilson 95% CI `[0.0, 0.1611]`) demonstrates promising abstention, **not** a universal zero-risk guarantee.
+- **Adaptive Conformal Scope:** Passive full-coverage runs preserve finite-sample conformal guarantees (`conformal_guarantee_preserved=True`); adaptive Phase 6 queries set `conformal_guarantee_preserved=False`.
+- **Simulation Fidelity:** Both Phase 8 rehearsal and Phase 9 rollback checks run in an isolated steady-state Gaussian CRN twin (`cf-sim-v1.0`), **not** a discrete-event simulator or production staging environment.
+- **Assurance Passport Threat Model:** Local SQLite anchoring detects accidental drift, stale-hash submissions (`HTTP 409`), and partial payload edits — it does **not** protect against a full local administrator/root compromise.
+- **Localhost Auth Scope:** Without `TW_REMEDIATION_API_TOKEN`, Phase 9 restricts mutations to loopback callers and explicitly records `auth_mode="LOCALHOST_DEMO_SELF_DECLARED"`. Set `TW_REMEDIATION_API_TOKEN` (and `TW_FAULT_CONTROLLER_TOKEN`) before any non-local deployment.
+- **Permanent Non-Execution:** `execution_status` is enforced as `NOT_EXECUTED` in Pydantic schemas, SQLite `CHECK` constraints, immutable audit triggers, AST isolation tests, and UI banners.
+- **Schema Corruption Target Discrepancy:** Phase 2 `fault_injector/catalogue.py` injects corruption on `producer`, whereas Phase 8 `INTERVENTION_CATALOGUE` targets `schema_validator`. This discrepancy is intentionally preserved and surfaced transparently in approval packages.
 
-- [`docs/SYSTEM_ARCHITECTURE.md`](docs/SYSTEM_ARCHITECTURE.md)
-- [`docs/TRACEWISE_3_TECHNICAL_SUMMARY.md`](docs/TRACEWISE_3_TECHNICAL_SUMMARY.md)
+---
+
+## Key Documentation
+
 - [`docs/TRACEWISE_3_FINAL_MASTER_REPORT.md`](docs/TRACEWISE_3_FINAL_MASTER_REPORT.md)
+- [`docs/TRACEWISE_ROUND_2_FINAL_DEMO_AUDIT.md`](docs/TRACEWISE_ROUND_2_FINAL_DEMO_AUDIT.md)
+- [`docs/TRACEWISE_ROUND_2_FINAL_RELEASE_CHECKLIST.md`](docs/TRACEWISE_ROUND_2_FINAL_RELEASE_CHECKLIST.md)
 - [`docs/TRACEWISE_3_DEMO_RUNBOOK.md`](docs/TRACEWISE_3_DEMO_RUNBOOK.md)
+- [`docs/TRACEWISE_REMEDIATION_ARENA_VALIDATION.md`](docs/TRACEWISE_REMEDIATION_ARENA_VALIDATION.md)
+- [`docs/TRACEWISE_GITHUB_INDEPENDENT_AUDIT_REPORT.md`](docs/TRACEWISE_GITHUB_INDEPENDENT_AUDIT_REPORT.md)
 - [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md)

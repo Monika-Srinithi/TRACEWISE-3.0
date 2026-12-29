@@ -6,9 +6,10 @@ write clients and never modifies logistics services, shipment data, or fault sta
 
 from __future__ import annotations
 
+import hmac
 from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 
 from tracewise.remediation.assurance_passport import (
     PassportVerificationResult,
@@ -46,6 +47,32 @@ def create_app(config: Optional[RemediationConfig] = None) -> FastAPI:
     app.state.config = cfg
     app.state.store = store
 
+    LOOPBACK_HOSTS = {"127.0.0.1", "::1", "localhost", "testclient"}
+    auth_mode = "TOKEN_REQUIRED" if cfg.api_token else "LOCALHOST_DEMO_SELF_DECLARED"
+
+    def require_mutation_access(
+        request: Request,
+        response: Response,
+        x_remediation_token: Optional[str] = Header(default=None),
+    ) -> None:
+        response.headers["X-Tracewise-Auth-Mode"] = auth_mode
+        if cfg.api_token:
+            if not x_remediation_token or not hmac.compare_digest(x_remediation_token, cfg.api_token):
+                raise HTTPException(
+                    status_code=401,
+                    detail="Unauthorized: valid X-Remediation-Token header required",
+                )
+            return
+        client_host = request.client.host if request.client else ""
+        if client_host not in LOOPBACK_HOSTS:
+            raise HTTPException(
+                status_code=403,
+                detail=(
+                    "Forbidden: unauthenticated Phase 9 mutations are restricted to loopback hosts. "
+                    "Set TW_REMEDIATION_API_TOKEN to enable remote authenticated access."
+                ),
+            )
+
     @app.get("/remediation/health")
     def health() -> Dict[str, Any]:
         return {
@@ -54,13 +81,18 @@ def create_app(config: Optional[RemediationConfig] = None) -> FastAPI:
             "version": cfg.service_version,
             "execution_enabled": False,
             "execution_status_invariant": "NOT_EXECUTED",
+            "auth_mode": auth_mode,
         }
 
     @app.get("/remediation/catalogue-mapping", response_model=CatalogueMappingResponse)
     def catalogue_mapping() -> Dict[str, Any]:
         return get_catalogue_mapping_snapshot()
 
-    @app.post("/remediation/packages/generate", response_model=ApprovalPackage)
+    @app.post(
+        "/remediation/packages/generate",
+        response_model=ApprovalPackage,
+        dependencies=[Depends(require_mutation_access)],
+    )
     def generate_package(req: GeneratePackageRequest) -> ApprovalPackage:
         pkg = build_approval_package(req)
         return store.save_new_package(pkg)
@@ -82,7 +114,11 @@ def create_app(config: Optional[RemediationConfig] = None) -> FastAPI:
             raise HTTPException(status_code=404, detail=f"Approval package {package_id} not found")
         return store.list_audit_entries(package_id)
 
-    @app.post("/remediation/packages/{package_id}/decision", response_model=ApprovalPackage)
+    @app.post(
+        "/remediation/packages/{package_id}/decision",
+        response_model=ApprovalPackage,
+        dependencies=[Depends(require_mutation_access)],
+    )
     def submit_human_decision(package_id: str, req: HumanDecisionRequest) -> ApprovalPackage:
         try:
             return store.record_human_decision(package_id, req)
@@ -100,7 +136,11 @@ def create_app(config: Optional[RemediationConfig] = None) -> FastAPI:
             raise HTTPException(status_code=404, detail=f"Approval package {package_id} not found")
         return verify_passport_integrity(pkg)
 
-    @app.post("/remediation/packages/{package_id}/modify", response_model=ApprovalPackage)
+    @app.post(
+        "/remediation/packages/{package_id}/modify",
+        response_model=ApprovalPackage,
+        dependencies=[Depends(require_mutation_access)],
+    )
     def modify_package(package_id: str, req: ModifyPackageRequest) -> ApprovalPackage:
         try:
             return store.modify_package(package_id, req)

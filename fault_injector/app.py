@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import hmac
 import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 
 from fault_injector.catalogue import FAULT_CATALOGUE, CreateExperimentRequest
 from fault_injector.controller import (
@@ -28,7 +29,10 @@ def create_app(
 ) -> FastAPI:
     cfg = PlatformConfig.from_env()
     db_path = gt_db_path or Path(os.getenv("TW_GROUND_TRUTH_DB", "data/fault_injector/ground_truth.db"))
-    token = controller_token or os.getenv("TW_FAULT_CONTROLLER_TOKEN", DEFAULT_CONTROLLER_TOKEN)
+    env_token = os.getenv("TW_FAULT_CONTROLLER_TOKEN")
+    using_default_token = controller_token is None and not env_token
+    token = controller_token or env_token or DEFAULT_CONTROLLER_TOKEN
+    loopback_hosts = {"127.0.0.1", "::1", "localhost", "testclient"}
     urls = service_urls or {
         "producer": cfg.producer_url,
         "broker": cfg.broker_url,
@@ -45,8 +49,18 @@ def create_app(
         software_version=cfg.deployment_version,
     )
 
-    def require_token(x_fault_controller_token: Optional[str] = Header(default=None)) -> None:
-        if x_fault_controller_token != token:
+    def require_token(
+        request: Request,
+        x_fault_controller_token: Optional[str] = Header(default=None),
+    ) -> None:
+        if using_default_token:
+            client_host = request.client.host if request.client else ""
+            if client_host not in loopback_hosts:
+                raise HTTPException(
+                    status_code=403,
+                    detail="Forbidden: set TW_FAULT_CONTROLLER_TOKEN for non-loopback fault controller access",
+                )
+        if not x_fault_controller_token or not hmac.compare_digest(x_fault_controller_token, token):
             raise HTTPException(status_code=403, detail="Unauthorized: invalid fault controller token")
 
     app = FastAPI(title="TRACEWISE Fault Injection Controller", version=cfg.deployment_version)

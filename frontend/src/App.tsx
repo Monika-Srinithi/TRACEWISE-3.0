@@ -200,7 +200,9 @@ export default function App() {
   const [shipments, setShipments] = useState<any[]>([]);
   const [faultCatalogue, setFaultCatalogue] = useState<any>(null);
   const [experiments, setExperiments] = useState<any[]>([]);
-  const [controllerToken, setControllerToken] = useState("tw-local-fault-ctrl-token");
+  const [controllerToken, setControllerToken] = useState<string>(
+    () => (import.meta as any).env?.VITE_FAULT_CONTROLLER_TOKEN || ""
+  );
   const [serviceHealthExtra, setServiceHealthExtra] = useState<Record<string, string>>({});
   const [pollError, setPollError] = useState<string | null>(null);
 
