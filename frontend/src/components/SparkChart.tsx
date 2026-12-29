@@ -60,8 +60,8 @@ export const SparkChart: React.FC<SparkChartProps> = ({
           width: "100%",
           height: 84,
           display: "block",
-          background: "var(--surface-soft)",
-          border: "1px solid var(--border)",
+          background: "var(--cream-200)",
+          border: "1px solid var(--cream-300)",
           borderRadius: 7,
         }}
       >
@@ -72,7 +72,7 @@ export const SparkChart: React.FC<SparkChartProps> = ({
           </linearGradient>
         </defs>
         {/* Subtle horizontal reference gridlines */}
-        <line x1={pad} y1={height / 2} x2={width - pad} y2={height / 2} stroke="#DDDCE3" strokeWidth="0.9" strokeDasharray="3 3" />
+        <line x1={pad} y1={height / 2} x2={width - pad} y2={height / 2} stroke="#CFC4AD" strokeWidth="0.9" strokeDasharray="3 3" />
         {linePoints ? (
           <>
             {areaPoints && <polygon fill={`url(#${gradId})`} points={areaPoints} />}
@@ -96,7 +96,7 @@ export const SparkChart: React.FC<SparkChartProps> = ({
             )}
           </>
         ) : (
-          <text x="50%" y="50%" textAnchor="middle" fill="#6E6775" fontSize="11">
+          <text x="50%" y="50%" textAnchor="middle" fill="#63789F" fontSize="11">
             Awaiting telemetry samples
           </text>
         )}

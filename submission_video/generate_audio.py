@@ -14,7 +14,7 @@ from dataclasses import dataclass
 import imageio_ffmpeg
 import numpy as np
 
-OUT_DIR = pathlib.Path(r"d:\Projects\TRACEWISE-3.0-main\submission_video")
+OUT_DIR = pathlib.Path(__file__).resolve().parent
 AUDIO_DIR = OUT_DIR / "audio"
 AUDIO_DIR.mkdir(parents=True, exist_ok=True)
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()

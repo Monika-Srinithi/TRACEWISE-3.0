@@ -292,7 +292,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
       </div>
 
-      {/* Operational Charts (#16284C, #FFB547, #2C2830 Palette) */}
+      {/* Operational Charts (Strict Navy & Amber Palette) */}
       <div className="grid grid-4">
         <SparkChart
           title="Broker Pending Backlog"
@@ -310,13 +310,13 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           title="Processor p99 Latency"
           unit="ms"
           values={history.map((h) => h.processor_latency_p99_ms)}
-          color="#2C2830"
+          color="#29447A"
         />
         <SparkChart
           title="Producer Throughput"
           unit="rps"
           values={history.map((h) => h.producer_throughput_rps)}
-          color="#C98212"
+          color="#C47F0F"
         />
       </div>
 

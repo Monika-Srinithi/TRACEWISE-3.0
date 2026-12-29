@@ -68,25 +68,25 @@ export const BlastRadiusView: React.FC<BlastRadiusViewProps> = ({
   const health = snapshot?.services_health || {};
   const metrics = snapshot?.services_metrics || {};
 
-  // Exact #16284C, #FFB547, #2C2830 palette
+  // Strict 3-family palette: Deep Navy (#16284C), Warm Amber (#FFB547), Cream White (#F7F2E8)
   const nodeFill = (id: string) => {
     if (directSet.has(id)) return "#FFB547";
-    if (downstreamSet.has(id)) return "#FFFFFF";
-    return "#16284C";
+    if (downstreamSet.has(id)) return "#F7F2E8";
+    return "#1E3461";
   };
   const nodeStroke = (id: string) => {
-    if (directSet.has(id)) return "#FFD699";
+    if (directSet.has(id)) return "#FFE4BD";
     if (downstreamSet.has(id)) return "#FFB547";
-    return "#466194";
+    return "#63789F";
   };
   const nodeTitleInk = (id: string) => {
-    if (directSet.has(id) || downstreamSet.has(id)) return "#2C2830";
-    return "#FFFFFF";
+    if (directSet.has(id) || downstreamSet.has(id)) return "#0C1830";
+    return "#F7F2E8";
   };
   const nodeSubInk = (id: string) => {
     if (directSet.has(id)) return "#16284C";
-    if (downstreamSet.has(id)) return "#554F5C";
-    return "#C8D2E3";
+    if (downstreamSet.has(id)) return "#3E5888";
+    return "#BAC4D6";
   };
 
   return (
@@ -105,20 +105,20 @@ export const BlastRadiusView: React.FC<BlastRadiusViewProps> = ({
             </div>
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <span className="badge" style={{ background: "#FFB547", color: "#2C2830", borderColor: "#C98212" }}>Direct Target</span>
-            <span className="badge" style={{ background: "#FFFFFF", color: "#2C2830", borderColor: "#FFB547" }}>Inferred Downstream</span>
-            <span className="badge" style={{ background: "#16284C", color: "#FFFFFF", borderColor: "#466194" }}>Observed / Baseline</span>
+            <span className="badge" style={{ background: "#FFB547", color: "#0C1830", borderColor: "#C47F0F" }}>Direct Target</span>
+            <span className="badge" style={{ background: "#F7F2E8", color: "#0C1830", borderColor: "#FFB547" }}>Inferred Downstream</span>
+            <span className="badge" style={{ background: "#1E3461", color: "#F7F2E8", borderColor: "#63789F" }}>Observed / Baseline</span>
           </div>
         </div>
 
-        <div style={{ overflowX: "auto", background: "#2C2830", borderRadius: 10, border: "1px solid rgba(255, 181, 71, 0.28)", padding: "14px 10px" }}>
+        <div style={{ overflowX: "auto", background: "#0C1830", borderRadius: 10, border: "1px solid rgba(255, 181, 71, 0.28)", padding: "14px 10px" }}>
           <svg viewBox="0 0 820 326" style={{ width: "100%", maxWidth: 900, display: "block", margin: "0 auto" }}>
             <defs>
               <marker id="tw-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
                 <path d="M0,0 L0,6 L8,3 z" fill="#FFB547" />
               </marker>
               <marker id="tw-arrow-muted" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#99A9C4" />
+                <path d="M0,0 L0,6 L8,3 z" fill="#8E9EB9" />
               </marker>
             </defs>
             {EDGES.slice(0, 4).map(([from, to, lbl]) => {
@@ -138,11 +138,11 @@ export const BlastRadiusView: React.FC<BlastRadiusViewProps> = ({
                   <path
                     d={pathD}
                     fill="none"
-                    stroke={hot ? "#FFB547" : "#99A9C4"}
+                    stroke={hot ? "#FFB547" : "#8E9EB9"}
                     strokeWidth={hot ? 2.2 : 1.5}
                     markerEnd={hot ? "url(#tw-arrow)" : "url(#tw-arrow-muted)"}
                   />
-                  <text x={mx} y={(y1 + y2) / 2 - 10} fontSize={9.5} fill="#CFCBD4" textAnchor="middle">
+                  <text x={mx} y={(y1 + y2) / 2 - 10} fontSize={9.5} fill="#BAC4D6" textAnchor="middle">
                     {lbl}
                   </text>
                 </g>
@@ -158,7 +158,7 @@ export const BlastRadiusView: React.FC<BlastRadiusViewProps> = ({
                   y1={a.y - 24}
                   x2={b.x}
                   y2={b.y + 24}
-                  stroke="#665F6D"
+                  stroke="#3E5888"
                   strokeWidth={1.1}
                   strokeDasharray="4 4"
                 />

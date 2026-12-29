@@ -21,13 +21,13 @@ const AGENT_ORDER = [
 ];
 
 const statusStyle = (status: string) => {
-  if (status === "completed") return { bg: "linear-gradient(180deg, #FFFFFF 0%, #E6EBF3 100%)", border: "#16284C", badge: "badge-ok", ring: "none" };
-  if (status === "running") return { bg: "linear-gradient(180deg, #FFFFFF 0%, #FFF0D4 100%)", border: "#FFB547", badge: "badge-info", ring: "0 0 0 3px rgba(255, 181, 71, 0.36)" };
-  if (status === "rejected") return { bg: "linear-gradient(180deg, #FFFFFF 0%, #FFF8EB 100%)", border: "#C98212", badge: "badge-warn", ring: "none" };
-  if (status === "failed") return { bg: "linear-gradient(180deg, #2C2830 0%, #1F1C22 100%)", border: "#FFB547", badge: "badge-err", ring: "none" };
-  if (status === "paused") return { bg: "linear-gradient(180deg, #FFFFFF 0%, #E9E7EC 100%)", border: "#453F4B", badge: "badge-purple", ring: "none" };
-  if (status === "cancelled") return { bg: "#ECEAF0", border: "#A59FAD", badge: "badge-neutral", ring: "none" };
-  return { bg: "#FFFFFF", border: "#DDDCE3", badge: "badge-neutral", ring: "none" };
+  if (status === "completed") return { bg: "linear-gradient(180deg, #FBF8F2 0%, #EDE6D7 100%)", border: "#16284C", badge: "badge-ok", ring: "none" };
+  if (status === "running") return { bg: "linear-gradient(180deg, #FBF8F2 0%, #FBEBD0 100%)", border: "#FFB547", badge: "badge-info", ring: "0 0 0 3px rgba(255, 181, 71, 0.38)" };
+  if (status === "rejected") return { bg: "linear-gradient(180deg, #FBF8F2 0%, #FFE4BD 100%)", border: "#C47F0F", badge: "badge-warn", ring: "none" };
+  if (status === "failed") return { bg: "linear-gradient(180deg, #16284C 0%, #0C1830 100%)", border: "#FFB547", badge: "badge-err", ring: "none" };
+  if (status === "paused") return { bg: "linear-gradient(180deg, #FBF8F2 0%, #D8DFE9 100%)", border: "#29447A", badge: "badge-purple", ring: "none" };
+  if (status === "cancelled") return { bg: "#EDE6D7", border: "#8E9EB9", badge: "badge-neutral", ring: "none" };
+  return { bg: "#FBF8F2", border: "#CFC4AD", badge: "badge-neutral", ring: "none" };
 };
 
 export const AgenticWorkflowView: React.FC<AgenticWorkflowViewProps> = ({
@@ -333,15 +333,15 @@ export const AgenticWorkflowView: React.FC<AgenticWorkflowViewProps> = ({
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 6 }}>
-                  <span style={{ fontWeight: 700, fontSize: 12.75, color: isFailed ? "#FFFFFF" : "#16284C", lineHeight: 1.25 }}>
+                  <span style={{ fontWeight: 700, fontSize: 12.75, color: isFailed ? "#FBF8F2" : "#16284C", lineHeight: 1.25 }}>
                     {idx + 1}. {ag?.agent_name || aid}
                   </span>
                 </div>
-                <div style={{ fontSize: 11.25, color: isFailed ? "#CFCBD4" : "#554F5C", lineHeight: 1.35 }}>{ag?.role || "Specialist"}</div>
+                <div style={{ fontSize: 11.25, color: isFailed ? "#BAC4D6" : "#3E5888", lineHeight: 1.35 }}>{ag?.role || "Specialist"}</div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 2 }}>
                   <span className={`badge ${sty.badge}`}>{st.toUpperCase()}</span>
                   {ag?.duration_ms !== undefined && ag?.duration_ms !== null && (
-                    <span className="mono" style={{ fontSize: 10.75, color: isFailed ? "#FFB547" : "#554F5C" }}>
+                    <span className="mono" style={{ fontSize: 10.75, color: isFailed ? "#FFB547" : "#3E5888" }}>
                       {ag.duration_ms.toFixed(0)}ms
                     </span>
                   )}
@@ -463,7 +463,7 @@ export const AgenticWorkflowView: React.FC<AgenticWorkflowViewProps> = ({
                     {new Date(m.timestamp).toLocaleTimeString()}
                   </span>
                 </div>
-                <div style={{ fontSize: 13, color: "var(--plum-900)" }}>{m.content}</div>
+                <div style={{ fontSize: 13, color: "var(--navy-950)" }}>{m.content}</div>
                 <div className="mono" style={{ fontSize: 11, color: "var(--navy-500)", marginTop: 4 }}>
                   Exp: {m.experiment_id} · Refs: {m.evidence_refs.join(", ") || "—"}
                 </div>

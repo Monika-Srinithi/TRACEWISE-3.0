@@ -167,7 +167,7 @@ export const ArenaView: React.FC = () => {
 
           {tournament.candidates.length > 0 && (
             <>
-              {/* #16284C, #FFB547, #2C2830 Pareto Trade-Off Scatter Plot */}
+              {/* Strict Navy, Amber & Cream Pareto Trade-Off Scatter Plot */}
               <div
                 className="card-inset"
                 style={{ marginBottom: 14, display: "flex", flexDirection: "column", gap: 8 }}
@@ -175,29 +175,29 @@ export const ArenaView: React.FC = () => {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
                   <span className="kpi-label">Pareto Trade-Off Map (Expected Benefit vs. Side-Effect Risk)</span>
                   <span className="kpi-sub" style={{ marginTop: 0 }}>
-                    Bubble size = CI uncertainty · Solid Amber = Policy Default · Outlined Amber = Pareto Optimal · Charcoal Plum = Vetoed/Rejected
+                    Bubble size = CI uncertainty · Solid Amber = Policy Default · Outlined Amber = Pareto Optimal · Deep Navy = Vetoed/Rejected
                   </span>
                 </div>
                 {(() => {
                   const maxB = Math.max(...tournament.candidates.map((c) => c.expected_benefit), 0.1) * 1.15;
                   const maxR = Math.max(...tournament.candidates.map((c) => c.max_side_effect_risk), 0.5) * 1.15;
-                  const W = 680, H = 190, PL = 48, PR = 28, PT = 22, PB = 32;
+                  const W = 720, H = 196, PL = 52, PR = 36, PT = 22, PB = 34;
                   const xOf = (b: number) => PL + (b / maxB) * (W - PL - PR);
                   const yOf = (r: number) => H - PB - (r / maxR) * (H - PT - PB);
                   return (
-                    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 780, display: "block", margin: "0 auto" }}>
+                    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 800, display: "block", margin: "0 auto" }}>
                       <line x1={PL} y1={H - PB} x2={W - PR} y2={H - PB} stroke="#16284C" strokeWidth="1.2" />
                       <line x1={PL} y1={PT} x2={PL} y2={H - PB} stroke="#16284C" strokeWidth="1.2" />
                       {maxR >= 1.0 && (
                         <>
-                          <line x1={PL} y1={yOf(1.0)} x2={W - PR} y2={yOf(1.0)} stroke="#C98212" strokeWidth="1" strokeDasharray="4 4" />
-                          <text x={W - PR} y={yOf(1.0) - 5} fontSize="9.5" fill="#8C5808" textAnchor="end" fontWeight="600">Safety Envelope Limit (1.0)</text>
+                          <line x1={PL} y1={yOf(1.0)} x2={W - PR} y2={yOf(1.0)} stroke="#C47F0F" strokeWidth="1" strokeDasharray="4 4" />
+                          <text x={W - PR} y={yOf(1.0) - 5} fontSize="9.5" fill="#8F5B04" textAnchor="end" fontWeight="600">Safety Envelope Limit (1.0)</text>
                         </>
                       )}
                       <text x={(PL + W - PR) / 2} y={H - 8} fontSize="10" fill="#16284C" textAnchor="middle" fontWeight="700">
                         Expected Benefit (higher is better →)
                       </text>
-                      <text x={14} y={(PT + H - PB) / 2} fontSize="10" fill="#16284C" textAnchor="middle" fontWeight="700" transform={`rotate(-90 14 ${(PT + H - PB) / 2})`}>
+                      <text x={16} y={(PT + H - PB) / 2} fontSize="10" fill="#16284C" textAnchor="middle" fontWeight="700" transform={`rotate(-90 16 ${(PT + H - PB) / 2})`}>
                         Risk (lower ↑)
                       </text>
                       {tournament.candidates.map((c) => {
@@ -205,18 +205,20 @@ export const ArenaView: React.FC = () => {
                         const cx = xOf(Math.max(0, c.expected_benefit));
                         const cy = yOf(Math.max(0, c.max_side_effect_risk));
                         const rad = Math.max(6, Math.min(18, 6 + c.uncertainty_width * 28));
+                        const anchor = cx < PL + 95 ? "start" : cx > W - PR - 95 ? "end" : "middle";
+                        const labelX = anchor === "start" ? cx + 2 : anchor === "end" ? cx - 2 : cx;
                         return (
                           <g key={c.candidate_key}>
                             <circle
                               cx={cx}
                               cy={cy}
                               r={rad}
-                              fill={isWin ? "#FFB547" : c.pareto_optimal ? "#FFF0D4" : "#2C2830"}
+                              fill={isWin ? "#FFB547" : c.pareto_optimal ? "#FBEBD0" : "#0C1830"}
                               fillOpacity={c.eligible ? 0.92 : 0.85}
-                              stroke={c.vetoed_by_safety ? "#FFB547" : c.pareto_optimal ? "#C98212" : "#665F6D"}
+                              stroke={c.vetoed_by_safety ? "#FFB547" : c.pareto_optimal ? "#C47F0F" : "#63789F"}
                               strokeWidth={isWin ? 2.5 : 1.8}
                             />
-                            <text x={cx} y={cy - rad - 5} fontSize="9.2" fill="#16284C" textAnchor="middle" fontWeight="600">
+                            <text x={labelX} y={cy - rad - 5} fontSize="9.2" fill="#16284C" textAnchor={anchor} fontWeight="600">
                               {c.candidate_key.replace("INT_", "").replace("INCREASE_", "")}
                             </text>
                           </g>

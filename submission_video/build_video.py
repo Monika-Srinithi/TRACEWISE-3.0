@@ -18,7 +18,7 @@ import imageio_ffmpeg
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-OUT_DIR = pathlib.Path(r"d:\Projects\TRACEWISE-3.0-main\submission_video")
+OUT_DIR = pathlib.Path(__file__).resolve().parent
 AUDIO_DIR = OUT_DIR / "audio"
 REC_DIR = OUT_DIR / "recordings"
 WORK_DIR = OUT_DIR / "assets"

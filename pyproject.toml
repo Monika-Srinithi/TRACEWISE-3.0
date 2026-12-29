@@ -1,10 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "tracewise"
-version = "0.1.0"
+version = "3.0.0"
 description = "TRACEWISE 3.0 - Calibrated Differential Reenactment for Root-Cause Diagnosis"
 requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn>=0.30,<1.0",
+    "pydantic>=2.7,<3.0",
+    "numpy>=1.26,<3.0",
+    "scipy>=1.13,<2.0",
+    "sqlalchemy>=2.0,<3.0",
+    "httpx>=0.27,<1.0",
+    "requests>=2.31,<3.0",
+    "opentelemetry-api>=1.25,<2.0",
+    "opentelemetry-sdk>=1.25,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<10.0",
+    "pytest-asyncio>=0.23,<2.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["tracewise*", "logistics_platform*", "fault_injector*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

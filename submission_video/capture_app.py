@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 CHROME_PATH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 APP_URL = "http://127.0.0.1:5173/"
-OUT_DIR = pathlib.Path(r"d:\Projects\TRACEWISE-3.0-main\submission_video\recordings")
+OUT_DIR = pathlib.Path(__file__).resolve().parent / "recordings"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
